@@ -262,6 +262,9 @@ let S=fresh();
 try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&Array.isArray(o.items)&&Array.isArray(o.bosses)&&o.bosses.length)S=merge(o);}catch{}
 if(!S.bosses[S.cur])S.cur=0;
 if(!S.ses)S.ses={base:S.bosses.map(b=>b.d)};
+/* beginstand van Jasper (24 december 2026); alleen als er nog niets is geteld */
+const SEED={Onderweg:5,'Iudex Gundyr':8};
+if(!S.seed){S.seed=1;const v=S.game==='ds3'?S:S.games.ds3;if(!S.log.length&&v.bosses.every(b=>!b.d)){v.bosses.forEach(b=>{b.d=SEED[b.n]||0});v.ses={base:v.bosses.map(b=>b.d)}}}
 let saveT;
 const flush=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 const save=()=>{clearTimeout(saveT);saveT=setTimeout(flush,150)};
@@ -561,7 +564,7 @@ $('exp').onclick=async()=>{const img={};for(const id of['pausebg',...S.items.fil
 $('imp').onclick=()=>$('impf').click();
 $('impf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const o=JSON.parse(await f.text());if(o.app!=='jasper.tv'||!Array.isArray(o.state.items)||!o.state.bosses?.length)throw 0;
  await idb('readwrite',s=>s.delete('pausebg'));for(const[id,d]of Object.entries(o.img||{})){const[h,b]=d.split(',');const u=Uint8Array.from(atob(b),c=>c.charCodeAt(0));await idb('readwrite',s=>s.put(new Blob([u],{type:h.slice(5).split(';')[0]}),id))}
- const mine=S.log.length||[S,...Object.values(S.games)].some(v=>v.bosses.some(b=>b.d))?(park(),{bosses:S.bosses,cur:S.cur,log:S.log,ses:S.ses,tm:S.tm,game:S.game,gname:S.gname,mode:S.mode,games:S.games}):{};S=merge({...o.state,dev:S.dev,lab:S.lab,chan:S.chan,...mine});flush();location.reload()}catch{say('istat','Dit is geen indeling van Jasper.tv.','bad')}};
+ const mine=S.log.length||(park(),Object.entries(S.games)).some(([k,v])=>v.bosses.some(b=>b.d!==(k==='ds3'?SEED[b.n]||0:0)))?(park(),{bosses:S.bosses,cur:S.cur,log:S.log,ses:S.ses,tm:S.tm,game:S.game,gname:S.gname,mode:S.mode,games:S.games}):{};S=merge({...o.state,dev:S.dev,lab:S.lab,chan:S.chan,...mine});flush();location.reload()}catch{say('istat','Dit is geen indeling van Jasper.tv.','bad')}};
 
 /* spotify via de discord-status */
 const who=new Map(),playing=new Map();
