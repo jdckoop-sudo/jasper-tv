@@ -1,0 +1,76 @@
+/* Clips van Jasper.tv: bewaart steeds de laatste halve minuut in het geheugen en maakt daar op verzoek een mp4 van.
+   De opname van Chrome is een gefragmenteerde mp4. Elk fragment (moof + mdat) begint met een volledig beeld, dus knippen
+   kan tussen fragmenten; daarna hoeven alleen de tijdstempels weer bij nul te beginnen. */
+"use strict";
+const MP4={
+ naam:(u,p)=>String.fromCharCode(u[p+4],u[p+5],u[p+6],u[p+7]),
+ /* alle blokken in een stuk, als [naam, begin, kop, lengte] */
+ lijst(u,a=0,e=u.length){const v=new DataView(u.buffer,u.byteOffset,u.byteLength),L=[];while(a+8<=e){let n=v.getUint32(a),k=8;if(n===1){if(a+16>e)break;n=Number(v.getBigUint64(a+8));k=16}if(n<k||a+n>e)break;L.push([MP4.naam(u,a),a,k,n]);a+=n}return L},
+ diep(u,pad,a=0,e=u.length){let R=[[a,e]];for(const n of pad){const q=[];for(const[x,y]of R)for(const[m,p,k,l]of MP4.lijst(u,x,y))if(m===n)q.push([p+k,p+l]);R=q}return R},
+ sporen(kop){const v=new DataView(kop.buffer,kop.byteOffset,kop.byteLength),T={};for(const[a,e]of MP4.diep(kop,['moov','trak'])){const h=MP4.diep(kop,['tkhd'],a,e)[0][0],m=MP4.diep(kop,['mdia','mdhd'],a,e)[0][0],t=MP4.diep(kop,['mdia','hdlr'],a,e)[0][0];T[v.getUint32(h+(kop[h]?20:12))]={maat:v.getUint32(m+(kop[m]?20:12)),beeld:MP4.naam(kop,t+4)==='vide'}}return T},
+ /* per spoor de begintijd van een fragment: [spoor, plek, versie, tijd] */
+ tijden(moof){const v=new DataView(moof.buffer,moof.byteOffset,moof.byteLength);return MP4.diep(moof,['moof','traf']).map(([a,e])=>{const h=MP4.diep(moof,['tfhd'],a,e)[0][0],t=MP4.diep(moof,['tfdt'],a,e)[0][0];return[v.getUint32(h+4),t+4,moof[t],moof[t]?Number(v.getBigUint64(t+4)):v.getUint32(t+4)]})},
+ /* totale duur in de kop zetten, anders tonen sommige spelers geen tijdbalk */
+ duur(kop,sec){const v=new DataView(kop.buffer,kop.byteOffset,kop.byteLength),mo=MP4.lijst(kop).find(x=>x[0]==='moov');if(!mo)return kop;const mx=MP4.lijst(kop,mo[1]+mo[2],mo[1]+mo[3]).find(x=>x[0]==='mvex'),mh=MP4.diep(kop,['moov','mvhd'])[0];if(!mx||!mh||MP4.lijst(kop,mx[1]+mx[2],mx[1]+mx[3]).some(x=>x[0]==='mehd'))return kop;
+  const maat=v.getUint32(mh[0]+(kop[mh[0]]?20:12)),p=mx[1]+mx[2],o=new Uint8Array(kop.length+16);o.set(kop.subarray(0,p));o.set(kop.subarray(p),p+16);const w=new DataView(o.buffer);w.setUint32(p,16);o.set([109,101,104,100],p+4);w.setUint32(p+8,0);w.setUint32(p+12,Math.round(sec*maat));w.setUint32(mo[1],mo[3]+16);w.setUint32(mx[1],mx[3]+16);return o},
+ maak(kop,F,eind){const T=MP4.sporen(kop),t0=F[0].t,uit=[MP4.duur(kop,eind-t0)];F.forEach((f,i)=>{const m=f.moof.slice(),v=new DataView(m.buffer);v.setUint32(MP4.diep(m,['moof','mfhd'])[0][0]+4,i+1);for(const[s,p,ver,t]of MP4.tijden(m)){const n=Math.max(0,Math.round(t-t0*T[s].maat));ver?v.setBigUint64(p,BigInt(n)):v.setUint32(p,n)}uit.push(m,f.mdat)});return uit}
+};
+
+let CLP=null,clipElders=0,clipBezig=false;const CLIPSEC=30,CLIPMAX=12,CLIPK='jaspertv.clips';
+const clipLijst=()=>{try{return JSON.parse(localStorage.getItem(CLIPK)||'[]')}catch{return[]}},clipBewaar=L=>localStorage.setItem(CLIPK,JSON.stringify(L));
+const clipKan=()=>!!CLP||Date.now()-clipElders<9000,clipZeg=(t,k='')=>say('clstat',t,k);
+
+/* aanzetten: chrome vraagt één keer om het tabblad van de stream */
+async function clipAan(){
+ if(CLP)return clipUit();
+ if(!regie)return clipZeg('Klik eerst op Stream starten. Daarna zet je hier de clips aan.','bad');
+ const mt=['video/mp4;codecs=avc3.640028,mp4a.40.2','video/mp4;codecs=avc1.640028,mp4a.40.2','video/mp4;codecs=avc1.42E01F,mp4a.40.2','video/mp4;codecs=avc1.42E01F,opus','video/mp4;codecs=vp9,opus'].find(t=>self.MediaRecorder?.isTypeSupported(t));
+ if(!mt||!md?.getDisplayMedia)return clipZeg('Clips werken alleen in een recente versie van Chrome op een computer.','bad');
+ let s,mic,A;toast('Kies zo het tabblad "Jasper.tv live" en zet het geluid aan.',9000);
+ try{s=await md.getDisplayMedia({...blijf(),video:{displaySurface:'browser',frameRate:{ideal:30,max:30},width:{max:1280},height:{max:720}},audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false},selfBrowserSurface:'exclude',surfaceSwitching:'exclude',monitorTypeSurfaces:'exclude',systemAudio:'exclude'})}catch(e){return clipZeg(e.name==='NotAllowedError'?'Clips staan uit.':why(e),'bad')}
+ const vt=s.getVideoTracks()[0],stop=()=>{s.getTracks().forEach(t=>t.stop());mic?.getTracks().forEach(t=>t.stop());A?.close()};
+ if((vt.getSettings().displaySurface||'browser')!=='browser'||!await goedeTab(vt)){stop();return clipZeg('Kies bij Chrome-tabblad het tabblad "Jasper.tv live", niet een venster of scherm.','bad')}
+ const T=[vt];let zonder=s.getAudioTracks().length?'':' Let op: zonder geluid van de stream. Zet dat in het keuzevenster aan.';
+ if(S.dev.mic)try{mic=await md.getUserMedia({audio:{deviceId:{exact:echt('mic')},echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}catch{zonder+=' Je microfoon is niet gevonden.'}
+ if(s.getAudioTracks().length||mic){A=new AudioContext();const o=A.createMediaStreamDestination();for(const x of[s,mic])if(x?.getAudioTracks().length)A.createMediaStreamSource(new MediaStream(x.getAudioTracks())).connect(o);A.resume();T.push(o.stream.getAudioTracks()[0])}
+ let m;try{m=new MediaRecorder(new MediaStream(T),{mimeType:mt,videoBitsPerSecond:2.1e6,audioBitsPerSecond:128e3,videoKeyFrameIntervalDuration:2000})}catch(e){stop();return clipZeg('Clips lukken niet: '+e.message,'bad')}
+ const C=CLP={m,stop,kop:null,sp:null,F:[],rest:new Uint8Array(0),wacht:null,zonder};let rij=Promise.resolve();
+ m.ondataavailable=e=>{if(CLP!==C)return;tell({clipst:1});if(e.data.size)rij=rij.then(async()=>clipIn(C,new Uint8Array(await e.data.arrayBuffer()))).catch(x=>{if(CLP===C){clipUit();clipZeg('Clips zijn gestopt: '+x.message,'bad')}})};
+ m.onerror=()=>CLP===C&&clipUit();vt.addEventListener('ended',()=>CLP===C&&clipUit());m.start(1000);
+ clipUi();doorUi();clipZeg('Clips staan aan.'+zonder,zonder?'bad':'ok');toast(zonder?'Clips staan aan.'+zonder:'Clips staan aan. Je kunt nu ook iets over het streamvenster heen zetten.')}
+function clipUit(){const C=CLP;if(!C)return;CLP=null;C.wacht?.();try{if(C.m.state!=='inactive')C.m.stop()}catch{}C.stop();tell({clipst:0});clipUi();doorUi();clipZeg('Clips staan uit.')}
+
+/* binnenkomende stukken opknippen in fragmenten en alleen de laatste bewaren */
+function clipIn(C,u){const r=new Uint8Array(C.rest.length+u.length);r.set(C.rest);r.set(u,C.rest.length);const L=MP4.lijst(r);let af=0;
+ if(!C.kop){const i=L.findIndex(x=>x[0]==='moov');if(i<0){C.rest=r;return}af=L[i][1]+L[i][3];C.kop=r.slice(0,af);C.sp=MP4.sporen(C.kop)}
+ for(let i=0;i<L.length;i++){const[n,p,,l]=L[i];if(p<af)continue;if(n==='moof'){const q=L[i+1];if(!q)break;if(q[0]!=='mdat')throw Error('onbekend bestand');const moof=r.slice(p,p+l),b=MP4.tijden(moof).find(x=>C.sp[x[0]]?.beeld);if(b){const f={moof,mdat:r.slice(q[1],q[1]+q[3]),t:b[3]/C.sp[b[0]].maat};C.F.push(f);if(C.F.length>1)C.duur=f.t-C.F.at(-2).t}af=q[1]+q[3];i++}else af=p+l}
+ C.rest=r.slice(af);const nieuw=C.F.at(-1);while(C.F.length>2&&nieuw.t-C.F[0].t>CLIPSEC+4)C.F.shift();
+ if(C.wacht&&C.F.length&&nieuw!==C.vanaf){C.wacht();C.wacht=null}}
+
+/* knop, toets, telefoon of verslagen boss */
+async function clipMaak(naam){
+ if(!CLP){if(Date.now()-clipElders<9000)return tell({clip:naam||1});if(regie||isBig===false)naarClips();return}
+ if(clipBezig)return;clipBezig=true;clipUi();const C=CLP;
+ try{C.vanaf=C.F.at(-1);await new Promise(z=>{C.wacht=z;setTimeout(z,6000)});C.wacht=null;const E=C.F.at(-1);if(!C.kop||!E)throw Error('er is nog geen beeld. Probeer het over een paar tellen opnieuw');
+  const eind=E.t+(C.duur||2),F=C.F.filter(f=>f.t>=eind-CLIPSEC-1.5),b=new Blob(MP4.maak(C.kop,F,eind),{type:'video/mp4'}),D=new Date(),k='clip-'+D.getTime(),x={k,t:D.getTime(),n:(typeof naam==='string'&&naam)||(S.mode==='boss'&&S.bosses[S.cur]?.d?S.bosses[S.cur].n:S.gname)||'Clip',s:Math.round(eind-F[0].t),b:b.size};
+  await idb('readwrite',s=>s.put(b,k));if(!await idb('readonly',s=>s.get(k)))throw Error('er is geen ruimte meer in de browser');
+  const L=[x,...clipLijst()];for(const o of L.splice(CLIPMAX))await idb('readwrite',s=>s.delete(o.k));clipBewaar(L);clipZeg(`Clip van ${x.s} seconden bewaard.${C.zonder}`,'ok');toast(`Clip van ${x.s} seconden bewaard. Je vindt hem bij Clips.`);clipTeken()
+ }catch(e){clipZeg('Clip maken lukt niet: '+e.message+'.','bad');toast('Clip maken lukt niet: '+e.message+'.')}
+ clipBezig=false;clipUi()}
+const naarClips=()=>{if($('rtop')){if(popN!=='Clips')popSec('Clips')}else naar('Clips')};
+
+const clipNaam=x=>`jasper-tv clip ${x.n.replace(/[^\p{L}\p{N} ._-]/gu,'').trim()||'stream'} ${new Date(x.t).toLocaleString('sv-SE').slice(0,16).replace(':','.')}.mp4`;
+async function clipNaarDc(x,b,knop){const h=lvHook();if(!h)return clipZeg('Er is nog geen Discord-kanaal ingesteld. Dat doe je bij Kijkers > Live-melding.','bad');knop.disabled=true;clipZeg('Clip wordt naar Discord gestuurd…');
+ const f=new FormData();f.append('payload_json',JSON.stringify({username:'Jasper.tv',content:'🎬 Clip: '+x.n.slice(0,120),allowed_mentions:{parse:[]}}));f.append('files[0]',b,clipNaam(x));
+ try{const r=await fetch('https://discord.com/api/webhooks/'+h+'?wait=true',{method:'POST',body:f});if(!r.ok)throw Error(r.status===413?'de clip is te groot voor deze server':r.status===404?'de webhook bestaat niet meer':'Discord geeft fout '+r.status);const L=clipLijst(),y=L.find(q=>q.k===x.k);if(y){y.dc=1;clipBewaar(L)}clipZeg('De clip staat in Discord.','ok');clipTeken()}catch(e){clipZeg('Versturen lukt niet: '+(e.name==='TypeError'?'geen verbinding':e.message)+'.','bad');knop.disabled=false}}
+
+function clipTeken(){const v=$('cl-l');if(!v)return;const L=clipLijst();v.querySelectorAll('video').forEach(x=>x.src&&URL.revokeObjectURL(x.src));
+ v.replaceChildren(...L.map(x=>{const d=el('div','clip'),kop=el('b','',x.n),sub=el('small','',`${new Date(x.t).toLocaleString('nl-NL',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})} · ${x.s} sec · ${mb(x.b)}${x.dc?' · staat in Discord':''}`),r=el('div','hrij'),pak=()=>idb('readonly',s=>s.get(x.k)),
+  kn=(t,f,c='')=>{const b=el('button',c,t);b.type='button';b.onclick=()=>f(b);return b};
+  r.append(kn('Bekijken',async b=>{const o=d.querySelector('video');if(o){URL.revokeObjectURL(o.src);o.remove();b.textContent='Bekijken';return}const f=await pak();if(!f)return clipZeg('Deze clip staat niet meer in de browser.','bad');const w=el('video');w.controls=true;w.playsInline=true;w.src=URL.createObjectURL(f);d.append(w);w.play().catch(()=>{});b.textContent='Sluiten'}),
+   kn('Downloaden',async()=>{const f=await pak();if(!f)return clipZeg('Deze clip staat niet meer in de browser.','bad');const a=el('a');a.href=URL.createObjectURL(f);a.download=clipNaam(x);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}),
+   kn(x.dc?'Nog eens in Discord':'In Discord zetten',async b=>{const f=await pak();if(f)clipNaarDc(x,f,b)}),
+   kn('Verwijderen',async b=>{if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Zeker?';setTimeout(()=>{delete b.dataset.ok;b.textContent='Verwijderen'},4000);return}await idb('readwrite',s=>s.delete(x.k));clipBewaar(clipLijst().filter(q=>q.k!==x.k));clipTeken()}));
+  d.append(kop,sub,r);return d}));$('cl-leeg').hidden=!!L.length}
+function clipUi(){const t=$('t-clip'),aan=clipKan();if(t){t.textContent=clipBezig?'Clip wordt gemaakt':aan?`Clip maken (${keyText('clip')})`:'Clips aanzetten';t.classList.toggle('aan',aan)}const g=$('cl-go');if(!g)return;g.textContent=clipBezig?'Clip wordt gemaakt…':`Laatste ${CLIPSEC} seconden bewaren (${keyText('clip')})`;g.disabled=clipBezig;g.hidden=!aan;$('cl-aan').textContent=CLP?'Clips uitzetten':'Clips aanzetten';$('cl-aan').className=aan?'':'go';$('cl-aan').hidden=aan&&!CLP;$('cl-auto').checked=S.clip.auto}
+function clipStart(){$('cl-aan').onclick=clipAan;$('cl-go').onclick=()=>clipMaak();$('cl-auto').onchange=e=>{S.clip.auto=e.target.checked;save()};clipTeken();clipUi();let was;setInterval(()=>{const n=clipKan();if(n!==was){was=n;clipUi();if(!regie)pushState()}},1500);addEventListener('storage',e=>{if(e.key===CLIPK)clipTeken()});addEventListener('pagehide',()=>CLP&&tell({clipst:0}))}
