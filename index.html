@@ -208,9 +208,12 @@ details{margin-top:10px}summary{cursor:pointer;color:var(--gold)}
 <div class="row"><button id="d-u">Laatste streep weg</button><button id="d-x">Alles wissen</button></div>
 <p class="note">Tekenen kan ook vanaf je telefoon.</p></section>
 
-<section><h2>Pauzescherm</h2>
+<section id="pzsec"><h2>Pauzescherm</h2>
 <label>Titel<textarea id="b-t" rows="2"></textarea></label><label>Regel eronder<input id="b-s" type="text"></label>
-<label>Aftellen in minuten (0 = uit)<input type="number" id="b-m" min="0" max="180"></label>
+<div class="row" role="group" aria-label="Pauze van"><button data-pm="2">2 min</button><button data-pm="5">5 min</button><button data-pm="10">10 min</button><button data-pm="15">15 min</button></div>
+<div class="row"><button data-pd="-1">−1 min</button><button data-pd="1">+1 min</button><button data-pd="5">+5 min</button></div>
+<p class="status" id="pzst" role="status"></p>
+<label>Andere tijd in minuten (0 = geen klok)<input type="number" id="b-m" min="0" max="180"></label>
 <div class="row"><button id="b-bg">Achtergrond kiezen</button><button id="b-no">Achtergrond weg</button></div>
 <input type="file" id="b-file" accept="image/*" hidden>
 <label class="ck"><input type="checkbox" id="b-mute">Geluid 1 en schermgeluid uit tijdens de pauze</label></section>
@@ -265,10 +268,10 @@ details{margin-top:10px}summary{cursor:pointer;color:var(--gold)}
 </section>
 </aside>
 
-<script src="qrcode.js?v=20261224173305"></script><script src="koppeling.js?v=20261224173305"></script>
+<script src="qrcode.js?v=20261224173746"></script><script src="koppeling.js?v=20261224173746"></script>
 <script>
 "use strict";
-const VERSIE="20261224173305";
+const VERSIE="20261224173746";
 const $=id=>document.getElementById(id), KEY='jaspertv.state', TKEY='jaspertv.token';
 const BOSSES=['Onderweg','Iudex Gundyr','Vordt of the Boreal Valley','Curse-Rotted Greatwood','Crystal Sage','Abyss Watchers','Deacons of the Deep','High Lord Wolnir','Old Demon King','Pontiff Sulyvahn','Aldrich, Devourer of Gods','Yhorm the Giant','Dancer of the Boreal Valley','Dragonslayer Armour','Oceiros, the Consumed King','Champion Gundyr','Ancient Wyvern','Nameless King','Lothric, Younger Prince','Soul of Cinder',"Champion's Gravetender",'Sister Friede','Demon Prince','Halflight, Spear of the Church','Darkeater Midir','Slave Knight Gael'];
 const layout=()=>[
@@ -453,11 +456,11 @@ let chats=[],nieuw=false;function toPhone(c){chats.push(c);chats=chats.slice(-30
 var remote=null;let lastPush='',phoneAt=0;const RKEY='jaspertv.telefoon';
 const rkey=()=>{let k;try{k=localStorage.getItem(RKEY)}catch{}return self.Koppeling&&Koppeling.valid(k)?k:''};
 const phoneUrl=()=>new URL('telefoon.html#k='+rkey(),location.href.split(/[?#]/)[0]).href;
-function snapshot(){return{fade:S.draw.f,nieuw,dc:!!(ws&&S.chan),scene:S.scene,camOff:S.camOff,muted:S.muted,mode:S.mode,cur:S.cur,rows:S.bosses.map(b=>[b.n,b.d,b.done?1:0]),goals:S.goals,game:S.game,games:Object.entries(S.games).map(([k,v])=>[k,v.n]),theme:S.style.th,themes:Object.entries(THEMES).map(([k,v])=>[k,v[0]]),vol:S.vol,ticker:!P(item('ticker')).off,timer:!P(item('timer')).off}}
+function snapshot(){return{pz:{t:S.brk.t,s:S.brk.s,m:S.brk.m,l:Math.max(0,S.brk.end-Date.now())},fade:S.draw.f,nieuw,dc:!!(ws&&S.chan),scene:S.scene,camOff:S.camOff,muted:S.muted,mode:S.mode,cur:S.cur,rows:S.bosses.map(b=>[b.n,b.d,b.done?1:0]),goals:S.goals,game:S.game,games:Object.entries(S.games).map(([k,v])=>[k,v.n]),theme:S.style.th,themes:Object.entries(THEMES).map(([k,v])=>[k,v[0]]),vol:S.vol,ticker:!P(item('ticker')).off,timer:!P(item('timer')).off}}
 function pushState(force){if(!remote)return;const s=snapshot(),j=JSON.stringify(s);if(!force&&j===lastPush)return;lastPush=j;remote.send({s})}
 const int=(v,a,b)=>Number.isInteger(v)&&v>=a&&v<b;
 function command(m){if(asleep||!m||typeof m!=='object')return;if(!phoneAt||Date.now()-phoneAt>15000)say('rstat','Telefoon verbonden.','ok');phoneAt=Date.now();if(m.hoi){if(m.chat&&chats.length)remote.send({chat:chats});return pushState(true)}
- if(m.still)return still();if(m.streep)return remoteStroke(m.streep);if(m.tk==='undo')return undo();if(m.tk==='fade'&&[0,5,15,30].includes(m.v)){S.draw.f=m.v;$('d-f').value=m.v;$('d-f').onchange({target:$('d-f')});return}
+ if(m.still)return still();if(m.streep)return remoteStroke(m.streep);if(m.tk==='undo')return undo();if(Array.isArray(m.pz)&&m.pz.length===2){S.brk.t=String(m.pz[0]).slice(0,120);S.brk.s=String(m.pz[1]).slice(0,120);$('b-t').value=S.brk.t;$('b-s').value=S.brk.s;extras();return save()}if(Number.isFinite(m.pzm))return pzSet(m.pzm);if(Number.isFinite(m.pzd)&&Math.abs(m.pzd)<=60)return pzAdd(m.pzd);if(m.tk==='fade'&&[0,5,15,30].includes(m.v)){S.draw.f=m.v;$('d-f').value=m.v;$('d-f').onchange({target:$('d-f')});return}
  if(m.ververs){flush();return location.reload()}
  if(typeof m.a==='string'&&Object.hasOwn(ACT,m.a)&&!['big','live','draw'].includes(m.a))ACT[m.a][1]();
  else if(int(m.boss,0,S.bosses.length)&&S.mode==='boss'){S.cur=m.boss;deaths()}
@@ -683,7 +686,12 @@ const place0=place;place=function(i){place0(i);if(i.type==='pause')pauseBg();if(
 $('b-bg').onclick=()=>$('b-file').click();$('b-file').onchange=async e=>{const f=e.target.files[0];if(f&&f.type.startsWith('image/'))await idb('readwrite',s=>s.put(f,'pausebg'));e.target.value='';bg()};
 $('b-no').onclick=async()=>{await idb('readwrite',s=>s.delete('pausebg'));bg()};
 for(const[a,k]of[['b-t','t'],['b-s','s']])$(a).oninput=e=>{S.brk[k]=e.target.value;extras();save()};
-$('b-m').onchange=e=>{S.brk.m=Math.max(0,Math.min(180,+e.target.value||0));S.brk.end=S.brk.m?Date.now()+S.brk.m*6e4:0;clock();save()};
+function pzSet(m){S.brk.m=Math.max(0,Math.min(180,Math.round(+m)||0));S.brk.end=S.brk.m?Date.now()+S.brk.m*6e4:0;$('b-m').value=S.brk.m;clock();save()}
+/* tijd erbij of eraf terwijl de klok loopt; is hij afgelopen, dan begint hij opnieuw */
+function pzAdd(d){const n=Date.now(),l=Math.max(0,S.brk.end-n)+d*6e4;S.brk.end=l>0?n+Math.min(l,180*6e4):0;clock();save()}
+$('b-m').onchange=e=>pzSet(e.target.value);
+document.querySelectorAll('[data-pm]').forEach(b=>b.onclick=()=>pzSet(b.dataset.pm));document.querySelectorAll('[data-pd]').forEach(b=>b.onclick=()=>pzAdd(+b.dataset.pd));
+const pzPlek=document.createComment('');$('pzsec').before(pzPlek);function pzMove(){const s=$('pzsec'),top=$('qr').closest('section');if(S.scene==='break'){if(s.nextElementSibling!==top)top.before(s)}else if(pzPlek.nextSibling!==s)pzPlek.after(s)}
 $('b-mute').onchange=e=>{S.brk.mute=e.target.checked;wire('a1');wire('scr');save()};
 for(const[a,k]of[['x-emo','emo'],['x-ban','ban']])$(a).onchange=e=>{S.x[k]=e.target.checked;save()};
 $('x-dt').oninput=e=>{S.x.dt=e.target.value;save()};$('x-tk').oninput=e=>{S.x.tk=e.target.value;extras();save()};
@@ -692,13 +700,13 @@ const played=()=>S.tm.ms+(S.tm.at?Date.now()-S.tm.at:0);
 $('x-tmr').onclick=()=>{if(S.tm.at)S.tm={ms:played(),at:0};else S.tm.at=Date.now();extras();save()};
 $('x-tmz').onclick=()=>{S.tm={ms:0,at:S.tm.at?Date.now():0};clock();save()};
 const two=n=>String(n).padStart(2,'0'),hms=t=>{t=Math.max(0,Math.floor(t/1000));const h=t/3600|0;return(h?h+':':'')+two((t%3600)/60|0)+':'+two(t%60)};
-function clock(){nodes.timer.firstChild.textContent=hms(played());const l=S.brk.end-Date.now();nodes.pause.querySelector('.pc').textContent=S.brk.m>0&&l>0?hms(l+999):''}
+function clock(){nodes.timer.firstChild.textContent=hms(played());const l=S.brk.end-Date.now();nodes.pause.querySelector('.pc').textContent=l>0?hms(l+999):'';$('pzst').textContent=l>0?`Nog ${hms(l+999)}${S.scene==='break'?'':'. De klok begint opnieuw als je het pauzescherm kiest.'}`:S.scene==='break'?'De klok staat stil. Kies een tijd om te starten.':S.brk.m?`Start op ${S.brk.m} minuten zodra je het pauzescherm kiest.`:'Pauze zonder klok.'}
 setInterval(clock,500);
 let votes=new Map();
 function drawPoll(){const b=nodes.poll.firstChild;b.replaceChildren();place(item('poll'));$('p-go').textContent=S.poll?'Poll weghalen':'Poll starten';if(!S.poll)return;b.append(el('h3','',S.poll.q));const c=S.poll.o.map((_,k)=>[...votes.values()].filter(v=>v===k).length);S.poll.o.forEach((o,k)=>{const d=el('div'),p=el('p'),i=el('i');p.append(el('span','',`${k+1}. ${o}`),el('span','',c[k]));i.style.width=(votes.size?100*c[k]/votes.size:0)+'%';d.append(p,i);b.append(d)})}
 $('p-go').onclick=()=>{if(S.poll)S.poll=null;else{const o=$('p-o').value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,5);if(!$('p-q').value.trim()||o.length<2){$('p-go').textContent='Vul een vraag en 2 antwoorden in';return}S.poll={q:$('p-q').value.trim(),o};votes=new Map()}drawPoll();save()};
 function vote(m){const v=/^\s*([1-5])\s*$/.exec(m.content||'');if(!S.poll||!v||+v[1]>S.poll.o.length)return false;votes.set(m.author.id,v[1]-1);drawPoll();return true}
-function extras(){const n=nodes.pause;n.querySelector('.pt').textContent=S.brk.t;n.querySelector('.ps').textContent=S.brk.s;const t=nodes.ticker.querySelector('span');t.textContent=S.x.tk;nodes.ticker.style.setProperty('--dur',Math.max(14,14+S.x.tk.length/7)+'s');
+function extras(){pzMove();const n=nodes.pause;n.querySelector('.pt').textContent=S.brk.t;n.querySelector('.ps').textContent=S.brk.s;const t=nodes.ticker.querySelector('span');t.textContent=S.x.tk;nodes.ticker.style.setProperty('--dur',Math.max(14,14+S.x.tk.length/7)+'s');
  document.querySelectorAll('[data-sc]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.sc===S.scene);const a={game:'game',cam:'cam',break:'pause',end:'end'}[b.dataset.sc];b.textContent=keyText(a)+' '+{game:'Game',cam:'Camera',break:'Pauze',end:'Einde'}[b.dataset.sc]});$('camoff').setAttribute('aria-pressed',S.camOff);$('camoff').textContent=`Camera ${S.camOff?'aan':'uit'} (${keyText('camoff')})`;$('mute').setAttribute('aria-pressed',S.muted);$('mute').textContent=`Geluid ${S.muted?'aan':'uit'} (${keyText('mute')})`;
  nodes.cam.querySelector('.tag').textContent=S.camOff?'Webcam staat uit':'Webcam';$('x-tko').setAttribute('aria-pressed',!P(item('ticker')).off);$('x-tmo').setAttribute('aria-pressed',!P(item('timer')).off);$('x-tmr').textContent=S.tm.at?'Klok pauzeren':'Klok starten';clock()}
 

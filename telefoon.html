@@ -51,6 +51,11 @@ label{display:block;font-size:14px;color:#b0abe6}label input{margin-top:4px}inpu
 <h2>Scherm</h2>
 <div class="g"><button data-a="game">Game</button><button data-a="cam">Camera groot</button><button data-a="pause">Pauze</button><button data-a="end">Einde</button></div>
 <div class="g gap"><button data-a="camoff" id="camoff"></button><button data-a="mute" id="mute"></button></div>
+<div id="pzb"><h2>Pauzescherm</h2>
+<p class="score" style="margin:0 0 8px"><b id="pzl" style="font-size:40px"></b><span id="pzi"></span></p>
+<div class="g" style="grid-template-columns:repeat(4,1fr)"><button data-m="2">2 min</button><button data-m="5">5 min</button><button data-m="10">10 min</button><button data-m="15">15 min</button></div>
+<div class="g gap" style="grid-template-columns:repeat(4,1fr)"><button data-d="-1">−1</button><button data-d="1">+1</button><button data-d="5">+5</button><button data-m="0">Uit</button></div>
+<form id="pzf"><label class="gap">Titel<input id="pzt" maxlength="120"></label><label class="gap">Regel eronder<input id="pzs" maxlength="120"></label><button class="gap" id="pzok">Tekst op het scherm zetten</button></form></div>
 <button id="po" class="gap">Tekenen op de stream</button>
 <h2>Doelen</h2><div id="goals"></div>
 <form class="g" id="gf" style="grid-template-columns:minmax(0,1fr) 80px 70px"><input id="gt" maxlength="60" placeholder="Nieuw doel" aria-label="Nieuw doel"><input id="gn" type="number" inputmode="numeric" min="1" placeholder="Aantal" aria-label="Aantal, mag leeg"><button aria-label="Doel toevoegen">+</button></form>
@@ -64,7 +69,7 @@ label{display:block;font-size:14px;color:#b0abe6}label input{margin-top:4px}inpu
 </main>
 <div id="pad" hidden role="dialog" aria-label="Tekenen op de stream"><div class="bar kl" id="kl"></div><canvas id="vel" width="960" height="540"></canvas>
 <div class="bar"><button id="dik"></button><button id="gum">Gum</button><button id="terug">Terug</button><button id="wis">Wissen</button><select id="fade" aria-label="Hoe lang blijft het staan"><option value="0">Blijft</option><option value="5">5 sec.</option><option value="15">15 sec.</option><option value="30">30 sec.</option></select><button id="pd">Klaar</button></div></div>
-<script src="koppeling.js?v=20261224173305"></script>
+<script src="koppeling.js?v=20261224173746"></script>
 <script>
 "use strict";
 const $=i=>document.getElementById(i),el=(t,x)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;return e};
@@ -76,7 +81,12 @@ const opts=(s,l,v)=>{if(document.activeElement===s)return;s.replaceChildren(...l
 function rij(n,t,plus,min,cls){const d=el('div');d.className='t '+(cls||'');const s=el('div');if(n!=='')s.append(el('b',n));s.append(el('span',t));const m=el('button','−'),p=el('button',plus);m.setAttribute('aria-label',t+' eraf');p.setAttribute('aria-label',t+' erbij');m.onclick=()=>doe(min(-1));p.onclick=()=>doe(min(1));d.append(s,m,p);return d}
 function praat(c){const b=$('chat');if(!c||b.querySelector(`[data-id="${CSS.escape(c.id)}"]`))return;b.querySelector('.leeg')?.remove();const onder=b.scrollHeight-b.scrollTop-b.clientHeight<60,p=el('p');p.dataset.id=c.id;p.append(el('b',c.n));let k=0;const t=String(c.t);for(const x of t.matchAll(/<(a?):(\w+):(\d+)>/g)){p.append(t.slice(k,x.index));const g=el('img');g.alt=':'+x[2]+':';g.src=`https://cdn.discordapp.com/emojis/${x[3]}.${x[1]?'gif':'webp'}?size=48`;p.append(g);k=x.index+x[0].length}p.append(t.slice(k));b.append(p);while(b.children.length>60)b.firstChild.remove();if(onder)b.scrollTop=b.scrollHeight}
 $('vv').onclick=()=>{doe({ververs:1});$('vv').textContent='Bezig…';setTimeout(()=>location.reload(),2500)};
-function teken(){$('nieuw').hidden=!S.nieuw;const lg=$('chat').querySelector('.leeg');if(lg)lg.textContent=S.dc?'Nog geen berichten.':'De Discord-chat is niet verbonden op je MacBook.';const b=S.mode==='boss';$('boss').hidden=!b;$('tel').hidden=b;
+let pzEind=0,vuil=false;const mmss=t=>{t=Math.ceil(t/1000);return String(t/60|0).padStart(2,'0')+':'+String(t%60).padStart(2,'0')};
+function pzKlok(){if(!S)return;const l=pzEind-Date.now(),b=S.scene==='break';$('pzl').textContent=l>0?mmss(l):b?'00:00':'';$('pzi').textContent=b?(l>0?'pauze loopt':'klok staat stil'):S.pz.m?`Start op ${S.pz.m} minuten als je op Pauze tikt`:'Pauze zonder klok'}
+setInterval(pzKlok,500);document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>doe({pzm:+b.dataset.m}));document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>doe({pzd:+b.dataset.d}));
+for(const i of['pzt','pzs'])$(i).oninput=()=>{vuil=true};
+$('pzf').onsubmit=e=>{e.preventDefault();doe({pz:[$('pzt').value,$('pzs').value]});vuil=false;document.activeElement.blur();$('pzok').textContent='Staat erop';setTimeout(()=>{$('pzok').textContent='Tekst op het scherm zetten'},1500)};
+function teken(){pzEind=S.scene==='break'?Date.now()+S.pz.l:0;if(!vuil&&!$('pzf').contains(document.activeElement)){$('pzt').value=S.pz.t.replace(/\n/g,' ');$('pzs').value=S.pz.s}pzKlok();$('nieuw').hidden=!S.nieuw;const lg=$('chat').querySelector('.leeg');if(lg)lg.textContent=S.dc?'Nog geen berichten.':'De Discord-chat is niet verbonden op je MacBook.';const b=S.mode==='boss';$('boss').hidden=!b;$('tel').hidden=b;
  if(b){const c=S.rows[S.cur];$('n').textContent=c[1];$('bn').textContent=c[0]+', '+S.rows.reduce((a,x)=>a+x[1],0)+' totaal';$('beat').textContent=c[2]?'Toch niet verslagen':'Verslagen';opts($('bs'),S.rows.map((x,k)=>[k,(x[2]?'✓ ':'')+x[0]+(x[1]?` (${x[1]})`:'')]),S.cur)}
  else $('tel').replaceChildren(...S.rows.map((x,k)=>rij(x[1],x[0],'+1',d=>({tel:[k,d]}))));
  document.querySelectorAll('[data-a]').forEach(x=>{const m={game:'game',cam:'cam',pause:'break',end:'end'}[x.dataset.a];if(m)x.setAttribute('aria-pressed',S.scene===m)});
