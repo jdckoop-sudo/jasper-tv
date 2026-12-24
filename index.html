@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; manifest-src 'self'; img-src 'self' blob: data: https://cdn.discordapp.com https://i.scdn.co; media-src blob: mediastream:; connect-src 'self' https://discord.com wss://gateway.discord.gg wss://*.discord.gg wss://broker.emqx.io:8084 wss://broker.hivemq.com:8884">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; manifest-src 'self'; img-src 'self' blob: data: https://cdn.discordapp.com https://i.scdn.co; media-src blob: mediastream:; frame-src https://open.spotify.com; connect-src 'self' https://discord.com wss://gateway.discord.gg wss://*.discord.gg wss://broker.emqx.io:8084 wss://broker.hivemq.com:8884">
 <title>Jasper.tv</title>
 <link rel="manifest" href="app.webmanifest"><link rel="icon" href="icoon-192.png"><meta name="theme-color" content="#06043a">
 <style>
@@ -83,7 +83,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:0;font-size:1
 .lay.off button:first-child{color:var(--dim);text-decoration:line-through}
 details{margin-top:10px}summary{cursor:pointer;color:var(--gold)}
 @media (prefers-reduced-motion:reduce){.dc b.hit{animation:none}.msg{transition:none}}
-.deaths,.music,.goals,.msg,.ticker,.timer,.poll{background:rgb(var(--blkc,9 7 48)/var(--blk,.85))!important}
+.deaths,.music,.goals,.msg,.ticker,.timer,.poll,.aftel{background:rgb(var(--blkc,9 7 48)/var(--blk,.85))!important}
 #stage{font-family:var(--serif)}.msgs{font-family:var(--cf,var(--ui))}
 .pause{background:center/cover;display:grid;place-content:center;text-align:center;text-shadow:0 3px 14px #000}
 .pause.off,.poll.off{display:none}
@@ -125,16 +125,16 @@ details{margin-top:10px}summary{cursor:pointer;color:var(--gold)}
 .sg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.sg button{padding:8px 5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 [hidden]{display:none!important}
 /* menu */
-#tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:14px 0 0;position:sticky;top:-16px;background:var(--panel);padding:8px 0;z-index:6}#tabs button{padding:8px 2px;border-color:transparent;background:none;border-bottom:2px solid var(--line);border-radius:0}#tabs button[aria-selected=true]{border-bottom-color:var(--gold);color:var(--gold);font-weight:600}
-#secs section{display:none;padding:12px 0}#secs section.t{display:block}#secs section.dicht{padding:6px 0}#secs section.dicht>:not(:first-child){display:none}
-.hh{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;width:100%;cursor:pointer;padding:3px 0}.hh::after{content:"";width:8px;height:8px;border:solid var(--dim);border-width:0 2px 2px 0;transform:rotate(45deg);margin:-4px 5px 0 8px;flex:none}.dicht .hh::after{transform:rotate(-45deg);margin-top:0}.hh:hover{color:var(--gold)}.hh:focus-visible{outline:2px solid var(--gold);outline-offset:2px}section.dicht h2{margin:0}
+#tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:14px 0 0;position:sticky;top:-16px;background:var(--panel);padding:8px 0;z-index:6}#tabs button{padding:8px 2px;border-color:transparent;background:none;border-bottom:2px solid var(--line);border-radius:0}#tabs button[aria-selected=true]{border-bottom-color:var(--gold);color:var(--gold);font-weight:600}
+#subs{display:flex;flex-wrap:wrap;gap:6px;padding:4px 0 10px}#subs:empty{display:none}#subs button{padding:6px 11px}#subs button[aria-pressed=true]{border-color:var(--gold);color:var(--gold);background:var(--field)}#secs:not(.alles) section{border-top:0;padding-top:4px}#secs section{display:none;padding:12px 0}#secs section.t{display:block}#secs section.dicht{padding:6px 0}#secs section.dicht>:not(:first-child){display:none}
+#secs:not(.alles) .hh{cursor:default;pointer-events:none}#secs:not(.alles) .hh::after{display:none}.hh{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;width:100%;cursor:pointer;padding:3px 0}.hh::after{content:"";width:8px;height:8px;border:solid var(--dim);border-width:0 2px 2px 0;transform:rotate(45deg);margin:-4px 5px 0 8px;flex:none}.dicht .hh::after{transform:rotate(-45deg);margin-top:0}.hh:hover{color:var(--gold)}.hh:focus-visible{outline:2px solid var(--gold);outline-offset:2px}section.dicht h2{margin:0}
 #selbox,#textedit{border:1px solid var(--gold);border-radius:4px;padding:10px 12px;margin-top:10px}
 /* regie: knoppen links, chat altijd rechts, voorbeeld alleen als je het aanzet */
 body.regie{grid-template-columns:minmax(0,1fr) minmax(300px,30vw);grid-template-rows:minmax(0,1fr)}body.regie main{display:none}body.regie aside{grid-column:1;grid-row:1;border:0;padding-top:12px}body.regie #regie{grid-column:2;grid-row:1/3;display:flex;flex-direction:column;border:0;border-left:1px solid var(--line);border-radius:0;margin:0;padding:12px 14px;background:var(--field);min-height:0}
 body.regie.vb{grid-template-rows:42vh minmax(0,1fr)}body.regie.vb main{display:block;grid-column:1;grid-row:1}body.regie.vb aside{grid-row:2}
 body.regie #rchat{flex:1;height:auto;min-height:60px;border:0;padding:0;font-size:16px}body.regie #rchat p{margin-bottom:9px}#regie h2{margin:0 0 2px}#rcst{margin:0 0 10px;font-size:13px;color:var(--dim)}
 #rbar{display:none}body.regie #rbar{display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap}#rbar b{font:600 20px var(--serif);margin-right:auto}body.regie aside>h1,body.regie aside>.note{display:none}
-body.regie .scenes{grid-template-columns:repeat(6,1fr);margin:0}body.regie .scenes button{min-height:46px}body.regie #tabs{top:-12px;margin-top:8px}body.regie #tabs button{font-size:16px;padding:10px 2px}body.regie #secs{columns:290px;column-gap:26px}body.regie #secs section{break-inside:avoid}
+body.regie .scenes{grid-template-columns:repeat(auto-fit,minmax(92px,1fr));margin:0}body.regie .scenes button{min-height:46px}body.regie #tabs{top:-8px;margin-top:0}body.regie #tabs button{font-size:16px;padding:10px 2px}body.regie #secs.alles{columns:290px;column-gap:26px}body.regie #secs.alles section{break-inside:avoid}body.regie #secs:not(.alles) section.t:not(#homesec){columns:300px 3;column-gap:30px}body.regie #secs:not(.alles) section.t>*{break-inside:avoid}body.regie #secs:not(.alles) section.t>h2,body.regie #secs:not(.alles) section.t>.sg{column-span:all}body.regie #secs:not(.alles) .sg{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
 @media (max-width:900px){body.regie{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) 34vh}body.regie #regie{grid-column:1;grid-row:2;border-left:0;border-top:1px solid var(--gold)}body.regie.vb{grid-template-rows:30vh minmax(0,1fr) 28vh}body.regie.vb #regie{grid-row:3}body.regie .scenes{grid-template-columns:repeat(3,1fr)}}
 /* overgang tussen schermen */
 #trans{position:absolute;inset:0;z-index:8950;pointer-events:none;overflow:hidden}#trans i{position:absolute;top:-10%;bottom:-10%;left:-30%;width:160%;transform:translateX(-120%) skewX(-12deg)}#trans.veeg i{animation:veeg .86s cubic-bezier(.6,0,.35,1)}#trans i:nth-child(1){background:var(--gold)}#trans i:nth-child(2){background:var(--ember);animation-delay:.05s!important}#trans i:nth-child(3){background:#07052e;animation-delay:.1s!important}
@@ -143,13 +143,61 @@ body.regie .scenes{grid-template-columns:repeat(6,1fr);margin:0}body.regie .scen
 body.regie aside>.note,aside .kopnoot{display:none}.sg button{white-space:normal!important;line-height:1.2}
 body.regie aside>.row{margin-top:8px}.wie{max-height:170px;overflow-y:auto;border:1px solid var(--line);border-radius:4px;padding:2px 10px 8px;margin-top:6px}.wie label.ck{margin-top:6px}
 .sg button{position:relative}.sg button i{position:absolute;right:3px;top:1px;font:600 10px var(--ui);color:var(--ember)}.wijzig button{cursor:grab;border-style:dashed}.wijzig button.pak{border-color:var(--gold);color:var(--gold)}.wijzig button.over{background:#4640b0}
+#achter{position:absolute;inset:0;background:center/cover;pointer-events:none}#achter[hidden]{display:none}
+.deaths,.music,.goals,.msg,.timer,.poll,.aftel{border-radius:var(--hoek,0)}
+#stage.camvorm .cam.on{border-color:var(--rk)}#stage.camvorm .cam.on::after{display:none}
+#stage[data-cv=rond] .cam.on,#stage[data-cv=rond] .cam.on video,#stage[data-cv=rond] .cam.on::before{border-radius:var(--camr,40px)}
+#stage[data-cv=ovaal] .cam.on,#stage[data-cv=ovaal] .cam.on video,#stage[data-cv=ovaal] .cam.on::before{border-radius:50%}
+#stage[data-ce] .cam.on::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none}
+#stage[data-ce=vignet] .cam.on::before{background:radial-gradient(ellipse at center,transparent 42%,#000000e6 100%)}
+#stage[data-ce=film] .cam.on video{filter:sepia(.3) contrast(1.12) saturate(.85)}
+#stage[data-ce=film] .cam.on::before{--g:repeating-linear-gradient(90deg,transparent 0 3cqmin,#f1e8d6 3cqmin 8cqmin,transparent 8cqmin 11cqmin);background:var(--g) 0 3cqmin/100% 5cqmin no-repeat,var(--g) 0 calc(100% - 3cqmin)/100% 5cqmin no-repeat,linear-gradient(#0d0a08,#0d0a08) 0 0/100% 11cqmin no-repeat,linear-gradient(#0d0a08,#0d0a08) 0 100%/100% 11cqmin no-repeat,radial-gradient(ellipse at center,transparent 55%,#0009 100%)}
+#stage[data-ce=zwartwit] .cam.on video{filter:grayscale(1) contrast(1.1)}
+#stage[data-ce=zacht] .cam.on{border-color:transparent;background:none}#stage[data-ce=zacht] .cam.on video{mask-image:radial-gradient(ellipse at center,#000 52%,transparent 72%)}
+#ontwerp{position:fixed;inset:0;z-index:90;background:var(--panel);overflow-y:auto;padding:18px 22px 50px}
+.okop{display:flex;align-items:center;gap:12px;margin-bottom:4px}.okop h2{font-size:26px;margin:0 auto 0 0}
+.ogrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:12px}
+.okaart{padding:0;overflow:hidden;text-align:left;background:var(--field)}.okaart[aria-pressed=true]{outline:3px solid var(--gold);outline-offset:1px}.okaart canvas{display:block;width:100%;aspect-ratio:16/9}.okaart b{display:block;padding:7px 9px 2px;font-weight:600}.okaart small{display:block;padding:0 9px 8px;color:var(--dim);min-height:27px}
+.oband{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:4px 14px}.oband label{margin-top:8px}
+#ontwerp h3{font:600 18px var(--serif);margin:26px 0 2px}.oed{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,46%);gap:28px;align-items:start}.oed>div:last-child{position:sticky;top:0}
+.ovk{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:8px 0}.ovk button{padding:6px 2px}.ovk button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+#ovb{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border:1px solid var(--line)}#ovb #ovs{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;font-family:var(--serif)}#ovs canvas,#ovs .ach{position:absolute;inset:0;width:100%;height:100%;background:center/cover}
+.obg{display:grid;grid-template-columns:1fr auto auto;gap:6px;align-items:center;margin-top:6px}.ofout{color:#ffb3ab}
+@media (max-width:900px){.oed{grid-template-columns:minmax(0,1fr)}.oed>div:last-child{position:static;order:-1}}
+#home{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px;grid-auto-flow:dense;align-items:start}
+#home .tegel{display:block!important;border:1px solid var(--line)!important;border-radius:6px;background:#0a083a;padding:10px 12px!important;min-width:0}#home .tegel.br{grid-column:span 2}#home.wijzig .tegel{border:1px dashed var(--gold)!important;cursor:grab}
+.tk{display:flex;gap:4px;align-items:center;margin-bottom:8px}.tk h3{font:600 15px var(--serif);margin:0 auto 0 0}.tk button{padding:3px 8px;font-size:12px}.tk button:disabled{opacity:.35}
+.ti>*+*{margin-top:7px}.ti select{margin-top:0}.hrij{display:flex;gap:6px;align-items:center}.hrij>*{flex:1;min-width:0}.hrij .hg{flex:0 0 auto;min-width:64px;text-align:center;font-size:32px;line-height:1.1;font-weight:600;color:var(--ember);font-variant-numeric:tabular-nums}
+.tl>button,.tl>b{flex:0 0 auto;min-width:38px;text-align:center}.hg2,.hg3,.hg5{display:grid;gap:6px;grid-template-columns:repeat(2,minmax(0,1fr))}.hg3{grid-template-columns:repeat(auto-fill,minmax(108px,1fr))}.hg5{grid-template-columns:repeat(4,1fr)}.hg2 button,.hg3 button{min-height:40px;line-height:1.2;overflow-wrap:anywhere}
+.hdl{display:flex}.hdl button:first-child{flex:1;border-radius:4px 0 0 4px}.hdl button:last-child{border-radius:0 4px 4px 0;padding:0 9px}.hvk{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}.hvk label{margin-top:5px}.hvol{display:grid;grid-template-columns:104px 1fr;align-items:center;gap:8px;margin:0}
+.okaart{display:flex;flex-direction:column;justify-content:flex-start}#h-bij{display:flex;flex-wrap:wrap;gap:6px}
+@media (max-width:640px){#home .tegel.br{grid-column:auto}}body:not(.regie) #home .tegel.br{grid-column:auto}
+.aftel{border-top:3px solid var(--rk);display:grid;place-content:center;text-align:center;overflow:hidden}.aftel.off{display:none}.aftel span{font-size:min(20cqh,9cqw);line-height:1.2;color:var(--gold)}.aftel b{font-size:min(56cqh,26cqw);line-height:1;font-weight:400;font-variant-numeric:lining-nums tabular-nums}.aftel.klaar b{color:var(--ember)}
+#rtop{position:relative;z-index:70}#rij2{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:10px}#rij2 #hs{flex:1 1 300px;margin:0!important}#rij2 #rbar{margin:0!important}#rij2 #rbar b{display:none}#rtool{display:flex;gap:6px}#rtool button[aria-expanded=true]{border-color:var(--gold);color:var(--gold);background:var(--field)}#hs.fout{padding:4px 10px}
+#rpop{position:absolute;left:16px;top:calc(100% + 6px);width:min(380px,calc(100vw - 32px));max-height:72vh;overflow-y:auto;background:var(--panel);border:1px solid var(--gold);border-radius:6px;padding:4px 16px 14px;box-shadow:0 14px 40px #000a}#rpop section{border:0;padding:10px 0 0}#rpop .hh{pointer-events:none}#rpop .hh::after{display:none}#rpop .popx{float:right;margin-top:8px;padding:4px 9px}
+#rspot{border-top:1px solid var(--line);margin-top:8px;padding-top:10px;flex:none}#rspot h2{font-size:15px;margin:0 0 6px}#rspot iframe{display:block;width:100%;height:152px;border:0;border-radius:8px;margin-top:8px}#rspot .hrij button{flex:none}#rspot .spl{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px;max-height:96px;overflow-y:auto}#rspot .spl button{padding:4px 8px;font-size:13px}#rspot input{margin:0!important}
+body.regie #secs:not(.alles) #homesec>h2{display:none}
+/* regie: schermknoppen boven, dan voorbeeld en soundboard, chat smal rechts */
+#rtop,#rsnd{display:none}
+body.regie{--vh:min(36vh,24vw);grid-template-columns:auto minmax(0,1fr) clamp(240px,19vw,330px);grid-template-rows:auto auto minmax(0,1fr)}
+body.regie #rtop{display:block;grid-column:1/-1;grid-row:1;padding:10px 16px 0;background:var(--panel);border-bottom:1px solid var(--line)}
+body.regie #rtop .scenes{grid-template-columns:repeat(auto-fit,minmax(100px,1fr));margin:0 0 10px}body.regie #rtop .scenes button{min-height:48px;font-size:16px;font-weight:600}
+body.regie #rbar{margin-bottom:8px}body.regie #hs{margin-bottom:8px}
+body.regie #rsnd{display:block;grid-column:1/3;grid-row:2;height:var(--vh);overflow-y:auto;background:var(--panel);padding:12px 16px}
+body.regie.vb main{display:block;grid-column:1;grid-row:2;height:var(--vh);width:calc(var(--vh)*16/9)}body.regie.vb #rsnd{grid-column:2}
+body.regie.vb{grid-template-rows:auto auto minmax(0,1fr)}
+body.regie aside,body.regie.vb aside{grid-column:1/3;grid-row:3;border-top:1px solid var(--line);padding-top:8px}
+body.regie #regie,body.regie.vb #regie{grid-column:3;grid-row:2/4;border-left:1px solid var(--line);border-top:0;font-size:14px}body.regie #rchat{font-size:14px}
+#rsnd .hg3{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}#rsnd button{position:relative;min-height:42px;line-height:1.2;padding:6px}#rsnd button i{position:absolute;right:4px;top:1px;font:600 10px var(--ui);color:var(--ember)}
+@media (max-width:900px){body.regie,body.regie.vb{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) 24vh}body.regie.vb main{display:none}body.regie #rsnd,body.regie.vb #rsnd{grid-column:1;height:auto;max-height:23vh;padding:8px 12px}body.regie aside,body.regie.vb aside{grid-column:1}body.regie #regie,body.regie.vb #regie{grid-column:1;grid-row:4;border-left:0;border-top:1px solid var(--gold)}body.regie #rtop{padding:8px 12px 0}body.regie #rtop .scenes{grid-template-columns:repeat(4,1fr)}body.regie #rtop .scenes button{min-height:38px;font-size:14px;padding:4px}body.regie #rbar b{display:none}}
 #macvraag{position:fixed;z-index:9999;left:50%;top:50%;transform:translate(-50%,-50%);padding:22px 34px;font-size:22px}#macvraag[hidden]{display:none!important}#hs{display:none}body.regie #hs{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;margin-bottom:10px}#hs span i{font-style:normal;margin-right:14px;display:inline-block}#hs span i::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#83c85c;margin-right:6px}#hs span i.x::before{background:#ff5a4f}#hs span i.x{color:#ffb3ab}#hs span i.g{color:var(--dim)}#hs span i.g::before{background:#6b66b0}#kp{margin-left:auto}#hsk,#kp{padding:5px 10px}#hs.fout{border:1px solid #ff5a4f;border-radius:4px;padding:8px 10px}
+body.regie.vb #rpop{left:calc(var(--vh)*16/9 + 12px)}@media (max-width:900px){body.regie.vb #rpop{left:16px}}
 </style>
 </head>
 <body>
 <div id="greep"></div><button id="macvraag" hidden></button>
 <div id="toast" role="status" hidden></div>
-<main id="main"><div id="stage" aria-label="Streambeeld"><canvas id="waves" width="1280" height="720"></canvas><canvas id="deco" width="1280" height="720" hidden></canvas><canvas id="show" width="1920" height="1080" hidden></canvas><div id="trans"></div><canvas id="draw" width="1920" height="1080"></canvas><div id="fx"></div></div></main>
+<main id="main"><div id="stage" aria-label="Streambeeld"><canvas id="waves" width="1280" height="720"></canvas><div id="achter" hidden></div><canvas id="deco" width="1280" height="720" hidden></canvas><canvas id="show" width="1920" height="1080" hidden></canvas><div id="trans"></div><canvas id="draw" width="1920" height="1080"></canvas><div id="fx"></div></div></main>
 <aside>
 <h1>Jasper.tv</h1>
 <div id="nieuw" hidden style="border:1px solid var(--gold);border-radius:4px;padding:10px 12px;margin-bottom:12px"><b>Er is een nieuwe versie.</b><p class="note" style="margin:4px 0 10px">Je teller en indeling blijven staan. Deel je een scherm of app, dan kies je die daarna opnieuw.</p><button id="ververs" class="go">Nu verversen</button></div>
@@ -163,7 +211,7 @@ body.regie aside>.row{margin-top:8px}.wie{max-height:170px;overflow-y:auto;borde
 <div id="bnote"><button id="inst" style="width:100%;margin-top:8px">Installeren als app, zonder adresbalk</button><p class="note" id="instn">Eenmalig. Dan is de rand met het adres boven je stream weg.</p></div>
 
 <div class="scenes" role="group" aria-label="Scherm kiezen"><button data-sc="game">1 Game</button><button data-sc="cam">2 Camera</button><button data-sc="break">3 Pauze</button><button data-sc="end">4 Einde</button></div>
-<div class="row"><button class="tog" id="camoff">Camera uit (C)</button><button class="tog" id="mute">Geluid uit (M)</button></div>
+<div class="row"><button class="tog" id="camoff">Camera uit (C)</button><button class="tog" id="micuit">Mic uit (Q)</button><button class="tog" id="mute">Geluid uit (M)</button></div>
 <p class="note kopnoot">Elk scherm heeft een eigen indeling. Wat je versleept, geldt voor het gekozen scherm.</p>
 
 <section style="margin-top:16px"><h2>Telefoon</h2>
@@ -173,6 +221,9 @@ body.regie aside>.row{margin-top:8px}.wie{max-height:170px;overflow-y:auto;borde
 <div class="row"><button id="rl">Link kopiëren</button><button id="rn">Nieuwe code</button></div></div>
 <p class="status" id="rstat" role="status">Nog niet gekoppeld.</p></section>
 
+<section id="homesec"><h2>Home</h2><div id="home"></div>
+<div id="h-uit" hidden><h3 id="h-bijt" style="font-size:15px;margin:14px 0 6px">Tegel toevoegen</h3><div id="h-bij"></div><p class="note">Sleep een tegel om hem te verplaatsen, of gebruik de pijltjes.</p><div class="row"><button id="h-std">Terug naar standaard</button></div></div>
+<div class="row"><button id="h-edit">Home aanpassen</button></div></section>
 <section><h2>Beeld</h2>
 <button id="perm">Camera en geluid toestaan</button>
 <label>Beeld of scherm<select id="s-game"></select></label>
@@ -201,6 +252,10 @@ body.regie aside>.row{margin-top:8px}.wie{max-height:170px;overflow-y:auto;borde
 <div id="au-mac2" hidden><input type="range" id="v-mac2" min="0" max="1.5" step=".01" aria-label="Volume Spotify of een andere app"><div class="meter"><i id="m-mac2"></i></div><button data-mg="mac2" data-w="uit">Stoppen</button></div>
 <p class="status" id="st-mac2" role="status"></p>
 <p class="note">Alles speelt tegelijk, elk met eigen volume. Logic en Spotify werken zonder extra programma op macOS 14.2 of nieuwer. Geeft <b>Venster kiezen</b> geen geluid, neem dan één keer <b>Hele Mac</b>: daar zitten Logic en Spotify samen in. Kijkers horen dan ook meldingen, en vrienden in je Discord-gesprek kunnen zichzelf terughoren.</p>
+<label>Microfoon via Jasper.tv (mag leeg)<select id="s-mi"></select></label>
+<input type="range" id="v-mi" min="0" max="1.5" step=".01" aria-label="Volume microfoon"><div class="meter"><i id="m-mi"></i></div>
+<label class="ck"><input type="checkbox" id="mono-mi" checked>Maak mono, zodat je aan beide kanten klinkt</label>
+<p class="note">Kies hier je microfoon alleen als je hem in Discord dempt. Dan werkt de knop <b>Mic uit</b> voor alleen je stem. Praat je gewoon via Discord, laat dit dan leeg en demp je microfoon in Discord met Command + Shift + M.</p>
 <p class="status" id="astat" role="status">Nog geen geluid gekozen.</p>
 <p class="note">Kies hier niet de microfoon waarmee je in Discord praat, anders hoort iedereen je dubbel.</p>
 </section>
@@ -269,6 +324,12 @@ body.regie aside>.row{margin-top:8px}.wie{max-height:170px;overflow-y:auto;borde
 <p class="status" id="dstat" role="status">Niet verbonden.</p>
 </section>
 
+<section><h2>Timer</h2>
+<label style="margin-top:0">Soort<select id="af-op"><option value="">Aftellen</option><option value="1">Stopwatch</option></select></label>
+<label>Tekst erboven<input type="text" id="af-t" maxlength="60"></label>
+<div id="af-z"><label>Minuten<input type="number" id="af-m" min="0.5" max="600" step="0.5"></label><div class="row"><button data-af="1">1</button><button data-af="3">3</button><button data-af="5">5</button><button data-af="10">10</button><button data-af="15">15</button><button data-af="30">30</button></div><label>Geluid als hij klaar is<select id="af-s"></select></label></div>
+<div class="row"><button class="go" id="af-go">Timer starten</button></div><div class="row"><button id="af-p1">+1 min</button><button id="af-x">Stoppen en verbergen</button></div>
+<p class="status" id="af-st">Staat uit.</p></section>
 <section><h2>Tekenen</h2>
 <div class="row" style="margin-top:0"><button id="d-on" class="tog"></button><button id="d-e" class="tog">Gum</button></div>
 <div class="kl" id="d-c" role="group" aria-label="Kleur"></div>
@@ -288,15 +349,9 @@ body.regie aside>.row{margin-top:8px}.wie{max-height:170px;overflow-y:auto;borde
 <label class="ck"><input type="checkbox" id="b-mute">Geluid 1 en schermgeluid uit tijdens de pauze</label></section>
 
 <section><h2>Stijl</h2>
-<label>Thema<select id="theme"></select></label>
-<label class="ck"><input type="checkbox" id="th-a">Thema past zich aan het spel aan</label>
-<label class="ck" id="decol"><input type="checkbox" id="th-d">Kerstlampjes en sneeuw over het beeld</label>
-<div class="row"><label style="margin:0">Accent<input type="color" id="c1"></label><label style="margin:0">Cijfer<input type="color" id="c2"></label></div>
-<label>Overgang tussen schermen<select id="tr"><option value="veeg">Kleurige veeg</option><option value="fade">Vervagen</option><option value="">Geen</option></select></label>
-<label>Lettertype<select id="font"><option value="serif">Klassiek</option><option value="sans">Strak</option><option value="mono">Typemachine</option><option value="hand">Handgeschreven</option></select></label>
-<label class="ck"><input type="checkbox" id="wv">Bewegende achtergrond</label>
-<label>Zichtbaarheid van de randen<input type="range" id="rand" min="0" max="1" step=".05"></label>
-<label>Donkerte van de blokken<input type="range" id="blk" min="0" max="1" step=".05"></label></section>
+<button class="go" id="o-open">Thema's ontwerpen en kiezen</button>
+<label>Thema dat nu in beeld is<select id="theme"></select></label>
+<label>Overgang tussen schermen<select id="tr"><option value="veeg">Kleurige veeg</option><option value="fade">Vervagen</option><option value="">Geen</option></select></label></section>
 
 <section><h2>Extra's</h2>
 <label class="ck"><input type="checkbox" id="x-emo">Emotes uit de chat laten opstijgen</label>
@@ -326,7 +381,11 @@ body.regie aside>.row{margin-top:8px}.wie{max-height:170px;overflow-y:auto;borde
 
 <section><h2>Op het scherm</h2>
 <p class="note" style="margin-top:0">Sleep om te verplaatsen, trek aan de gouden hoek voor de grootte.</p>
-<div id="selbox" hidden><b id="selname"></b><div class="grid9" id="grid9" role="group" aria-label="Snel plaatsen"></div><label>Hele blok<input type="range" id="op" min=".1" max="1" step=".05"></label><label id="bol">Achtergrond van dit blok<input type="range" id="bo" min="0" max="1" step=".05"></label><label id="rol">Rand van dit blok<input type="range" id="ro" min="0" max="1" step=".05"></label><div class="row"><button id="bzero">Zelfde als de rest</button></div></div>
+<div id="ontwerp" hidden role="dialog" aria-label="Thema's"><div class="okop"><h2>Thema's</h2><button id="o-dicht">Sluiten</button></div>
+<h3>1. Kies waar je een thema gebruikt</h3><p class="note">Een scherm zonder eigen thema volgt je spel. Een spel zonder eigen thema volgt het standaardthema.</p><div class="oband" id="o-gebruik"></div>
+<h3>2. Kies een thema om te bekijken of aan te passen</h3><div class="ogrid" id="o-lijst"></div>
+<div id="o-ed"></div></div>
+<div id="selbox" hidden><b id="selname"></b><div class="grid9" id="grid9" role="group" aria-label="Snel plaatsen"></div><label>Hele blok<input type="range" id="op" min=".1" max="1" step=".05"></label><label id="bol">Achtergrond van dit blok<input type="range" id="bo" min="0" max="1" step=".05"></label><label id="rol">Rand van dit blok<input type="range" id="ro" min="0" max="1" step=".05"></label><label class="ck" id="tidl"><input type="checkbox" id="tid"><span></span></label><div class="row"><button id="bzero">Zelfde als de rest</button></div></div>
 <div id="layers"></div>
 <div class="row"><button id="reset">Indeling herstellen</button></div>
 </section>
@@ -347,10 +406,10 @@ body.regie aside>.row{margin-top:8px}.wie{max-height:170px;overflow-y:auto;borde
 </section>
 </aside>
 
-<script src="qrcode.js?v=20261224190711"></script><script src="koppeling.js?v=20261224190711"></script>
+<script src="qrcode.js?v=20261224193101"></script><script src="koppeling.js?v=20261224193101"></script>
 <script>
 "use strict";
-const VERSIE="20261224190711";
+const VERSIE="20261224193101";
 const $=id=>document.getElementById(id), KEY='jaspertv.state', TKEY='jaspertv.token';
 const BOSSES=['Onderweg','Iudex Gundyr','Vordt of the Boreal Valley','Curse-Rotted Greatwood','Crystal Sage','Abyss Watchers','Deacons of the Deep','High Lord Wolnir','Old Demon King','Pontiff Sulyvahn','Aldrich, Devourer of Gods','Yhorm the Giant','Dancer of the Boreal Valley','Dragonslayer Armour','Oceiros, the Consumed King','Champion Gundyr','Ancient Wyvern','Nameless King','Lothric, Younger Prince','Soul of Cinder',"Champion's Gravetender",'Sister Friede','Demon Prince','Halflight, Spear of the Church','Darkeater Midir','Slave Knight Gael'];
 const layout=()=>[
@@ -363,19 +422,27 @@ const layout=()=>[
  {id:'chat',type:'chat',x:40,y:560,w:520,h:450},
  {id:'goals',type:'goals',x:1460,y:415,w:420,h:175},
  {id:'timer',type:'timer',x:1600,y:320,w:280,h:80,off:true},
+ {id:'aftel',type:'aftel',x:760,y:40,w:400,h:150},
  {id:'poll',type:'poll',x:1340,y:600,w:540,h:400},
  {id:'ticker',type:'ticker',x:0,y:1020,w:1920,h:60,off:true}];
-const overs=()=>({cam:{cam:{x:0,y:0,w:1920,h:1080,z:5},game:{x:1400,y:770,w:480,h:270,z:25}},break:{game:{off:true},cam:{off:true},deaths:{off:true},pause:{off:false}},end:{game:{off:true},cam:{off:true},deaths:{off:true},chat:{off:true},music:{off:true},goals:{off:true},recap:{off:false}}});
+const overs=()=>({muz:{game:{off:true},deaths:{off:true},goals:{off:true},cam:{x:60,y:60,w:1240,h:700},music:{x:60,y:800,w:1240,h:200},chat:{x:1360,y:60,w:500,h:940}},cam:{cam:{x:0,y:0,w:1920,h:1080,z:5},game:{x:1400,y:770,w:480,h:270,z:25}},break:{game:{off:true},cam:{off:true},deaths:{off:true},pause:{off:false}},end:{game:{off:true},cam:{off:true},deaths:{off:true},chat:{off:true},music:{off:true},goals:{off:true},recap:{off:false}}});
 const THEMES={golf:['Neongolven','#ff62d2','#4fe3ff','sans','golf','9 7 48','linear-gradient(#030228,#08045a 55%,#07033f)'],
 kerst:['Kerst','#ffd166','#ff6b5e','serif','kerst','9 36 30','linear-gradient(#04101f,#0a2a3a 60%,#123f3a)'],
 as:['Dark Souls','#d3aa5c','#e2612f','serif','vuur','14 11 9','linear-gradient(#0a0908,#17110d 60%,#3a190c)'],
 gta:['GTA','#ff8fb8','#ffd25e','sans','stad','40 14 56','linear-gradient(#24104f,#8a2a7a 38%,#f0605a 58%,#ffb35c 72%)'],
 rl:['Rocket League','#ff9a3d','#4db8ff','sans','arena','5 20 52','linear-gradient(#030a1f,#0a2050 45%,#06143a)'],bloed:['Bloedrood','#d9574a','#f0e4d8','serif'],maan:['Maanlicht','#8fb8e8','#e8f1ff','serif'],moeras:['Gifmoeras','#9dbf5a','#d6e85c','serif'],neon:['Neon','#ff5fc4','#59e3ff','sans'],kaal:['Rustig wit','#ffffff','#ffffff','sans']};
 const FONTS={serif:'"Hoefler Text",Palatino,"Palatino Linotype",Georgia,serif',sans:'"Avenir Next",Avenir,system-ui,sans-serif',mono:'"American Typewriter","Courier New",monospace',hand:'"Bradley Hand","Segoe Print","Comic Sans MS",cursive'};
+/* thema's: ingebouwde staan vast, eigen thema's staan in S.themas; S.style is altijd het thema dat nu in beeld is */
+const THB={b:.75,r:1,w:true,deco:true,cv:'',cr:40,ce:'',ho:0,tk:'',pt:'',ps:'',et:'',bg:{}};
+const presetTh=k=>{const t=THEMES[k];return{...THB,bg:{},id:k,n:t[0],th:k,c1:t[1],c2:t[2],f:t[3]}};
 const T=(n,b='')=>({n,d:0,done:false,b});
 const presets=()=>({ds3:{n:'Dark Souls III',mode:'boss',bosses:BOSSES.map(n=>T(n)),cur:1},gta:{n:'GTA',mode:'tel',bosses:[T('Deaths','*')],cur:0},rl:{n:'Rocket League',mode:'tel',bosses:[T('Gewonnen','GEWONNEN'),T('Verloren','VERLOREN'),T('Doelpunten','DOELPUNT')],cur:0}});
-const fresh=()=>({items:layout(),bosses:BOSSES.map(n=>({n,d:0,done:false})),cur:1,dev:{},lab:{},scrOn:true,vol:{a1:1,a2:1,scr:1},mono:{},mirror:false,ttl:30,cfs:28,chan:'',over:overs(),scene:'game',camOff:false,muted:false,brk:{t:'Even pauze',s:'Zo terug',m:5,mute:true,end:0},v:2,style:{th:'golf',c1:'#ff62d2',c2:'#4fe3ff',f:'sans',b:.75,w:true},x:{emo:true,ban:true,cmd:true,dt:'JASPER IS DOOD',pt:'JASPER IS OPGEPAKT',tk:'Welkom bij Jasper.tv! Praat mee in #jasper-tv op Discord'},tm:{ms:0,at:0},poll:null,keys:{},game:'ds3',mode:'boss',gname:'Dark Souls III',games:presets(),tr:'veeg',mu:{on:false,who:''},goals:[],draw:{c:'#ff62d2',w:10,f:0},snd:{v:.8,own:[],d:'',w:'',f:'',eq:false},live:{aan:false,a:'Ik ben live en speel {spel}!',b:'Ik ga nu {spel} spelen!',w:true,g:false,e:'',m:false,wie:[]},log:[],ses:null,endT:'Dat was de stream'});
-function merge(o){const f=fresh(),n={...f,...o};for(const k of['live','snd','draw','mu','keys','dev','lab','vol','mono','brk','style','x','tm'])n[k]={...f[k],...(o[k]||{})};n.games={...f.games,...(o.games||{})};n.over={};for(const k in f.over)n.over[k]={...f.over[k],...((o.over||{})[k]||{})};
+const fresh=()=>({items:layout(),bosses:BOSSES.map(n=>({n,d:0,done:false})),cur:1,dev:{},lab:{},scrOn:true,vol:{a1:1,a2:1,scr:1},mono:{},mirror:false,ttl:30,cfs:28,chan:'',over:overs(),scene:'game',camOff:false,muted:false,brk:{t:'Even pauze',s:'Zo terug',m:5,mute:true,end:0},v:2,style:{th:'golf',c1:'#ff62d2',c2:'#4fe3ff',f:'sans',b:.75,w:true},x:{emo:true,ban:true,cmd:true,dt:'JASPER IS DOOD',pt:'JASPER IS OPGEPAKT',tk:'Welkom bij Jasper.tv! Praat mee in #jasper-tv op Discord'},tm:{ms:0,at:0},poll:null,keys:{},game:'ds3',mode:'boss',gname:'Dark Souls III',games:presets(),tr:'veeg',mu:{on:false,who:''},goals:[],draw:{c:'#ff62d2',w:10,f:0},snd:{v:.8,own:[],d:'',w:'',f:'',eq:false},live:{aan:false,a:'Ik ben live en speel {spel}!',b:'Ik ga nu {spel} spelen!',w:true,g:false,e:'',m:false,wie:[]},log:[],ses:null,endT:'Dat was de stream',af:{t:'Timer',m:5,op:false,s:'bel',end:0,rest:0,st:0,aan:false,loopt:false},spl:[],themas:{},gebruik:{alles:'golf',cam:'',break:'',end:'',muz:''}});
+function merge(o){const f=fresh(),n={...f,...o};for(const k of['live','snd','draw','mu','keys','dev','lab','vol','mono','brk','style','x','tm','af'])n[k]={...f[k],...(o[k]||{})};n.games={...f.games,...(o.games||{})};n.over={};for(const k in f.over)n.over[k]={...f.over[k],...((o.over||{})[k]||{})};
+ n.themas={...(o.themas||{})};n.gebruik={...f.gebruik,...(o.gebruik||{})};
+ if(!o.gebruik&&o.style&&THEMES[n.style.th]){const q=n.style,p=presetTh(q.th),k=['c1','c2','f','b','r','w','deco'];if(k.some(x=>q[x]!==undefined&&q[x]!==p[x])){const id='tmijn';n.themas[id]={...p,...Object.fromEntries(k.filter(x=>q[x]!==undefined).map(x=>[x,q[x]])),id,n:'Mijn thema'};n.gebruik.alles=id}else n.gebruik.alles=q.th;
+  if(q.auto)for(const[g,t]of[['ds3','as'],['gta','gta'],['rl','rl']])if(n.games[g])n.games[g].th=n.themas.tmijn&&n.themas.tmijn.th===t?'tmijn':t}
+ if(o.over&&!o.over.muz)for(const i of n.items||[])if(i.type==='image'||i.type==='text')n.over.muz[i.id]={off:true};
  if(!(o.v>=2)){n.v=2;if(n.style.th==='as')n.style=f.style}
  layout().forEach((d,k)=>{if(!n.items.some(i=>i.id===d.id))n.items.splice(k,0,d)});if(!o.over?.end)n.items.forEach(i=>{if(i.type==='image'||i.type==='text')n.over.end[i.id]={off:true}});return n}
 let S=fresh();
@@ -401,12 +468,12 @@ const idb=async(mode,f)=>{const d=await db;if(!d)return;return new Promise(r=>{c
 const stage=$('stage'),nodes={};let scale=1,sel=null;
 function fit(){const m=$('main');if(!m.clientWidth)return;scale=Math.min(m.clientWidth/1920,m.clientHeight/1080);stage.style.transform=`translate(${(m.clientWidth-1920*scale)/2}px,${(m.clientHeight-1080*scale)/2}px) scale(${scale})`}
 new ResizeObserver(fit).observe($('main'));
-const NAMES={game:'Beeld',cam:'Webcam',deaths:'Teller',chat:'Discord-chat',image:'Plaatje',pause:'Pauzescherm',recap:'Overzicht',music:'Spotify-nummer',goals:'Doelen',ticker:'Lichtkrant',timer:'Speeltijd',poll:'Poll'};
+const NAMES={game:'Beeld',cam:'Webcam',deaths:'Teller',chat:'Discord-chat',image:'Plaatje',pause:'Pauzescherm',recap:'Overzicht',music:'Spotify-nummer',goals:'Doelen',ticker:'Lichtkrant',timer:'Speeltijd',poll:'Poll',aftel:'Timer'};
 const label=i=>i.type==='text'?'Tekst: '+i.text.split('\n')[0]:i.name||NAMES[i.type];
 const P=i=>S.scene==='game'?i:{...i,...((S.over[S.scene]||{})[i.id]||{})};
 const W=i=>S.scene==='game'?i:((S.over[S.scene]??={})[i.id]??={});
 const camRatio=o=>{const v=nodes.cam.querySelector('video');return v.videoWidth&&v.videoHeight&&nodes.cam.classList.contains('on')?v.videoWidth/v.videoHeight:o.w/o.h};
-function place(it){const n=nodes[it.id],i=P(it),k=S.items.indexOf(it);n.style.cssText=`opacity:${i.op??1};${i.bo!=null?`--blk:${i.bo};`:''}${i.ro!=null?`--rand:${i.ro};`:''}${i.type==='chat'?`--fs:${S.cfs}px;`:''}`+`left:${i.x}px;top:${i.y}px;z-index:${i.z??k*10};`+(i.type==='text'?`font-size:${i.h}px;color:${i.color}`:`width:${i.w}px;height:${i.h}px`);n.classList.toggle('off',!!i.off||(i.type==='poll'&&!S.poll)||(i.type==='cam'&&S.camOff&&document.body.classList.contains('live')));n.classList.toggle('sel',sel===i.id)}
+function place(it){const n=nodes[it.id],i=P(it),k=S.items.indexOf(it);n.style.cssText=`opacity:${i.op??1};${i.bo!=null?`--blk:${i.bo};`:''}${i.ro!=null?`--rand:${i.ro};`:''}${i.type==='chat'?`--fs:${S.cfs}px;`:''}`+`left:${i.x}px;top:${i.y}px;z-index:${i.z??k*10};`+(i.type==='text'?`font-size:${i.h}px;color:${i.color}`:`width:${i.w}px;height:${i.h}px`);n.classList.toggle('off',!!i.off||(!!it.tid&&it.tid!==S.style.id)||(i.type==='poll'&&!S.poll)||(i.type==='aftel'&&!S.af.aan)||(i.type==='cam'&&S.camOff&&document.body.classList.contains('live')));n.classList.toggle('sel',sel===i.id)}
 function make(i){
  const n=nodes[i.id]=el('div','item '+i.type);
  if(i.type==='game'||i.type==='cam'){const v=el('video');v.muted=true;v.playsInline=true;v.autoplay=true;n.append(v,el('div','tag',i.type==='game'?'Kies je beeld of scherm bij Beeld':'Webcam'))}
@@ -415,7 +482,7 @@ function make(i){
  if(i.type==='image'){const g=el('img');g.alt='';n.append(g);idb('readonly',s=>s.get(i.id)).then(b=>{if(b)g.src=URL.createObjectURL(b)})}
  if(i.type==='text')n.append(el('span','',i.text));
  if(i.type==='pause')n.append(el('div','pt'),el('div','ps'),el('div','pc'));
- if(i.type==='recap')n.append(el('div','rc'));if(i.type==='goals'){n.append(el('div','gl'));n.classList.add('none')}if(i.type==='music'){const m=el('div','mu'),t=el('div'),g=el('img');g.alt='';t.append(el('b'),el('span'),el('i'));m.append(g,t);n.append(m);n.classList.add('none')}if(i.type==='ticker')n.append(el('span'));if(i.type==='timer')n.append(el('div'));if(i.type==='poll')n.append(el('div'));
+ if(i.type==='recap')n.append(el('div','rc'));if(i.type==='goals'){n.append(el('div','gl'));n.classList.add('none')}if(i.type==='music'){const m=el('div','mu'),t=el('div'),g=el('img');g.alt='';t.append(el('b'),el('span'),el('i'));m.append(g,t);n.append(m);n.classList.add('none')}if(i.type==='ticker')n.append(el('span'));if(i.type==='timer')n.append(el('div'));if(i.type==='poll')n.append(el('div'));if(i.type==='aftel')n.append(el('span'),el('b'));
  const h=el('div','handle');n.append(h);
  n.onpointerdown=e=>{if(document.body.classList.contains('live')||e.button)return;e.preventDefault();document.activeElement.blur();select(i.id);
   const rs=e.target===h,sx=e.clientX,sy=e.clientY,o={...P(i)},q=W(i);n.setPointerCapture(e.pointerId);
@@ -427,7 +494,7 @@ function make(i){
   n.onpointerup=n.onpointercancel=()=>{n.onpointermove=null;save()}};
  stage.append(n);place(i);
 }
-function select(id){sel=id;S.items.forEach(place);const i=S.items.find(x=>x.id===id),t=i&&i.type==='text';$('textedit').hidden=!t;if(t){$('tval').value=i.text;$('tcol').value=i.color}$('selbox').hidden=!i;if(i){$('selname').textContent=label(i);$('op').value=P(i).op??1;const q=P(i);$('bo').value=q.bo??S.style.b;$('ro').value=q.ro??S.style.r??1;$('bol').hidden=!['deaths','chat','music','goals','ticker','timer','poll','recap'].includes(i.type);$('rol').hidden=!['cam','deaths','music','goals','ticker','poll'].includes(i.type);$('bzero').parentNode.hidden=$('bol').hidden&&$('rol').hidden}}
+function select(id){sel=id;S.items.forEach(place);const i=S.items.find(x=>x.id===id),t=i&&i.type==='text';$('textedit').hidden=!t;if(t){$('tval').value=i.text;$('tcol').value=i.color}$('selbox').hidden=!i;if(i){$('selname').textContent=label(i);$('op').value=P(i).op??1;const q=P(i);$('bo').value=q.bo??S.style.b;$('ro').value=q.ro??S.style.r??1;$('bol').hidden=!['deaths','chat','music','goals','ticker','timer','poll','recap','aftel'].includes(i.type);$('rol').hidden=!['cam','deaths','music','goals','ticker','poll','aftel'].includes(i.type);{const v=['image','text'].includes(i.type);$('tidl').hidden=!v;$('tid').checked=!!i.tid;$('tidl').lastChild.textContent='Alleen bij thema '+(thema(i.tid||S.style.id)?.n||'')}$('bzero').parentNode.hidden=$('bol').hidden&&$('rol').hidden}}
 $('main').addEventListener('pointerdown',e=>{if(e.target===stage||e.target===$('main'))select(null)});
 function layers(){const L=$('layers');L.replaceChildren();[...S.items].reverse().forEach(i=>{const r=el('div','lay'+(P(i).off?' off':'')),b=(t,a,f)=>{const x=el('button','',t);if(a){x.title=a;x.setAttribute('aria-label',a+': '+label(i))}x.onclick=()=>{f();S.items.forEach(place);layers();save()};r.append(x)};
  b(label(i),'',()=>select(i.id));
@@ -436,7 +503,7 @@ function layers(){const L=$('layers');L.replaceChildren();[...S.items].reverse()
  if(i.type==='image'||i.type==='text')b('✕','Verwijderen',()=>{S.items=S.items.filter(x=>x!==i);nodes[i.id].remove();delete nodes[i.id];if(sel===i.id)select(null);if(i.type==='image')idb('readwrite',s=>s.delete(i.id))});
  else b('↓','Naar achteren',()=>{const k=S.items.indexOf(i);if(k>0){S.items.splice(k,1);S.items.splice(k-1,0,i)}});
  L.append(r)})}
-const only=i=>{if(S.scene==='game')for(const k of['cam','break','end'])(S.over[k]??={})[i.id]={off:true};else{i.off=true;W(i).off=false}};
+const only=i=>{if(S.scene==='game')for(const k of['cam','break','end','muz'])(S.over[k]??={})[i.id]={off:true};else{i.off=true;W(i).off=false}};
 const uid=()=>'i'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 async function addImage(f){if(!f||!f.type.startsWith('image/'))return;const u=URL.createObjectURL(f),g=new Image();g.src=u;try{await g.decode()}catch{return}const w0=g.naturalWidth||400,h0=g.naturalHeight||400,k=Math.min(1,600/w0,500/h0);URL.revokeObjectURL(u);
  const i={id:uid(),type:'image',name:f.name||'Plaatje',x:660,y:300,w:Math.round(w0*k),h:Math.round(h0*k)};await idb('readwrite',s=>s.put(f,i.id));only(i);S.items.push(i);make(i);select(i.id);layers();save()}
@@ -476,7 +543,7 @@ $('delboss').onclick=()=>{const b=S.bosses[S.cur];if(!b.eigen)return;S.bosses.sp
 $('newboss').onkeydown=e=>{if(e.key==='Enter')$('addboss').click()};
 
 /* spellen: het actieve spel staat in S, de rest in S.games */
-const park=()=>{S.games[S.game]={n:S.gname,mode:S.mode,bosses:S.bosses,cur:S.cur,ses:S.ses}};
+const park=()=>{S.games[S.game]={...(S.games[S.game]?.th?{th:S.games[S.game].th}:{}),n:S.gname,mode:S.mode,bosses:S.bosses,cur:S.cur,ses:S.ses}};
 function gameList(){$('game').replaceChildren(...Object.entries(S.games).map(([k,v])=>{const o=el('option','',v.n);o.value=k;return o}));$('game').value=S.game}
 function setGame(k){park();const v=S.games[k];if(!v)return;Object.assign(S,{game:k,gname:v.n,mode:v.mode,bosses:v.bosses,cur:v.cur||0,ses:v.ses||{base:v.bosses.map(b=>b.d)}});gameList();deaths();drawRecap();drawKeys();themeFor();lvUi();lvWissel();save()}
 $('game').onchange=e=>setGame(e.target.value);
@@ -504,7 +571,7 @@ const boss=x=>(x.done?'✓ ':'')+x.n;
 function drawRecap(){const R=report(),b=nodes.recap.firstChild,row=(a,c,d,k='')=>{const e=el('div','rw '+k);e.append(el('span','',a),el('span','',c),el('span','',d));return e},big=el('div','big'),rows=el('div','rows'),N=R.rows.length;
  for(const[v,t]of R.mode==='tel'?R.rows.map(x=>[x.s,x.n.toLowerCase()+' deze stream']):[[sum(R,'s'),'deaths deze stream'],[sum(R,'t'),'deaths totaal'],[R.rows.filter(x=>x.done).length,'bosses verslagen']]){const d=el('div');d.append(el('b','',v),t);big.append(d)}
  const two=N>9;rows.style.setProperty('--cols',two?2:1);rows.style.setProperty('--rf',Math.max(12,Math.min(36,Math.floor(590/(Math.ceil((N+1)/(two?2:1))*1.95))))+'px');rows.append(row(R.mode==='tel'?R.g:'Boss','Stream','Totaal','hd'),...R.rows.map(x=>row(boss(x),x.s,x.t)));
- b.replaceChildren(el('h3','',S.endT),big,rows)}
+ b.replaceChildren(el('h3','',S.style.et||S.endT),big,rows)}
 function drawLog(){$('log').replaceChildren(...S.log.map((L,k)=>[L,k]).reverse().map(([L,k])=>{const d=el('details','log'),x=el('button','','Verwijderen');d.append(el('summary','',`${day(L.t)}, ${L.g||'Dark Souls III'}: ${brief(L)}`),...L.rows.filter(r=>r.s).map(r=>{const p=el('p');p.append(el('span','',boss(r)),el('span','',r.s));return p}),x);x.onclick=()=>{if(x.dataset.ok){S.log.splice(k,1);drawLog();drawRecap();save()}else{x.dataset.ok=1;x.textContent='Zeker? Klik nog een keer'}};return d}));if(S.log.length)say('lstat',S.log.length+(S.log.length===1?' overzicht':' overzichten')+' bewaard op deze computer.','ok');else say('lstat','Nog geen overzichten bewaard.')}
 $('finish').onclick=()=>{clearTimeout(lvT);if(S.live.aan){S.live.aan=false;lvUi();save()}park();let any=0;for(const v of Object.values(S.games)){const n=session(v);if(sum(n,'s')){S.log.push(n);v.ses={base:v.bosses.map(b=>b.d)};any=1}}S.ses=S.games[S.game].ses||S.ses;if(!any&&!S.log.length)return say('lstat','Er is in deze stream nog niets geteld.');drawRecap();drawLog();scene('end');save()};
 $('copy').onclick=async()=>{const R=report(),t=[`**Jasper.tv, ${R.g||'Dark Souls III'}, ${day(R.t)}**`,...(R.mode==='tel'?[]:[`Deze stream: ${sum(R,'s')} deaths. Totaal: ${sum(R,'t')}.`]),...R.rows.map(x=>`${boss(x)}: ${x.s} deze stream, ${x.t} totaal`)].join('\n');try{await navigator.clipboard.writeText(t);say('lstat','Gekopieerd. Plak het in Discord.','ok')}catch{say('lstat','Kopiëren lukt niet in dit venster.','bad')}};
@@ -570,7 +637,15 @@ async function speel(k,hier,bron){if(k!=='kill'&&!sndList().some(x=>x[0]===k))re
  if(SMP[k]&&!S.snd.own.some(o=>o.id===k))try{const q=A.createBufferSource(),w=A.createGain();q.buffer=await klank(k);w.gain.value=SMP[k];q.connect(w);w.connect(g);q.start();return}catch{}
  if(SND[k]||k==='kill')return maak(k,A,g);let b=sBuf.get(k);if(!b){const f=await idb('readonly',s=>s.get(k));if(!f)return say('sstat','Dit geluid staat niet op deze computer.','bad');b=await A.decodeAudioData(await f.arrayBuffer());sBuf.set(k,b)}const q=A.createBufferSource();q.buffer=b;q.connect(g);const o=S.snd.own.find(x=>x.id===k)||{},van=Math.min(o.van||0,Math.max(0,b.duration-.1)),du=o.duur?Math.min(o.duur,b.duration-van):0;if(du){g.gain.setValueAtTime(vol,A.currentTime+Math.max(0,du-.35));g.gain.linearRampToValueAtTime(0,A.currentTime+du)}q.start(0,van,du||undefined)}catch{say('sstat','Dit geluid kan niet worden afgespeeld.','bad')}}
 const stil=()=>{if(regie){(speel.aan||[]).forEach(g=>g.disconnect());speel.aan=[];return tell({stil:1})}ruimOp();tell({leeg:1});(speel.aan||[]).forEach(g=>g.disconnect());speel.aan=[]};
-function drawSnd(){const L=sndList();$('snds').classList.toggle('wijzig',sWijzig);$('s-vlg').textContent=sWijzig?'Klaar':'Volgorde aanpassen';$('s-pijl').hidden=!sWijzig;$('snds').replaceChildren(...L.map(([k,n],i)=>{const b=el('button','',n);if(i<10){const c=el('i','',(i+1)%10);b.append(c)}b.title=n+(i<10?` (numeriek ${(i+1)%10}${i<9?` of Shift + ${i+1}`:''})`:'');b.draggable=sWijzig;b.classList.toggle('pak',sWijzig&&sPak===k);
+/* spotify: zoeken opent spotify, een geplakte link speelt in de speler van spotify zelf */
+const spUrl=t=>{const m=/(?:open\.spotify\.com\/(?:intl-[a-z-]+\/)?(?:embed\/)?|spotify:)(playlist|album|track|artist|show|episode)[/:]([A-Za-z0-9]{10,40})/.exec(t||'');return m?m[1]+'/'+m[2]:''};
+function spotVak(){const d=el('div'),h=el('h2','','Spotify'),f=el('form','hrij'),i=el('input'),b=el('button','','Ga'),L=el('div','spl'),st=el('p','note'),sp=el('div');d.id='rspot';i.type='text';i.placeholder='Zoek of plak een Spotify-link';i.setAttribute('aria-label','Zoek op Spotify of plak een link');f.append(i,b);st.hidden=true;let nu='';
+ const speelL=k=>{nu=k;const z=el('iframe');z.src=`https://open.spotify.com/embed/${k}?utm_source=generator&theme=0`;z.allow='autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';z.title='Spotify-speler';sp.replaceChildren(z);teken()},naam=k=>({playlist:'Afspeellijst',album:'Album',track:'Nummer',artist:'Artiest',show:'Podcast',episode:'Aflevering'}[k.split('/')[0]]);
+ function teken(){const Q=S.spl||[];L.replaceChildren(...Q.map(x=>{const q=el('button','',x.n);q.type='button';q.title='Afspelen';q.onclick=()=>speelL(x.k);q.setAttribute('aria-pressed',x.k===nu);return q}));if(nu){const z=Q.find(x=>x.k===nu),k=el('button','',z?'Uit lijst halen':'＋ Bewaren');k.type='button';k.onclick=()=>{if(z){S.spl=Q.filter(x=>x!==z);save();teken()}else vraag()};const c=el('button','','Speler dicht');c.type='button';c.onclick=()=>{nu='';sp.replaceChildren();teken()};L.append(k,c)}}
+ function vraag(){const g=el('form','hrij'),n=el('input'),o=el('button','','Bewaar');n.type='text';n.maxLength=40;n.placeholder='Naam, bijvoorbeeld Rustig';n.setAttribute('aria-label','Naam');n.value=naam(nu)+' '+((S.spl||[]).length+1);g.append(n,o);g.onsubmit=e=>{e.preventDefault();S.spl=[...(S.spl||[]),{k:nu,n:n.value.trim()||naam(nu)}].slice(-30);save();teken()};L.replaceChildren(g);n.select()}
+ f.onsubmit=e=>{e.preventDefault();const v=i.value.trim(),k=spUrl(v);if(!v)return;if(k){speelL(k);i.value='';st.hidden=true}else{open('https://open.spotify.com/search/'+encodeURIComponent(v),'jtvspotify');st.textContent='Spotify staat open met je zoekopdracht. Speel het daar af, of kies Delen > Link kopiëren en plak die hier.';st.hidden=false}i.blur()};spotVak.t=()=>{if(!L.querySelector('form'))teken()};d.append(h,f,st,L,sp);teken();return d}
+function snelSnd(L){const e=$('rsnd');if(!e)return;const g=el('div','hg3');g.append(...L.map(([k,n],i)=>{const b=el('button','',n);if(i<10)b.append(el('i','',(i+1)%10));b.onclick=()=>{speel(k);b.blur()};return b}));const x=el('button','','Stop en opruimen');x.onclick=stil;g.append(x);e.replaceChildren(g)}
+function drawSnd(){const L=sndList();snelSnd(L);$('snds').classList.toggle('wijzig',sWijzig);$('s-vlg').textContent=sWijzig?'Klaar':'Volgorde aanpassen';$('s-pijl').hidden=!sWijzig;$('snds').replaceChildren(...L.map(([k,n],i)=>{const b=el('button','',n);if(i<10){const c=el('i','',(i+1)%10);b.append(c)}b.title=n+(i<10?` (numeriek ${(i+1)%10}${i<9?` of Shift + ${i+1}`:''})`:'');b.draggable=sWijzig;b.classList.toggle('pak',sWijzig&&sPak===k);
  b.onclick=()=>{if(!sWijzig)return speel(k);sPak=sPak===k?'':k;drawSnd()};b.ondragstart=e=>{sPak=k;e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',k)};b.ondragover=e=>{if(sWijzig){e.preventDefault();b.classList.add('over')}};b.ondragleave=()=>b.classList.remove('over');b.ondrop=e=>{if(!sWijzig)return;e.preventDefault();e.stopPropagation();const q=sPak;sPak='';sZet(q,i)};return b}));$('sv').value=S.snd.v;$('s-eq').checked=!!S.snd.eq;$('sv').disabled=!!S.snd.eq;for(const[i,k]of[['s-d','d'],['s-w','w'],['s-f','f']]){$(i).replaceChildren(...[['',k==='f'?'Standaard':'Geen'],...(k==='f'?S.snd.own.map(o=>[o.id,o.n]):L)].map(([a,n])=>{const o=el('option','',n);o.value=a;return o}));$(i).value=S.snd[k]}
  $('s-own').replaceChildren(...S.snd.own.map(o=>{const d=el('div','grow'),x=el('button','','✕');d.style.gridTemplateColumns='minmax(0,1fr) 62px 62px auto';const nu=(k,a,m)=>{const q=el('input');q.type='number';q.min=0;q.max=m;q.step=k==='van'?.5:1;q.value=o[k]||0;q.title=a;q.style.margin=0;q.setAttribute('aria-label',a+' van '+o.n);q.onchange=()=>{o[k]=Math.max(0,Math.min(m,+q.value||0));save()};return q};x.setAttribute('aria-label',o.n+' verwijderen');x.onclick=()=>{S.snd.own=S.snd.own.filter(y=>y.id!==o.id);for(const k of['d','w','f'])if(S.snd[k]===o.id)S.snd[k]='';idb('readwrite',s=>s.delete(o.id));sBuf.delete(o.id);drawSnd();save()};const bij=el('select');bij.style.cssText='margin:0;grid-column:1/-1';bij.setAttribute('aria-label','Effect bij '+o.n);bij.append(...[['','Eigen knop, zonder effect'],...Object.entries(SND)].map(([a,n])=>{const q=el('option','',a?'Vervangt het geluid van '+n:n);q.value=a;return q}));bij.value=o.bij||'';bij.onchange=()=>{for(const y of S.snd.own)if(bij.value&&y.bij===bij.value)delete y.bij;if(bij.value)o.bij=bij.value;else delete o.bij;drawSnd();save()};d.append(el('span','',o.n),nu('van','Vanaf seconde',3600),nu('duur','Seconden, 0 is helemaal',600),x,bij);return d}));if(S.snd.own.length){const h=el('div','grow');h.style.gridTemplateColumns='minmax(0,1fr) 62px 62px 34px';h.append(el('small','','Eigen geluid'),el('small','','Vanaf'),el('small','','Duur'));$('s-own').prepend(h)}}
 $('sv').oninput=e=>{S.snd.v=+e.target.value;save()};$('s-d').onchange=e=>{S.snd.d=e.target.value;save()};$('s-w').onchange=e=>{S.snd.w=e.target.value;save()};$('s-f').onchange=e=>{S.snd.f=e.target.value;save()};$('s-eq').onchange=e=>{S.snd.eq=e.target.checked;$('sv').disabled=S.snd.eq;save()};$('s-vlg').onclick=()=>{sWijzig=!sWijzig;sPak='';drawSnd()};const sSchuif=d=>{const i=sndList().findIndex(x=>x[0]===sPak);if(i>=0)sZet(sPak,i+d)};$('s-l').onclick=()=>sSchuif(-1);$('s-r').onclick=()=>sSchuif(1);$('s-0').onclick=()=>{delete S.snd.vlg;sPak='';drawSnd();save()};$('s-stop').onclick=stil;$('s-add').onclick=()=>$('s-file').click();
@@ -672,17 +747,19 @@ function rlog(c){const b=$('rchat');if([...b.children].some(x=>x.dataset.id===c.
 var remote=null;let lastPush='',phoneAt=0;const RKEY='jaspertv.telefoon';
 const rkey=()=>{let k;try{k=localStorage.getItem(RKEY)}catch{}return self.Koppeling&&Koppeling.valid(k)?k:''};
 const phoneUrl=()=>new URL('telefoon.html#k='+rkey(),location.href.split(/[?#]/)[0]).href;
-function snapshot(){return{live:{ok:!!lvHook(),aan:S.live.aan,t:$('lvstat').textContent},v:VERSIE,snd:sndList(),ems:EMS,pz:{t:S.brk.t,s:S.brk.s,m:S.brk.m,l:Math.max(0,S.brk.end-Date.now())},fade:S.draw.f,nieuw,dc:dcOk,dt:!!$('token').value.trim(),scene:S.scene,camOff:S.camOff,muted:S.muted,mode:S.mode,cur:S.cur,rows:S.bosses.map(b=>[b.n,b.d,b.done?1:0]),goals:S.goals,game:S.game,games:Object.entries(S.games).map(([k,v])=>[k,v.n]),theme:S.style.th,themes:Object.entries(THEMES).map(([k,v])=>[k,v[0]]),vol:S.vol,ticker:!P(item('ticker')).off,timer:!P(item('timer')).off}}
+function snapshot(){return{live:{ok:!!lvHook(),aan:S.live.aan,t:$('lvstat').textContent},v:VERSIE,snd:sndList(),ems:EMS,pz:{t:pzTxt('t','pt'),s:pzTxt('s','ps'),m:S.brk.m,l:Math.max(0,S.brk.end-Date.now())},fade:S.draw.f,nieuw,dc:dcOk,dt:!!$('token').value.trim(),scene:S.scene,camOff:S.camOff,muted:S.muted,mode:S.mode,cur:S.cur,rows:S.bosses.map(b=>[b.n,b.d,b.done?1:0]),goals:S.goals,game:S.game,games:Object.entries(S.games).map(([k,v])=>[k,v.n]),bl:bronnen(),theme:S.style.id,themes:alleTh(),vol:S.vol,ticker:!P(item('ticker')).off,timer:!P(item('timer')).off}}
 function pushState(force){if(!remote)return;const s=snapshot(),j=JSON.stringify(s);if(!force&&j===lastPush)return;lastPush=j;remote.send({s})}
 const int=(v,a,b)=>Number.isInteger(v)&&v>=a&&v<b;
 function command(m){if(asleep||!m||typeof m!=='object')return;if(!phoneAt||Date.now()-phoneAt>15000)say('rstat','Telefoon verbonden.','ok');phoneAt=Date.now();if(m.hoi){if(m.chat&&chats.length)remote.send({chat:chats});return pushState(true)}
- if(m.still)return still();if(typeof m.snd==='string')return speel(m.snd);if(m.stil)return stil();if(m.emo){if(EMS.includes(m.emo)){emoot(m.emo);tell({emo:m.emo})}return}if(m.dc){if(!dcOk&&$('token').value.trim()){stop();wait=1000;start()}return}if(m.streep)return remoteStroke(m.streep);if(m.tk==='undo')return undo();if(Array.isArray(m.pz)&&m.pz.length===2){S.brk.t=String(m.pz[0]).slice(0,120);S.brk.s=String(m.pz[1]).slice(0,120);$('b-t').value=S.brk.t;$('b-s').value=S.brk.s;extras();return save()}if(Number.isFinite(m.pzm))return pzSet(m.pzm);if(Number.isFinite(m.pzd)&&Math.abs(m.pzd)<=60)return pzAdd(m.pzd);if(m.tk==='fade'&&[0,5,15,30].includes(m.v)){S.draw.f=m.v;$('d-f').value=m.v;$('d-f').onchange({target:$('d-f')});return}
+ if(m.still)return still();if(typeof m.snd==='string')return speel(m.snd);if(m.stil)return stil();if(m.emo){if(EMS.includes(m.emo)){emoot(m.emo);tell({emo:m.emo})}return}if(m.dc){if(!dcOk&&$('token').value.trim()){stop();wait=1000;start()}return}if(m.streep)return remoteStroke(m.streep);if(m.tk==='undo')return undo();if(Array.isArray(m.pz)&&m.pz.length===2){pzZet('t','pt',String(m.pz[0]).slice(0,120));pzZet('s','ps',String(m.pz[1]).slice(0,120));$('b-t').value=pzTxt('t','pt');$('b-s').value=pzTxt('s','ps');extras();return save()}if(Number.isFinite(m.pzm))return pzSet(m.pzm);if(Number.isFinite(m.pzd)&&Math.abs(m.pzd)<=60)return pzAdd(m.pzd);if(m.tk==='fade'&&[0,5,15,30].includes(m.v)){S.draw.f=m.v;$('d-f').value=m.v;$('d-f').onchange({target:$('d-f')});return}
  if(m.ververs){flush();tell({ververs:1});return location.reload()}
  if(typeof m.a==='string'&&Object.hasOwn(ACT,m.a)&&!['big','live','draw','rec'].includes(m.a))ACT[m.a][1]();
  else if(int(m.boss,0,S.bosses.length)&&S.mode==='boss'){S.cur=m.boss;deaths()}
+ else if(Number.isFinite(m.af)&&m.af>=0&&m.af<=600){m.af?afStart(m.af):afUit();return}
+ else if(typeof m.bron==='string'){kiesBron(m.bron);return}
  else if(typeof m.nb==='string')nieuweBoss(m.nb);
  else if(typeof m.game==='string'&&Object.hasOwn(S.games,m.game))setGame(m.game);
- else if(typeof m.theme==='string'&&Object.hasOwn(THEMES,m.theme))setTheme(m.theme);
+ else if(typeof m.theme==='string'&&thema(m.theme))setTheme(m.theme);
  else if(Array.isArray(m.tel)&&int(m.tel[0],0,S.bosses.length)&&S.mode==='tel')tel(m.tel[0],m.tel[1]>0?1:-1);
  else if(Array.isArray(m.goal)&&int(m.goal[0],0,S.goals.length))goal(m.goal[0],m.goal[1]>0?1:-1);
  else if(Array.isArray(m.doel)&&typeof m.doel[0]==='string')addGoal(m.doel[0],m.doel[1]);
@@ -721,14 +798,15 @@ function into(t,s){const o=x=>x&&typeof x==='object';if(Array.isArray(s)){const 
  for(const k in t)if(!(k in s))delete t[k];for(const k in s)t[k]=o(s[k])&&o(t[k])&&Array.isArray(s[k])===Array.isArray(t[k])?into(t[k],s[k]):s[k];return t}
 function refresh(){const v=(i,x,p='value')=>{const e=$(i);if(e!==document.activeElement)e[p]=x};
  for(const k of['game','cam','a1','a2'])v('s-'+k,echt(k)||'');for(const k of['a1','a2','scr'])v('v-'+k,S.vol[k]);for(const k of MAC)v('v-'+k,S.vol[k]??1);for(const k of['a1','a2'])v('mono-'+k,!!S.mono[k],'checked');
- v('scr-on',S.scrOn,'checked');v('mirror',S.mirror,'checked');v('ratio',S.ratio!==false,'checked');v('b-t',S.brk.t);v('b-s',S.brk.s);v('b-m',S.brk.m);v('b-mute',S.brk.mute,'checked');v('x-emo',S.x.emo,'checked');v('x-ban',S.x.ban,'checked');v('x-cmd',S.x.cmd,'checked');v('x-dt',S.x.dt);v('x-pt',S.x.pt);v('x-tk',S.x.tk);v('tr',S.tr);v('ttl',S.ttl);v('cfs',S.cfs);v('chan',S.chan);v('s-mic',echt('mic')||'');v('mu-on',S.mu.on,'checked');v('mu-who',S.mu.who);v('e-t',S.endT);$('scrau').hidden=S.dev.game!==SCR}
+ v('scr-on',S.scrOn,'checked');v('mirror',S.mirror,'checked');v('ratio',S.ratio!==false,'checked');v('b-t',pzTxt('t','pt'));v('b-s',pzTxt('s','ps'));v('b-m',S.brk.m);v('b-mute',S.brk.mute,'checked');v('x-emo',S.x.emo,'checked');v('x-ban',S.x.ban,'checked');v('x-cmd',S.x.cmd,'checked');v('x-dt',S.x.dt);v('x-pt',S.x.pt);v('x-tk',S.x.tk);v('tr',S.tr);v('ttl',S.ttl);v('cfs',S.cfs);v('chan',S.chan);v('s-mic',echt('mic')||'');v('s-mi',echt('mi')||'');v('v-mi',S.vol.mi??1);v('mono-mi',S.mono.mi!==false,'checked');v('mu-on',S.mu.on,'checked');v('mu-who',S.mu.who);v('e-t',S.endT);$('scrau').hidden=S.dev.game!==SCR}
 function apply(j){if(j===lastSync)return;lastSync=j;const n=JSON.parse(j),od={...S.dev},oc=S.camOff;applying=true;
  try{S.games=n.games;into(S,n);for(const i of S.items)if(!nodes[i.id])make(i);for(const k in nodes)if(!S.items.some(i=>i.id===k)){nodes[k].remove();delete nodes[k];if(sel===k)select(null)}
   for(const i of S.items)if(i.type==='text')nodes[i.id].querySelector('span').textContent=i.text;nodes.cam.classList.toggle('mirror',S.mirror);S.items.forEach(place);layers();gameList();deaths();goals();drawRecap();drawLog();style();drawKeys();extras();drawPoll();drawUi();drawSnd();lvUi();music();refresh()}finally{applying=false}
- for(const k of['game','cam'])if(od[k]!==S.dev[k]||(k==='cam'&&oc!==S.camOff))video(k);for(const k of['a1','a2'])if(od[k]!==S.dev[k])audio(k);['a1','a2','scr',...MAC].forEach(wire);pushState()}
-function goRegie(){if(regie)return;if(R0){R0.stop();toast('De opname in dit tabblad is gestopt en wordt gedownload. Start hem opnieuw vanuit het regiepaneel.')}flush();if(document.body.classList.contains('live'))live();drawMode(false);for(const k in au)au[k].s.getTracks().forEach(t=>{t.onended=null;if(k!=='scr')t.stop()});for(const k in au)delete au[k];ac?.close();ac=null;stop();remote?.close();remote=null;clearTimeout(syncT);syncT=0;regie=true;setTimeout(()=>tell({ik:WID}),50);recUi();document.body.append($('regie'));document.querySelector('.scenes').append($('camoff'),$('mute'));document.body.classList.add('regie');vbUi();document.title='Jasper.tv regie';fit();$('rchat').replaceChildren(el('p','note','Nog geen berichten.'));bus.postMessage({hoi:1})}
+ for(const k of['game','cam'])if(od[k]!==S.dev[k]||(k==='cam'&&oc!==S.camOff))video(k);for(const k of['a1','a2','mi'])if(od[k]!==S.dev[k])audio(k);wireAll();pushState()}
+function goRegie(){if(regie)return;if(R0){R0.stop();toast('De opname in dit tabblad is gestopt en wordt gedownload. Start hem opnieuw vanuit het regiepaneel.')}flush();if(document.body.classList.contains('live'))live();drawMode(false);for(const k in au)au[k].s.getTracks().forEach(t=>{t.onended=null;if(k!=='scr')t.stop()});for(const k in au)delete au[k];ac?.close();ac=null;stop();remote?.close();remote=null;clearTimeout(syncT);syncT=0;regie=true;setTimeout(()=>tell({ik:WID}),50);recUi();const rt=el('div'),rs=el('div');rt.id='rtop';rs.id='rsnd';document.querySelector('.scenes').append($('camoff'),$('micuit'),$('mute'));const r2=el('div'),tl=el('div');r2.id='rij2';tl.id='rtool';tl.append(...[['⏱ Timer','Timer'],['✏️ Tekenen','Tekenen'],['Doelen','Doelen'],["Lichtkrant en meer","Extra's"]].map(([t,n])=>{const b=el('button','',t);b.dataset.n=n;b.onclick=()=>{popSec(n);b.blur()};return b}));r2.append(tl,$('hs'),$('rbar'));rt.append(document.querySelector('.scenes'),r2);$('regie').append(spotVak());document.body.append(rt,rs,$('regie'));snelSnd(sndList());document.body.classList.add('regie');vbUi();document.title='Jasper.tv regie';fit();$('rchat').replaceChildren(el('p','note','Nog geen berichten.'));bus.postMessage({hoi:1})}
 /* voorbeeld van het grote venster; staat uit tot je erom vraagt en wordt dan pas geladen */
-function vbUi(){const v=!!menu.vb;document.body.classList.toggle('vb',v);$('vb').textContent=v?'Voorbeeld verbergen':'Voorbeeld tonen';$('vb').setAttribute('aria-pressed',v);for(const k of['game','cam']){if(S.dev[k]===SCR&&k==='game')continue;if(v)video(k);else{seq[k]=(seq[k]||0)+1;streams[k]?.getTracks().forEach(t=>{t.onended=null;t.stop()});delete streams[k];nodes[k].classList.remove('on')}}if(!v)select(null);fit();waves(true)}
+const vbKan=matchMedia('(min-width:901px)');vbKan.addEventListener('change',()=>{if(regie)vbUi()});
+function vbUi(){const v=!!menu.vb&&vbKan.matches;$('vb').hidden=!vbKan.matches;document.body.classList.toggle('vb',v);$('vb').textContent=v?'Voorbeeld verbergen':'Voorbeeld tonen';$('vb').setAttribute('aria-pressed',v);for(const k of['game','cam']){if(S.dev[k]===SCR&&k==='game')continue;if(v)video(k);else{seq[k]=(seq[k]||0)+1;streams[k]?.getTracks().forEach(t=>{t.onended=null;t.stop()});delete streams[k];nodes[k].classList.remove('on')}}if(!v)select(null);fit();waves(true)}
 $('vb').onclick=()=>{menu.vb=!menu.vb;menuOp();vbUi()};
 function hBewaar(){try{localStorage.setItem('jaspertv.staat',JSON.stringify({v:VERSIE,app:isApp,pop:isPop,regie,...(hLaatst||{})}))}catch{}}setInterval(()=>{if(regie)hBewaar()},15000);
 function allTell(){syncNow(true);tell({chans:[...chans]});muSync();tell({chats});tell({want});tell({votes:[...votes]});Object.values(says).forEach(x=>tell({say:x}))}
@@ -738,8 +816,8 @@ bus.onmessage=e=>{const m=e.data;if(m&&m.groot0&&m.groot0!==WID&&isPop){flush();
  if(m==='terug'){if(isBig){flush();close()}return}if(m==='weg'){if(regie){clearTimeout(wekT);wekT=setTimeout(()=>location.reload(),3000)}return}
  if(!m||typeof m!=='object'||!(isBig||regie))return;
  if(m.st)apply(m.st);if(m.ban)banner(...m.ban,true);if(m.dr)drGet(m.dr);if(m.bg)bg();if(m.tr)trans(m.tr);if(m.emo)emoot(m.emo);
- if(isBig){if(m.hoi)allTell();if(m.dc){if(m.dc.t)$('token').value=m.dc.t;if(want)stop();if(m.dc.on){wait=1000;start()}else say('dstat','Niet verbonden.')}if(m.rem)remoteOn();if(typeof m.snd==='string')speel(m.snd,false,m.van);if(m.stil)stil();if(m.mg)m.mg[1]==='uit'?macUit(m.mg[0],'Gestopt.'):macVraag(...m.mg);if(m.ik){regieGezien=Date.now();regieWie=m.ik}if(m.scr)setTimeout(leen,120);if(m.herlaad){asleep=true;location.reload()}if(m.groot)focus();return}
- if(m.ververs)return location.reload();if(m.vis&&SHOW[m.vis])SHOW[m.vis]();if(m.leeg)ruimOp();if(m.zelf&&m.wie===WID)speel(m.zelf,true);if(m.hs){hGezien=Date.now();hLaatst=m.hs;hUi(m.hs)}if(m.msg)show(m.msg);if(m.weg){[...nodes.chat.querySelectorAll('.msg'),...$('rchat').children].filter(x=>x.dataset.id===m.weg).forEach(x=>x.remove())}if(m.chats)m.chats.forEach(rlog);if(m.votes){votes=new Map(m.votes);drawPoll()}
+ if(isBig){if(m.hoi)allTell();if(m.dc){if(m.dc.t)$('token').value=m.dc.t;if(want)stop();if(m.dc.on){wait=1000;start()}else say('dstat','Niet verbonden.')}if(m.rem)remoteOn();if(typeof m.snd==='string')speel(m.snd,false,m.van);if(m.stil)stil();if(m.mg)m.mg[1]==='uit'?macUit(m.mg[0],'Gestopt.'):macVraag(...m.mg);if(m.ik){regieGezien=Date.now();regieWie=m.ik}if(m.bron)setTimeout(()=>kiesBron(m.bron),60);if(m.hsnu){if(S.dev.game===SCR&&!alleDl().some(x=>x.s===streams.game))video('game');hNu()}if(m.dlweg)bronWeg(m.dlweg);if(m.vraagdl)grootKnop('Klik hier en kies een scherm of app',share);if(m.herlaad){asleep=true;location.reload()}if(m.groot)focus();return}
+ if(m.ververs)return location.reload();if(m.vis&&SHOW[m.vis])SHOW[m.vis]();if(m.leeg)ruimOp();if(m.zelf&&m.wie===WID)speel(m.zelf,true);if(m.hs){setTimeout(homeUi);hGezien=Date.now();hLaatst=m.hs;hUi(m.hs)}if(m.msg)show(m.msg);if(m.weg){[...nodes.chat.querySelectorAll('.msg'),...$('rchat').children].filter(x=>x.dataset.id===m.weg).forEach(x=>x.remove())}if(m.chats)m.chats.forEach(rlog);if(m.votes){votes=new Map(m.votes);drawPoll()}
  if(m.say){says[m.say[0]]=m.say;$(m.say[0]).textContent=m.say[1];$(m.say[0]).className='status '+m.say[2];if(m.say[0]==='dstat')$('rcst').textContent=m.say[1]}if('want'in m){want=m.want;$('connect').textContent=want?'Verbreken':'Verbinden'}
  if(m.chans){chans.clear();m.chans.forEach(([a,b])=>chans.set(a,b));$('chan').replaceChildren(...m.chans.map(([a,b])=>{const o=el('option','','#'+b);o.value=a;return o}));$('chan').value=S.chan}
  if(m.mus){who.clear();m.mus[0].forEach(x=>who.set(...x));playing.clear();m.mus[1].forEach(x=>playing.set(...x));rollen.clear();(m.mus[2]||[]).forEach(x=>rollen.set(...x));lvUi();applying=true;musicList();applying=false}
@@ -754,7 +832,7 @@ let hidAt=0;document.addEventListener('visibilitychange',()=>{if(asleep)return;i
 function live(){if(regie)return;document.body.classList.toggle('live');document.activeElement?.blur();select(null);fit();awake()}
 $('live').onclick=live;
 let idleT;addEventListener('pointermove',()=>{document.body.classList.remove('idle');clearTimeout(idleT);idleT=setTimeout(()=>document.body.classList.add('idle'),2000)});
-const ACT={death:['Death erbij',()=>add(1),['ArrowUp','+','=']],t2:['Teller 2 erbij',()=>S.mode==='tel'&&tel(1,1),['k']],t3:['Teller 3 erbij',()=>S.mode==='tel'&&tel(2,1),['l']],rec:['Opname starten of stoppen',()=>opname(),['r']],draw:['Tekenen aan of uit',()=>drawMode(),['t']],wipe:['Tekening wissen',()=>wipe(),['w']],goal:['Eerste open doel erbij',()=>goal(S.goals.findIndex(g=>!reached(g)),1),['g']],undo:['Death eraf',()=>add(-1),['ArrowDown','-']],next:['Volgende boss',()=>step(1),['ArrowRight']],prev:['Vorige boss',()=>step(-1),['ArrowLeft']],beat:['Boss verslagen',beat,['v']],game:['Scherm: game',()=>scene('game'),['1']],cam:['Scherm: camera groot',()=>scene('cam'),['2']],pause:['Scherm: pauze',()=>scene('break'),['3']],end:['Scherm: einde',()=>scene('end'),['4']],camoff:['Camera aan of uit',()=>camToggle(),['c']],mute:['Geluid aan of uit',()=>muteToggle(),['m']],big:['Schermvullend',()=>bigWindow(),['f']],live:['Paneel tonen of verbergen',live,['h']]};
+const ACT={death:['Death erbij',()=>add(1),['ArrowUp','+','=']],t2:['Teller 2 erbij',()=>S.mode==='tel'&&tel(1,1),['k']],t3:['Teller 3 erbij',()=>S.mode==='tel'&&tel(2,1),['l']],rec:['Opname starten of stoppen',()=>opname(),['r']],af:['Timer starten of pauzeren',()=>afKnop(),['a']],bron:['Volgende beeldbron',()=>volgBron(),['b']],draw:['Tekenen aan of uit',()=>drawMode(),['t']],wipe:['Tekening wissen',()=>wipe(),['w']],goal:['Eerste open doel erbij',()=>goal(S.goals.findIndex(g=>!reached(g)),1),['g']],undo:['Death eraf',()=>add(-1),['ArrowDown','-']],next:['Volgende boss',()=>step(1),['ArrowRight']],prev:['Vorige boss',()=>step(-1),['ArrowLeft']],beat:['Boss verslagen',beat,['v']],game:['Scherm: game',()=>scene('game'),['1']],cam:['Scherm: camera groot',()=>scene('cam'),['2']],pause:['Scherm: pauze',()=>scene('break'),['3']],end:['Scherm: einde',()=>scene('end'),['4']],muz:['Scherm: muziek',()=>scene('muz'),['5']],camoff:['Camera aan of uit',()=>camToggle(),['c']],micuit:['Alleen microfoon aan of uit',()=>micToggle(),['q']],mute:['Al het geluid aan of uit',()=>muteToggle(),['m']],big:['Schermvullend',()=>bigWindow(),['f']],live:['Paneel tonen of verbergen',live,['h']]};
 const aName=a=>{if(S.mode==='tel'){const k={death:0,t2:1,t3:2}[a];if(k!=null)return S.bosses[k]?S.bosses[k].n+' erbij':'';if(a==='undo')return'Laatste eraf';if(['next','prev','beat'].includes(a))return''}else if(a==='t2'||a==='t3')return'';return ACT[a][0]};
 const keysOf=a=>S.keys[a]||ACT[a][2],norm=e=>e.key.length===1?e.key.toLowerCase():e.key;
 const nice=k=>({ArrowUp:'↑',ArrowDown:'↓',ArrowLeft:'←',ArrowRight:'→',' ':'Spatie'}[k]||(k.length===1?k.toUpperCase():k));
@@ -778,7 +856,7 @@ const pick=(k,s)=>{S.dev[k]=s.value;S.lab[k]=s.value?s.selectedOptions[0].text:'
 const SCR='@scherm',streams={},md=navigator.mediaDevices,why=e=>({NotAllowedError:'Chrome of macOS geeft geen toestemming. Kijk bij Systeeminstellingen > Privacy en beveiliging.',NotReadableError:'Het apparaat is al in gebruik. Zet het uit in Discord en probeer opnieuw.',NotFoundError:'Apparaat niet gevonden. Zit de kabel er goed in?',OverconstrainedError:'Dit apparaat is niet meer aangesloten.'}[e.name]||'Lukt niet: '+(e.message||e.name));
 const DL={},echt=k=>{const l=DL[k]||[],i=S.dev[k];return!i||i===SCR||l.some(x=>x.deviceId===i)?i:(l.find(x=>x.label&&x.label===S.lab[k])||{}).deviceId||i};
 async function devices(){if(!md)return say('vstat','Open deze pagina via https of als bestand in Chrome.','bad');
- const d=await md.enumerateDevices();for(const[k,kind]of[['game','videoinput'],['cam','videoinput'],['a1','audioinput'],['a2','audioinput'],['mic','audioinput']]){const s=$('s-'+k),none=el('option','','Geen');none.value='';
+ const d=await md.enumerateDevices();for(const[k,kind]of[['game','videoinput'],['cam','videoinput'],['a1','audioinput'],['a2','audioinput'],['mi','audioinput'],['mic','audioinput']]){const s=$('s-'+k),none=el('option','','Geen');none.value='';
  const list=d.filter(x=>x.kind===kind&&x.deviceId);s.replaceChildren(none,...(k==='game'&&md.getDisplayMedia?[Object.assign(el('option','','Scherm, app of tabblad'),{value:SCR})]:[]),...list.map((x,n)=>{const o=el('option','',x.label||'Apparaat '+(n+1));o.value=x.deviceId;return o}));
  DL[k]=list;
  if(S.dev[k]&&S.dev[k]!==SCR&&!list.some(x=>x.deviceId===echt(k))&&list.length){const o=el('option','','Niet aangesloten');o.value=S.dev[k];s.append(o)}
@@ -787,14 +865,17 @@ async function devices(){if(!md)return say('vstat','Open deze pagina via https o
 $('perm').onclick=async()=>{if(!md)return devices();let err;for(const c of[{video:true},{audio:true}])try{(await md.getUserMedia(c)).getTracks().forEach(t=>t.stop())}catch(e){err=e}
  await devices();err?say('vstat',why(err),'bad'):say('vstat','Toestemming gegeven. Kies nu je apparaten.','ok')};
 const seq={};
-async function video(k){if(regie&&!menu.vb&&S.dev[k]!==SCR)return;const my=seq[k]=(seq[k]||0)+1;streams[k]?.getTracks().forEach(t=>t.stop());delete streams[k];const n=nodes[k],v=n.querySelector('video');v.srcObject=null;n.classList.remove('on');if(k==='game'){audio('scr');$('scrau').hidden=true;n.querySelector('.tag').textContent=S.dev.game===SCR?'Klik op "Scherm of app kiezen"':'Kies je beeld of scherm bij Beeld'}if(!S.dev[k]||S.dev[k]===SCR||(k==='cam'&&S.camOff))return;
+/* gedeelde schermen en apps blijven klaarstaan, zodat wisselen direct gaat */
+const DEEL=[];const alleDl=()=>{let o=[];try{if(window.opener&&window.opener!==window)o=window.opener.jtv?.delen||[]}catch{}return[...DEEL,...o].filter(x=>x.s.active)};
+const klaarSt=t=>alleDl().some(x=>x.s.getTracks().includes(t)),stopT=t=>{if(!klaarSt(t))t.stop()};
+async function video(k){if(regie&&!(menu.vb&&vbKan.matches)&&S.dev[k]!==SCR)return;const my=seq[k]=(seq[k]||0)+1;streams[k]?.getTracks().forEach(stopT);delete streams[k];const n=nodes[k],v=n.querySelector('video');v.srcObject=null;n.classList.remove('on');if(k==='game'){audio('scr');$('scrau').hidden=true;n.querySelector('.tag').textContent=S.dev.game===SCR?'Klik op "Scherm of app kiezen"':'Kies je beeld of scherm bij Beeld'}if(!S.dev[k]||S.dev[k]===SCR||(k==='cam'&&S.camOff))return;
  try{const s=await md.getUserMedia({video:{deviceId:{exact:echt(k)},width:{ideal:k==='game'?1920:1280},height:{ideal:k==='game'?1080:720},frameRate:{ideal:k==='game'?60:30}}});
  if(seq[k]!==my){s.getTracks().forEach(t=>t.stop());return}
  streams[k]=s;v.srcObject=s;v.play().catch(()=>{});n.classList.add('on');const t=s.getVideoTracks()[0],q=t.getSettings();t.onended=()=>{n.classList.remove('on');say('vstat',NAMES[k]+' is weggevallen. Kies het apparaat opnieuw.','bad')};
  say('vstat',`${NAMES[k]}: ${q.width}×${q.height}, ${Math.round(q.frameRate||0)} beelden per seconde`,'ok')}catch(e){if(seq[k]===my)say('vstat',NAMES[k]+': '+why(e),'bad')}}
 let ac;const au={};
 function graph(k,s){if(regie)return;ac??=new AudioContext({latencyHint:'interactive'});const src=ac.createMediaStreamSource(s),g=ac.createGain(),an=ac.createAnalyser();an.fftSize=1024;au[k]={s,src,g,an};wire(k);src.connect(g);g.connect(ac.destination);src.connect(an);ac.resume()}
-async function audio(k){if(regie)return;const my=seq[k]=(seq[k]||0)+1;if(au[k]){au[k].s.getTracks().forEach(t=>t.stop());au[k].src.disconnect();au[k].g.disconnect();delete au[k];$('m-'+k).style.transform='scaleX(0)'}if(k==='scr'||!S.dev[k])return;
+async function audio(k){if(regie)return;const my=seq[k]=(seq[k]||0)+1;if(au[k]){au[k].s.getTracks().forEach(stopT);au[k].src.disconnect();au[k].g.disconnect();delete au[k];$('m-'+k).style.transform='scaleX(0)'}if(k==='scr'||!S.dev[k])return;
  try{const s=await md.getUserMedia({audio:{deviceId:{exact:echt(k)},echoCancellation:false,noiseSuppression:false,autoGainControl:false,channelCount:{ideal:2}}});
  if(seq[k]!==my){s.getTracks().forEach(t=>t.stop());return}
  graph(k,s);
@@ -803,7 +884,8 @@ async function audio(k){if(regie)return;const my=seq[k]=(seq[k]||0)+1;if(au[k]){
 /* mono: links en rechts optellen, zodat één ingang van een geluidskaart aan beide kanten klinkt */
 /* geluid van de Mac zelf. Het grote venster vraagt het aan, want dat speelt het ook af; zo kan Chrome zijn eigen geluid eruit laten en ontstaat er geen echo */
 const MAC=['mac','mac2'],MN={mac:'Logic',mac2:'Spotify of je andere app'};let mgT;
-function macVraag(k,w){const b=$('macvraag');b.textContent=w==='window'?`Klik hier en kies het venster van ${MN[k]}`:'Klik hier en kies je hele scherm';b.hidden=false;b.onclick=e=>{e.stopPropagation();b.hidden=true;macGeluid(k,w)};clearTimeout(mgT);mgT=setTimeout(()=>{b.hidden=true},30000)}
+const macVraag=(k,w)=>grootKnop(w==='window'?`Klik hier en kies het venster van ${MN[k]}`:'Klik hier en kies je hele scherm',()=>macGeluid(k,w));
+function grootKnop(t,f){const b=$('macvraag');b.textContent=t;b.hidden=false;b.onclick=e=>{e.stopPropagation();b.hidden=true;f()};clearTimeout(mgT);mgT=setTimeout(()=>{b.hidden=true},30000)}
 function macUit(k,t=''){const a=au[k];if(a){a.vid?.stop();a.s.getTracks().forEach(x=>x.stop());a.src.disconnect();a.g.disconnect();delete au[k]}$('m-'+k).style.transform='scaleX(0)';say('st-'+k,t)}
 async function macGeluid(k,w){const z=(t,c='bad')=>say('st-'+k,t,c);if(!md?.getDisplayMedia)return z('Dit kan alleen in Chrome op een computer.');if(!md.getSupportedConstraints().restrictOwnAudio)return z('Werk Chrome eerst bij, deze versie kan dit nog niet.');let s;
  try{s=await md.getDisplayMedia({video:{frameRate:{max:5},width:{max:640},height:{max:360},displaySurface:w==='window'?'window':'monitor'},audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false,restrictOwnAudio:true},systemAudio:w==='window'?'exclude':'include',windowAudio:w==='window'?'window':'exclude',selfBrowserSurface:'exclude',surfaceSwitching:'exclude'})}catch(e){return z(e.name==='NotAllowedError'?'Niets gekozen. Krijg je geen keuze? Sta Chrome toe bij Systeeminstellingen > Privacy en beveiliging > Schermopname en systeemaudio.':why(e))}
@@ -811,18 +893,24 @@ async function macGeluid(k,w){const z=(t,c='bad')=>say('st-'+k,t,c);if(!md?.getD
  macUit(k);graph(k,new MediaStream([a]));au[k].vid=v;v.onended=a.onended=()=>{if(au[k]?.vid===v)macUit(k,'Dit geluid is gestopt.')};z('Loopt. Speel iets af en kijk of het balkje beweegt.','ok')}
 function mgKnop(k,w){if(w==='uit')return regie?tell({mg:[k,w]}):macUit(k,'Gestopt.');if(regie){tell({mg:[k,w]});const p=$('st-'+k);p.textContent='Klik nu op de knop midden in het grote venster.';p.className='status';return}if(!isBig)return say('st-'+k,'Open eerst het grote venster met F.','bad');macGeluid(k,w)}
 document.querySelectorAll('[data-mg]').forEach(b=>b.onclick=()=>mgKnop(b.dataset.mg,b.dataset.w));for(const k of MAC){$('v-'+k).value=S.vol[k]??1;$('v-'+k).oninput=e=>{S.vol[k]=+e.target.value;wire(k);save()}}
-function wire(k){const a=au[k];if(!a)return;a.g.channelCountMode='explicit';a.g.channelInterpretation='speakers';a.g.channelCount=S.mono[k]?1:2;a.g.gain.value=S.muted||(k==='scr'&&!S.scrOn)||(k!=='a2'&&S.scene==='break'&&S.brk.mute)?0:(S.vol[k]??1)*(S.mono[k]?2:1)}
+function wire(k){const a=au[k];if(!a)return;const mono=k==='mi'?S.mono.mi!==false:!!S.mono[k];a.g.channelCountMode='explicit';a.g.channelInterpretation='speakers';a.g.channelCount=mono?1:2;a.g.gain.value=S.muted||(k==='mi'&&S.micUit)||(k==='scr'&&!S.scrOn)||(['a1','scr'].includes(k)&&S.scene==='break'&&S.brk.mute)?0:(S.vol[k]??1)*(mono&&k!=='mi'?2:1)}
 const buf=new Float32Array(1024);setInterval(()=>{const lv={};for(const k in au){au[k].an.getFloatTimeDomainData(buf);let p=0;for(const x of buf)p=Math.max(p,Math.abs(x));$('m-'+k).style.transform=`scaleX(${lv[k]=Math.min(1,p)})`}if(isBig){for(const k of MAC)$('au-'+k).hidden=!au[k];if(Object.keys(lv).length)tell({lvl:lv})}},100);
 for(const e of['pointerdown','keydown'])addEventListener(e,()=>{if(!asleep&&ac&&ac.state!=='running')ac.resume().then(()=>say('astat','Geluid loopt. Beweegt het balkje?','ok'))});
 for(const k of['game','cam'])$('s-'+k).onchange=e=>{if(e.target.value===SCR)return share();pick(k,e.target);video(k)};
 /* scherm, venster of tabblad delen; Chrome toont zelf het keuzevenster */
-async function share(){let s;if(!md?.getDisplayMedia)return say('vstat','Deze browser kan geen scherm delen. Gebruik Chrome op een computer.','bad');
+async function share(){let s;if(regie&&!(bigWin&&!bigWin.closed)){tell({vraagdl:1});return say('vstat','Klik nu op de knop midden in het grote venster.')}if(!md?.getDisplayMedia)return say('vstat','Deze browser kan geen scherm delen. Gebruik Chrome op een computer.','bad');
 
  try{s=await md.getDisplayMedia({video:{frameRate:{ideal:60},width:{max:1920},height:{max:1080}},audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false,suppressLocalAudioPlayback:true,restrictOwnAudio:true},systemAudio:'include',windowAudio:'window',selfBrowserSurface:'exclude',surfaceSwitching:'include'})}
  catch(e){$('s-game').value=S.dev.game||'';return say('vstat',e.name==='InvalidStateError'?'Klik op de knop "Scherm of app kiezen".':e.name==='NotAllowedError'?'Niets gekozen. Krijg je op een Mac geen keuze? Sta Chrome toe bij Systeeminstellingen > Privacy en beveiliging > Schermopname.':why(e),'bad')}
- S.dev.game=SCR;S.lab.game='';$('s-game').value=SCR;save();await useShare(s);if(regie){tell({scr:1});if(!opvolger)say('vstat','Kies het scherm of de app in het app-venster zelf.','bad')}}
+ const t0=s.getVideoTracks()[0],nm={monitor:'Scherm',window:'App',browser:'Tabblad'}[t0.getSettings().displaySurface]||'Scherm',x={id:uid(),s,n:nm};x.n=nm+' '+(1+Math.max(0,...alleDl().map(y=>+(y.n.match(new RegExp('^'+nm+' (\\d+)$'))||[])[1]||0)));DEEL.push(x);t0.addEventListener('ended',()=>{const i=DEEL.indexOf(x);if(i>=0)DEEL.splice(i,1);s.getTracks().forEach(t=>t.stop())});
+ S.dev.game=SCR;S.lab.game='';$('s-game').value=SCR;save();if(regie){await useShare(s);tell({bron:'dl:'+x.id})}else await kiesBron('dl:'+x.id)}
+/* alle beelden waaruit je kunt kiezen: aangesloten apparaten en gedeelde schermen */
+function bronnen(){const cam=echt('cam');return[...[...$('s-game').options].filter(o=>o.value&&o.value!==SCR&&o.value!==cam).map(o=>['dev:'+o.value,o.textContent.replace(/\s*\([0-9a-f]{4}:[0-9a-f]{4}\)$/,''),S.dev.game!==SCR&&echt('game')===o.value]),...alleDl().map(x=>['dl:'+x.id,x.n,S.dev.game===SCR&&streams.game===x.s])]}
+async function kiesBron(k){if(regie)return tell({bron:k});const i=k.indexOf(':'),v=k.slice(i+1);if(k.startsWith('dev:')){const e=$('s-game');if(![...e.options].some(o=>o.value===v))return;e.value=v;pick('game',e);await video('game')}else{const x=alleDl().find(y=>y.id===v);if(!x)return say('vstat','Dit scherm wordt niet meer gedeeld. Kies het opnieuw.','bad');S.dev.game=SCR;S.lab.game='';$('s-game').value=SCR;save();await useShare(x.s)}hNu()}
+function bronWeg(id){if(regie&&!DEEL.some(x=>x.id===id))return tell({dlweg:id});const x=alleDl().find(y=>y.id===id);if(!x)return;const nu=streams.game===x.s,t=x.s.getVideoTracks()[0];x.s.getTracks().forEach(q=>q.stop());t.dispatchEvent(new Event('ended'));if(regie)setTimeout(()=>tell({hsnu:1}),80);if(nu&&isBig)video('game');hNu()}
+const volgBron=()=>{const L=regie?hLaatst?.bl||[]:bronnen();if(L.length)kiesBron(L[(L.findIndex(x=>x[2])+1)%L.length][0])};
 /* gedeeld scherm tonen; het grote venster leent de stroom van het tabblad dat hem koos */
-self.jtv={get scherm(){return S.dev.game===SCR?streams.game:null}};
+self.jtv={get delen(){return DEEL},get scherm(){return S.dev.game===SCR?streams.game:null}};
 const leen=()=>{try{const s=window.opener?.jtv?.scherm;if(s&&s.active&&s!==streams.game)useShare(s)}catch{}};
 async function useShare(s){const own=!!md.getSupportedConstraints().restrictOwnAudio;if(streams.game&&streams.game!==s&&isPop)delete streams.game;await video('game');const n=nodes.game,v=n.querySelector('video'),t=s.getVideoTracks()[0];t.contentHint='motion';streams.game=s;v.srcObject=s;v.play().catch(()=>{});n.classList.add('on');
  const kind=t.getSettings().displaySurface,nm={monitor:'Scherm',window:'Venster',browser:'Tabblad'}[kind]||'Scherm',a=s.getAudioTracks()[0],safe=kind!=='monitor'||own;
@@ -832,7 +920,7 @@ async function useShare(s){const own=!!md.getSupportedConstraints().restrictOwnA
 $('pickscr').onclick=share;
 $('scr-on').checked=S.scrOn;$('scr-on').onchange=e=>{S.scrOn=e.target.checked;wire('scr');save()};
 $('v-scr').value=S.vol.scr;$('v-scr').oninput=e=>{S.vol.scr=+e.target.value;wire('scr');save()};
-for(const k of['a1','a2']){$('s-'+k).onchange=e=>{pick(k,e.target);audio(k)};$('v-'+k).value=S.vol[k];$('v-'+k).oninput=e=>{S.vol[k]=+e.target.value;wire(k);save()};$('mono-'+k).checked=!!S.mono[k];$('mono-'+k).onchange=e=>{S.mono[k]=e.target.checked;wire(k);save()}}
+for(const k of['a1','a2','mi']){$('s-'+k).onchange=e=>{pick(k,e.target);audio(k)};$('v-'+k).value=S.vol[k]??1;$('v-'+k).oninput=e=>{S.vol[k]=+e.target.value;wire(k);save()};$('mono-'+k).checked=k==='mi'?S.mono.mi!==false:!!S.mono[k];$('mono-'+k).onchange=e=>{S.mono[k]=e.target.checked;wire(k);save()}}
 $('ratio').checked=S.ratio!==false;$('ratio').onchange=e=>{S.ratio=e.target.checked;save()};
 $('mirror').onchange=e=>{S.mirror=e.target.checked;nodes.cam.classList.toggle('mirror',S.mirror);save()};
 md?.addEventListener('devicechange',devices);
@@ -882,25 +970,37 @@ $('connect').onclick=()=>{if(want){stop();say('dstat','Niet verbonden.');music()
 let trK=null;function trans(t){const e=$('trans');e.className='';e.replaceChildren();if(!t)return;void e.offsetWidth;if(t==='veeg'&&!calm.matches){e.append(el('i'),el('i'),el('i'));e.className='veeg'}else e.className='fade';clearTimeout(trans.t);trans.t=setTimeout(()=>{e.className='';e.replaceChildren()},1050)}
 function scene(k){if(trK){trK=k;return}if(k===S.scene||!S.tr)return scene2(k);trK=k;trans(S.tr);tell({tr:S.tr});setTimeout(()=>{const q=trK;trK=null;scene2(q)},400)}
 $('tr').value=S.tr;$('tr').onchange=e=>{S.tr=e.target.value;trans(S.tr);save()};
-function scene2(k){if(k==='break'&&S.scene!=='break'&&S.brk.m>0)S.brk.end=Date.now()+S.brk.m*6e4;S.scene=k;select(sel);layers();extras();['a1','a2','scr'].forEach(wire);save()}
+function scene2(k){if(k==='break'&&S.scene!=='break'&&S.brk.m>0)S.brk.end=Date.now()+S.brk.m*6e4;S.scene=k;style();select(sel);layers();wireAll();save()}
 document.querySelectorAll('[data-sc]').forEach(b=>b.onclick=()=>scene(b.dataset.sc));
 function camToggle(){S.camOff=!S.camOff;video('cam');extras();S.items.forEach(place);save()}
-function muteToggle(){S.muted=!S.muted;['a1','a2','scr'].forEach(wire);extras();save()}
-$('camoff').onclick=camToggle;$('mute').onclick=muteToggle;
+const wireAll=()=>['a1','a2','scr','mi',...MAC].forEach(wire);
+/* alleen je stem dempen; werkt voor een microfoon die via Jasper.tv loopt */
+function micToggle(){if(!S.dev.mi){(regie||!isBig?toast:t=>say('astat',t,'bad'))('Je praat via Discord. Demp je microfoon daar met Command + Shift + M. Wil je het hier doen? Kies je microfoon dan bij Bronnen > Geluid en demp hem in Discord.',11000);return}S.micUit=!S.micUit;wire('mi');extras();save()}
+function muteToggle(){S.muted=!S.muted;wireAll();extras();save()}
+$('camoff').onclick=camToggle;$('mute').onclick=muteToggle;$('micuit').onclick=()=>{micToggle();$('micuit').blur()};
 const item=id=>S.items.find(i=>i.id===id);
 
 let bgUrl='';
 /* stijl */
-$('theme').append(...Object.entries(THEMES).map(([k,t])=>{const o=el('option','',t[0]);o.value=k;return o}));
+const thema=id=>Object.hasOwn(S.themas,id)?{...THB,...S.themas[id],bg:S.themas[id].bg||{},id}:Object.hasOwn(THEMES,id)?presetTh(id):null;
+const alleTh=()=>[...Object.values(S.themas).map(t=>[t.id,t.n]),...Object.entries(THEMES).map(([k,t])=>[k,t[0]])];
+/* welk thema hoort bij een scherm: eigen keuze van dat scherm, anders van het spel, anders standaard */
+function effId(sc){S.themas??={};S.gebruik??={alles:'golf'};for(const k of[S.gebruik[sc==='game'?'':sc],S.games[S.game]?.th,S.gebruik.alles])if(k&&thema(k))return k;return'golf'}
+const opties=(e,L,v)=>{e.replaceChildren(...L.map(([a,t])=>{const o=el('option','',t);o.value=a;return o}));e.value=v};
 /* sierlijst voor webcam en teller in het Dark Souls-thema, zelf getekend */
 function frame(a,b){const h='M60 19H40Q30 19 27 27Q19 30 19 40V60M60 26H44Q35 27 33 33Q27 35 26 44V60',k='M8 8L30 13L36 30Q22 24 13 30ZM8 8L13 30L30 36Q24 22 30 13Z',c=`<g><path d="${h}" fill="none" stroke="#120c08" stroke-width="6"/><path d="${h}" fill="none" stroke="${a}" stroke-width="2.4"/><path d="${k}" fill="${a}" fill-rule="evenodd" stroke="#120c08" stroke-width="1.5"/><path d="M42 12L46 19L42 26L38 19ZM12 42L19 46L26 42L19 38Z" fill="${b}" stroke="#120c08"/><circle cx="19" cy="19" r="4" fill="${b}" stroke="#120c08" stroke-width="1.5"/></g>`,l='M60 19H140M60 26H140';
  const side=`<path d="${l}" stroke="#120c08" stroke-width="6"/><path d="${l}" stroke="${a}" stroke-width="2.4"/>`,rot=(x,n)=>`<g transform="rotate(${n} 100 100)">${x}</g>`;
  return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">${[0,90,180,270].map(n=>rot(side,n)).join('')}${[0,90,180,270].map(n=>rot(c,n)).join('')}</svg>`)}")`}
-function style(){const q=S.style,z=stage.style;z.setProperty('--gold',q.c1);z.setProperty('--ember',q.c2);z.setProperty('--blk',q.b);z.setProperty('--serif',FONTS[q.f]||FONTS.serif);z.setProperty('--cf',q.f==='serif'?FONTS.sans:FONTS[q.f]);$('theme').value=q.th;$('c1').value=q.c1;$('c2').value=q.c2;$('font').value=q.f;$('blk').value=q.b;const rd=q.r??1;$('rand').value=rd;z.setProperty('--rand',rd);stage.classList.toggle('lijst',q.th==='as');z.setProperty('--frame',frame(q.c1,q.c2));$('wv').checked=q.w;const t=THEMES[q.th]||THEMES.golf;z.setProperty('--blkc',t[5]||'12 10 8');z.setProperty('--bg',t[6]||'#0b0a0a');$('th-a').checked=!!q.auto;$('th-d').checked=q.deco!==false;$('decol').hidden=q.th!=='kerst';waves(true);deco();save()}
-$('wv').onchange=e=>{S.style.w=e.target.checked;style()};
+function stijlVars(z,q){z.setProperty('--gold',q.c1);z.setProperty('--ember',q.c2);z.setProperty('--blk',q.b);z.setProperty('--serif',FONTS[q.f]||FONTS.serif);z.setProperty('--cf',q.f==='serif'?FONTS.sans:FONTS[q.f]);z.setProperty('--rand',q.r);z.setProperty('--frame',frame(q.c1,q.c2));const t=THEMES[q.th]||THEMES.golf;z.setProperty('--blkc',t[5]||'12 10 8');z.setProperty('--bg',t[6]||'#0b0a0a');z.setProperty('--hoek',q.ho+'px');z.setProperty('--camr',q.cr+'px')}
+function stijlKlas(e,q,sc){e.classList.toggle('lijst',q.th==='as');const v=sc==='cam'?'':q.cv;e.classList.toggle('camvorm',!!(v||q.ce==='zacht'||q.ce==='film'));for(const[k,x]of[['cv',v],['ce',q.ce]])x?e.dataset[k]=x:delete e.dataset[k]}
+function style(){const q=S.style=thema(effId(S.scene));stijlVars(stage.style,q);stijlKlas(stage,q,S.scene);opties($('theme'),alleTh(),q.id);S.items.forEach(place);extras();drawRecap();achter();waves(true);deco();if(!$('ontwerp').hidden)ontwerpUi();save()}
+/* eigen achtergrond per scherm */
+const achUrl=new Map();async function achPak(k){if(!k)return'';if(!achUrl.has(k))achUrl.set(k,idb('readonly',s=>s.get(k)).then(b=>b?URL.createObjectURL(b):'',()=>''));const u=await achUrl.get(k);if(!u)achUrl.delete(k);return u}
+const achKey=(q,sc)=>q.bg[sc]||q.bg.alles||'';let achNu='',achAan=false;
+async function achter(){const k=achKey(S.style,S.scene);achNu=k;const u=await achPak(k);if(achNu!==k)return;achAan=!!u;$('achter').hidden=!u;$('achter').style.backgroundImage=u?`url("${u}")`:'';pauseBg();if(!u)waves(true)}
 /* golven: alleen tekenen als er geen game of camera overheen ligt */
 const wc=$('waves').getContext('2d'),calm=matchMedia('(prefers-reduced-motion:reduce)');
-const covered=()=>S.scene==='game'?nodes.game.classList.contains('on'):S.scene==='cam'?nodes.cam.classList.contains('on'):S.scene==='break'&&!!bgUrl;
+const covered=()=>achAan||(S.scene==='game'?nodes.game.classList.contains('on'):S.scene==='cam'?nodes.cam.classList.contains('on'):S.scene==='break'&&!!bgUrl);
 const rnd=(i,k=1)=>{const x=Math.sin(i*127.1+k*311.7)*43758.5453;return x-Math.floor(x)};
 function snow(c,t,n,a){c.fillStyle='#fff';for(let i=0;i<n;i++){const z=rnd(i,3),y=(rnd(i,1)*740+t*(22+55*z))%740-10,x=(rnd(i,2)*1300+Math.sin(t*.6+i)*18+t*7*z)%1300-10;c.globalAlpha=a*(.35+.65*z);c.beginPath();c.arc(x,y,1+2.8*z,0,7);c.fill()}c.globalAlpha=1}
 const lin=(c,y0,y1,...s)=>{const g=c.createLinearGradient(0,y0,0,y1);s.forEach((x,i)=>g.addColorStop(i/(s.length-1),x));return g};
@@ -933,18 +1033,62 @@ const dc=$('deco').getContext('2d');let decoOn=false;
 function deco(){decoOn=S.style.th==='kerst'&&S.style.deco!==false;$('deco').hidden=!decoOn;if(decoOn)drawDeco()}
 function drawDeco(){const t=performance.now()/1000,C=['#ff5a4f','#ffd166','#5fd38a','#6db8ff'],Y=x=>9+20*Math.abs(Math.sin(x*Math.PI/213.4));dc.clearRect(0,0,1280,720);dc.strokeStyle='#0d3b2a';dc.lineWidth=3;dc.beginPath();for(let x=0;x<=1280;x+=8)dc.lineTo(x,Y(x));dc.stroke();
  for(let i=0;i<36;i++){const x=18+i*35.5,y=Y(x)+8,on=calm.matches||Math.sin(t*2.1+i*1.7)>-.35;dc.fillStyle=C[i%4];dc.globalAlpha=on?.28:0;dc.beginPath();dc.arc(x,y,13,0,7);dc.fill();dc.globalAlpha=on?1:.45;dc.beginPath();dc.ellipse(x,y,4.6,7,0,0,7);dc.fill()}dc.globalAlpha=1;if(!calm.matches)snow(dc,t,48,.8)}
-setInterval(()=>{if(decoOn&&!asleep&&!(regie&&!menu.vb)&&!document.hidden&&!calm.matches)drawDeco()},40);
-function waves(force){if(asleep||(regie&&!menu.vb))return;const kind=(THEMES[S.style.th]||[])[4]||'golf';$('waves').hidden=!S.style.w&&kind==='golf';if($('waves').hidden||(!force&&(!S.style.w||calm.matches||covered())))return;const t=performance.now()/1000,N=50,q=S.style;wc.clearRect(0,0,1280,720);if(BG[kind])return BG[kind](wc,t);
+setInterval(()=>{if(decoOn&&!asleep&&!(regie&&!(menu.vb&&vbKan.matches))&&!document.hidden&&!calm.matches)drawDeco()},40);
+function waves(force){if(asleep||(regie&&!(menu.vb&&vbKan.matches)))return;const kind=(THEMES[S.style.th]||[])[4]||'golf';$('waves').hidden=!S.style.w&&kind==='golf';if($('waves').hidden||(!force&&(!S.style.w||calm.matches||covered())))return;const t=performance.now()/1000,N=50,q=S.style;wc.clearRect(0,0,1280,720);if(BG[kind])return BG[kind](wc,t);
  const g=wc.createLinearGradient(0,0,1280,0);g.addColorStop(0,q.c1);g.addColorStop(.5,q.th==='golf'?'#8d5bff':q.c1);g.addColorStop(1,q.c2);wc.strokeStyle=g;wc.lineJoin='round';
  for(let j=0;j<N;j++){const d=j/37,y=x=>250+d**1.5*470+(26+80*d)*(Math.sin(x*.0062-d*4.2+t*.28)+.55*Math.sin(x*.0115+d*6.5-t*.2)+.35*Math.sin(x*.003+d*9+t*.13));
   wc.globalAlpha=Math.min(.8,.16+.62*d);wc.lineWidth=.8+1.5*d;wc.beginPath();for(let x=-20;x<=1300;x+=20)wc.lineTo(x,y(x));wc.stroke();
   for(let k=0;k<13;k++){const h=Math.abs(Math.sin(j*127.1+k*311.7)*43758.5)%1,x=(h*1320+t*(5+8*d)+k*101)%1320-20;wc.globalAlpha=Math.min(1,.35+.65*d)*(.55+.45*Math.sin(t*1.1+h*40));wc.fillStyle=h>.55?q.c2:h>.2?q.c1:'#fff';wc.beginPath();wc.arc(x,y(x),1.2+2.9*d*(.5+h/2),0,7);wc.fill()}}
  wc.globalAlpha=1}
 setInterval(()=>waves(),40);
-function setTheme(k){const t=THEMES[k];if(!t)return;Object.assign(S.style,{th:k,c1:t[1],c2:t[2],f:t[3]});style()}
-const themeFor=()=>{const k={ds3:'as',gta:'gta',rl:'rl'}[S.game];if(S.style.auto&&k)setTheme(k)};
-$('theme').onchange=e=>setTheme(e.target.value);$('th-a').onchange=e=>{S.style.auto=e.target.checked;themeFor();save()};$('th-d').onchange=e=>{S.style.deco=e.target.checked;style()};
-for(const[a,b]of[['c1','c1'],['c2','c2'],['font','f'],['blk','b'],['rand','r']])$(a).oninput=e=>{S.style[b]=b==='b'||b==='r'?+e.target.value:e.target.value;style()};
+/* kiezen zet het thema daar waar het nu vandaan komt, zodat je meteen verschil ziet */
+function setTheme(k){if(!thema(k))return;const sc=S.scene==='game'?'':S.scene;if(sc&&S.gebruik[sc])S.gebruik[sc]=k;else if(S.games[S.game]?.th)S.games[S.game].th=k;else S.gebruik.alles=k;style()}
+const themeFor=()=>style();$('theme').onchange=e=>setTheme(e.target.value);
+$('tid').onchange=e=>{const i=item(sel);if(!i)return;if(e.target.checked)i.tid=S.style.id;else delete i.tid;place(i);save()};
+/* ontwerppagina */
+const SCHERM={game:'Game',cam:'Camera',break:'Pauze',end:'Einde',muz:'Muziek'};let oId='',oSc='game';
+function kunst(c,q,w){const x=c.getContext('2d'),k=THEMES[q.th]||THEMES.golf,oud=S.style;c.width=w;c.height=w*9/16;const g=x.createLinearGradient(0,0,0,c.height);const st=[...(k[6]||'linear-gradient(#0b0a0a,#17131c)').matchAll(/(#[0-9a-f]{6})(?: (\d+)%)?/g)];st.forEach((m,i)=>g.addColorStop(m[2]?+m[2]/100:i/(st.length-1||1),m[1]));x.fillStyle=g;x.fillRect(0,0,c.width,c.height);x.save();x.scale(w/1280,w/1280);
+ try{S.style=q;const f=BG[k[4]];if(f)f(x,4);else if(q.w){x.lineWidth=2.2;for(let j=0;j<16;j++){x.strokeStyle=j%2?q.c1:q.c2;x.globalAlpha=.15+j*.035;x.beginPath();for(let i=0;i<=1280;i+=20)x.lineTo(i,270+j*30+(26+4*j)*Math.sin(i*.0062-j*.3));x.stroke()}}}catch{}finally{S.style=oud;x.restore()}}
+function gebruikt(id){const g=[];if(S.gebruik.alles===id)g.push('standaard');for(const k in SCHERM)if(k!=='game'&&S.gebruik[k]===id)g.push(SCHERM[k].toLowerCase());for(const v of Object.values(S.games))if(v.th===id)g.push(v.n);return g}
+function ontwerpUi(vol){const G=$('o-gebruik'),kies=(t,v,leeg,f)=>{const l=el('label','',t),e=el('select');opties(e,[...(leeg?[['',leeg]]:[]),...alleTh()],v&&thema(v)?v:'');e.onchange=()=>{f(e.value);style()};l.append(e);return l};
+ G.replaceChildren(kies('Standaard',S.gebruik.alles,'',v=>{S.gebruik.alles=v}),...Object.entries(S.games).map(([k,g])=>kies('Spel: '+(k===S.game?S.gname:g.n),g.th,'Standaard',v=>{if(v)S.games[k].th=v;else delete S.games[k].th})),...['cam','break','end','muz'].map(k=>kies('Scherm: '+SCHERM[k],S.gebruik[k],'Volgt het spel',v=>{S.gebruik[k]=v})));
+ if(!thema(oId)){oId=S.style.id;vol=true}
+ $('o-lijst').replaceChildren(...alleTh().map(([k,n])=>{const b=el('button','okaart'),c=el('canvas'),q=thema(k),u=gebruikt(k);kunst(c,q,300);b.append(c,el('b','',n),el('small','',(S.themas[k]?'Eigen thema':'Ingebouwd')+(u.length?', in gebruik: '+u.join(', '):'')));b.style.borderColor=q.c1;b.setAttribute('aria-pressed',k===oId);b.onclick=()=>{oId=k;ontwerpUi(true);$('o-ed').scrollIntoView({block:'start',behavior:calm.matches?'auto':'smooth'})};achPak(achKey(q,'game')).then(a=>{if(a){const g=new Image();g.onload=()=>{const m=Math.max(c.width/g.width,c.height/g.height);c.getContext('2d').drawImage(g,(c.width-g.width*m)/2,(c.height-g.height*m)/2,g.width*m,g.height*m)};g.src=a}});return b}));
+ if(vol)editor();else voorbeeld()}
+function kopie(id){const q=thema(id),n=uid();S.themas[n]={...q,bg:{...q.bg},id:n,n:(q.n+(S.themas[id]?' kopie':' van mij')).slice(0,40)};oId=n;style();ontwerpUi(true)}
+/* plaatje pas weggooien als geen enkel thema het nog gebruikt */
+function achWeg(k){if(k&&!Object.values(S.themas).some(t=>Object.values(t.bg||{}).includes(k)))idb('readwrite',s=>s.delete(k))}
+let oT;function editor(){const E=$('o-ed'),q=thema(oId),eigen=!!S.themas[oId],L=el('div'),R=el('div'),wrap=el('div','oed'),kop=el('h3','','3. '+q.n),zet=(k,v)=>{S.themas[oId][k]=v;clearTimeout(oT);voorbeeld();oT=setTimeout(style,120)};
+ const vk=el('div','ovk');vk.append(...Object.entries(SCHERM).map(([k,t])=>{const b=el('button','',t);b.setAttribute('aria-pressed',k===oSc);b.onclick=()=>{oSc=k;for(const x of vk.children)x.setAttribute('aria-pressed',x===b);voorbeeld()};return b}));const vb=el('div');vb.id='ovb';vb.append(el('div'));vb.firstChild.id='ovs';
+ const g=el('button','go','Nu gebruiken voor '+(S.scene==='game'?'dit spel':'scherm '+SCHERM[S.scene]));g.onclick=()=>{if(S.scene==='game')S.games[S.game].th=oId;else S.gebruik[S.scene]=oId;style();ontwerpUi(true)};R.append(el('p','note','Voorbeeld per scherm'),vk,vb,el('div','row'));R.lastChild.append(g);
+ const kn=el('div','row'),b=(t,f)=>{const x=el('button','',t);x.onclick=()=>f(x);kn.append(x);return x};
+ if(!eigen){L.append(el('p','note','Dit is een ingebouwd thema. Maak een eigen versie om kleuren, achtergronden, camera en teksten aan te passen.'));b('Eigen versie maken',()=>kopie(oId)).className='go';L.append(kn)}
+ else{const f=(t,e)=>{const l=el('label','',t);l.append(e);return l},tekst=(k,t,ph,m=80,ta)=>{const e=el(ta?'textarea':'input');if(!ta)e.type='text';else e.rows=2;e.maxLength=m;e.placeholder=ph;e.value=q[k]||'';e.oninput=()=>zet(k,e.value);return f(t,e)},sel=(k,t,O)=>{const e=el('select');opties(e,O,q[k]||'');e.onchange=()=>zet(k,e.value);return f(t,e)},kl=(k,t)=>{const e=el('input');e.type='color';e.value=q[k];e.oninput=()=>zet(k,e.value);return f(t,e)},sch=(k,t,a,z,st)=>{const e=el('input');e.type='range';e.min=a;e.max=z;e.step=st;e.value=q[k];e.oninput=()=>zet(k,+e.value);return f(t,e)},vink=(k,t)=>{const e=el('input'),l=el('label','ck');e.type='checkbox';e.checked=q[k]!==false;e.onchange=()=>zet(k,e.checked);l.append(e,t);return l},rij=(...x)=>{const d=el('div','oband');d.append(...x);return d};
+  const nm=tekst('n','Naam','Naam van je thema',40);nm.querySelector('input').oninput=e=>{zet('n',e.target.value.trim()||'Mijn thema');kop.textContent='3. '+S.themas[oId].n};
+  L.append(rij(nm,sel('th','Sfeer en bewegende achtergrond',Object.entries(THEMES).map(([k,t])=>[k,t[0]])),sel('f','Lettertype',[['serif','Klassiek'],['sans','Strak'],['mono','Typemachine'],['hand','Handgeschreven']])),rij(kl('c1','Accentkleur'),kl('c2','Kleur van cijfers')),vink('w','Achtergrond beweegt'),vink('deco','Kerstlampjes en sneeuw (alleen bij sfeer Kerst)'),
+  el('h3','','Eigen achtergrond'),el('p','note','Een plaatje per scherm, of één voor alles. In het gamescherm zie je hem alleen naast je beeld.'));
+  for(const[k,t]of[['alles','Alle schermen'],...Object.entries(SCHERM)]){const d=el('div','obg'),i=el('input'),a=el('button','',q.bg[k]?'Ander plaatje':'Kiezen'),x=el('button','','Weg');i.type='file';i.accept='image/*';i.hidden=true;i.dataset.bg=k;a.onclick=()=>i.click();x.hidden=!q.bg[k];const w=v=>{const o=S.themas[oId].bg||{},oud=o[k];S.themas[oId].bg={...o,[k]:v};if(!v)delete S.themas[oId].bg[k];achWeg(oud);if(k!=='alles')oSc=k;style();ontwerpUi(true)};
+   i.onchange=async()=>{const p=i.files[0];if(!p||!p.type.startsWith('image/'))return;const id='bg'+uid();await idb('readwrite',s=>s.put(p,id));w(id)};x.onclick=()=>w('');d.append(el('span','',t+(q.bg[k]?' ✓':'')),a,x,i);L.append(d)}
+  L.append(el('h3','','Camera'),rij(sel('cv','Vorm',[['','Zoals de sfeer'],['recht','Rechte hoeken'],['rond','Ronde hoeken'],['ovaal','Ovaal of cirkel']]),sel('ce','Effect',[['','Geen'],['vignet','Vignet, donkere hoeken'],['film','Filmstrook'],['zacht','Zachte rand'],['zwartwit','Zwart-wit']]),sch('cr','Hoe rond, bij ronde hoeken',5,130,5)),
+  el('h3','','Blokken'),rij(sch('b','Donkerte',0,1,.05),sch('r','Zichtbaarheid van de randen',0,1,.05),sch('ho','Ronde hoeken',0,40,2)),
+  el('h3','','Teksten'),el('p','note','Laat een veld leeg om je gewone tekst te houden.'),rij(tekst('pt','Titel pauzescherm',S.brk.t),tekst('ps','Regel onder de pauzetitel',S.brk.s),tekst('et','Titel eindscherm',S.endT)),tekst('tk',"Lichtkrant onderaan, elke regel is een bericht. Zet hem aan bij Live > Extra's",S.x.tk,1200,true),
+  el('p','note','Eigen plaatjes en losse teksten: voeg ze toe bij Uiterlijk > Plaatjes en tekst, klik ze aan en zet "Alleen bij thema" aan. Doelen stel je in bij Live > Doelen, ze nemen de kleuren van je thema over.'));
+  b('Kopie maken',()=>kopie(oId));let z=0;b('Thema verwijderen',x=>{if(!z){z=1;x.textContent='Zeker? Klik nog een keer';setTimeout(()=>{z=0;x.textContent='Thema verwijderen'},3000);return}const t=S.themas[oId];delete S.themas[oId];for(const k in S.gebruik)if(S.gebruik[k]===oId)S.gebruik[k]=k==='alles'?t.th:'';for(const v of Object.values(S.games))if(v.th===oId)delete v.th;for(const i of S.items)if(i.tid===oId){delete i.tid;i.off=true}Object.values(t.bg||{}).forEach(achWeg);oId='';style();ontwerpUi(true)});L.append(kn)}
+ if(eigen){const gr=[];let nu=null;for(const n of[...L.childNodes]){if(n===kn)break;if(!nu||n.tagName==='H3'){nu=el('div');gr.push([n.tagName==='H3'?n.textContent:'Basis',nu])}if(n.tagName==='H3')n.remove();else nu.append(n)}const tb=el('div','ovk'),toon=i=>{editor.t=i;gr.forEach(([,d],j)=>{d.hidden=j!==i;tb.children[j].setAttribute('aria-pressed',j===i)})};tb.append(...gr.map(([t],i)=>{const b=el('button','',t.replace('Eigen a','A'));b.onclick=()=>toon(i);return b}));L.prepend(tb,...gr.map(x=>x[1]));toon(Math.min(editor.t||0,gr.length-1))}
+ wrap.append(L,R);E.replaceChildren(kop,wrap);voorbeeld()}
+function voorbeeld(){const o=$('ovs');if(!o)return;const q=thema(oId);if(!q)return;stijlVars(o.style,q);stijlKlas(o,q,oSc);const c=el('canvas'),a=el('div','ach'),V=[];kunst(c,q,640);const blok=(k,x,y,w,h,...n)=>{const d=el('div','item '+k);d.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${h}px;--fs:28px`;d.append(...n);V.push(d);return d},plek=id=>{const i=item(id);return oSc==='game'?i:{...i,...((S.over[oSc]||{})[id]||{})}};
+ if(oSc!=='break'&&oSc!=='end'){const p=plek('cam'),v=el('video');v.style.background='linear-gradient(160deg,#8d9bb5,#4b5570 60%,#2c3346)';blok('cam on',p.x,p.y,p.w,p.h,v)}
+ if(oSc==='game'||oSc==='cam'){const p=item('deaths'),d=el('div','dc'),r=el('div');r.append(el('div','nm','Iudex Gundyr'),el('div','tot','22 deaths totaal'));d.append(el('b','','8'),r);if(oSc==='game')blok('deaths',p.x,p.y,p.w,p.h,d)}
+ if(oSc!=='end'){const p=plek('chat'),m=el('div','msgs'),g=(n,t)=>{const k=el('div','msg'),r=el('div');r.append(el('b','',n),el('span','',t));k.append(el('span'),r);return k};m.append(g('Kijker','Lekker bezig!'),g('Nog een kijker','Volgende keer lukt het'));if(!p.off)blok('chat',p.x,p.y,p.w,p.h,m)}
+ if(oSc==='muz'){const p=plek('music'),m=el('div','mu'),t=el('div');t.append(el('b','','Naam van het nummer'),el('span','','Artiest'),el('i'));m.append(el('span'),t);blok('music',p.x,p.y,p.w,p.h,m)}
+ if(oSc==='break')blok('pause',0,0,1920,1080,el('div','pt',q.pt||S.brk.t),el('div','ps',q.ps||S.brk.s),el('div','pc','5:00'));
+ if(oSc==='end'){const w=el('div','rc');w.append(el('h3','',q.et||S.endT));const g=el('div','big');for(const[n,t]of[[9,'deaths deze stream'],[22,'deaths totaal'],[1,'bosses verslagen']]){const d=el('div');d.append(el('b','',n),t);g.append(d)}w.append(g,el('div','rows'));blok('recap',0,0,1920,1080,w)}
+ if(!plek('ticker').off){const n=el('span','',(q.tk||S.x.tk).split('\n')[0]);n.style.cssText='animation:none;padding-left:30px';blok('ticker',0,1020,1920,60,n)}
+ a.hidden=true;o.replaceChildren(c,a,...V);const k=achKey(q,oSc);achPak(k).then(u=>{if(u&&a.isConnected){a.style.backgroundImage=`url("${u}")`;a.hidden=false}});o.style.transform=`scale(${$('ovb').clientWidth/1920})`}
+addEventListener('resize',()=>{if(!$('ontwerp').hidden&&$('ovb'))$('ovs').style.transform=`scale(${$('ovb').clientWidth/1920})`});
+$('o-open').onclick=()=>{oId=S.style.id;oSc=S.scene;$('ontwerp').hidden=false;ontwerpUi(true);$('ontwerp').scrollTop=0};$('o-dicht').onclick=()=>{$('ontwerp').hidden=true};addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ontwerp').hidden){e.stopImmediatePropagation();$('ontwerp').hidden=true}},true);
+/* pauzetekst komt uit het thema als dat er een heeft; bewerken gaat dan ook daarheen */
+const pzTh=()=>S.themas[effId('break')],pzTxt=(k,p)=>pzTh()?.[p]||S.brk[k],pzZet=(k,p,v)=>{const t=pzTh();if(t?.[p])t[p]=v||' ';else S.brk[k]=v};
 
 /* gekozen blok */
 ['Linksboven','Boven','Rechtsboven','Links','Midden','Rechts','Linksonder','Onder','Rechtsonder'].forEach((t,k)=>{const b=el('button','','↖↑↗←•→↙↓↘'[k]);b.title=t;b.setAttribute('aria-label',t);b.onclick=()=>{const i=item(sel);if(!i)return;const n=nodes[i.id],w=1920-n.offsetWidth,h=1080-n.offsetHeight,c=k%3,r=k/3|0,q=W(i);q.x=Math.round([Math.min(40,w),w/2,w-Math.min(40,w)][c]);q.y=Math.round([Math.min(40,h),h/2,h-Math.min(40,h)][r]);place(i);save()};$('grid9').append(b)});
@@ -953,13 +1097,13 @@ $('op').oninput=e=>{const i=item(sel);if(!i)return;W(i).op=+e.target.value;place
 
 /* pauze, lichtkrant, klok, poll */
 async function bg(){const b=await idb('readonly',s=>s.get('pausebg'));if(bgUrl)URL.revokeObjectURL(bgUrl);bgUrl=b?URL.createObjectURL(b):'';nodes.pause.dataset.bg=bgUrl;pauseBg()}
-function pauseBg(){nodes.pause.style.backgroundImage=bgUrl?`linear-gradient(#0006,#0006),url("${bgUrl}")`:''}
+function pauseBg(){nodes.pause.style.backgroundImage=bgUrl&&!achAan?`linear-gradient(#0006,#0006),url("${bgUrl}")`:''}
 const place0=place;place=function(i){place0(i);if(i.type==='pause')pauseBg();if(i.type==='ticker')nodes.ticker.style.setProperty('--dur',krantD+'s')};
-let krantI=0,krantT=null,krantD=14;function krant(){if(S.x.tk===krantT)return;krantT=S.x.tk;krantI=0;krantLoop()}
-function krantLoop(){const L=S.x.tk.split('\n').map(x=>x.trim()).filter(Boolean),o=nodes.ticker.querySelector('span'),n=el('span','',L.length?L[krantI++%L.length]:'');krantD=11+n.textContent.length/7;nodes.ticker.style.setProperty('--dur',krantD+'s');n.onanimationend=krantLoop;o.replaceWith(n)}
+let krantI=0,krantT=null,krantD=14;function krant(){const q=S.style.tk||S.x.tk;if(q===krantT)return;krantT=q;krantI=0;krantLoop()}
+function krantLoop(){const L=(S.style.tk||S.x.tk).split('\n').map(x=>x.trim()).filter(Boolean),o=nodes.ticker.querySelector('span'),n=el('span','',L.length?L[krantI++%L.length]:'');krantD=11+n.textContent.length/7;nodes.ticker.style.setProperty('--dur',krantD+'s');n.onanimationend=krantLoop;o.replaceWith(n)}
 $('b-bg').onclick=()=>$('b-file').click();$('b-file').onchange=async e=>{const f=e.target.files[0];if(f&&f.type.startsWith('image/'))await idb('readwrite',s=>s.put(f,'pausebg'));e.target.value='';bg();tell({bg:1})};
 $('b-no').onclick=async()=>{await idb('readwrite',s=>s.delete('pausebg'));bg();tell({bg:1})};
-for(const[a,k]of[['b-t','t'],['b-s','s']])$(a).oninput=e=>{S.brk[k]=e.target.value;extras();save()};
+for(const[a,k]of[['b-t','t'],['b-s','s']])$(a).oninput=e=>{pzZet(k,'p'+k,e.target.value);extras();save()};
 function pzSet(m){S.brk.m=Math.max(0,Math.min(180,Math.round(+m)||0));S.brk.end=S.brk.m?Date.now()+S.brk.m*6e4:0;$('b-m').value=S.brk.m;clock();save()}
 /* tijd erbij of eraf terwijl de klok loopt; is hij afgelopen, dan begint hij opnieuw */
 function pzAdd(d){const n=Date.now(),l=Math.max(0,S.brk.end-n)+d*6e4;S.brk.end=l>0?n+Math.min(l,180*6e4):0;clock();save()}
@@ -974,14 +1118,23 @@ const played=()=>S.tm.ms+(S.tm.at?Date.now()-S.tm.at:0);
 $('x-tmr').onclick=()=>{if(S.tm.at)S.tm={ms:played(),at:0};else S.tm.at=Date.now();extras();save()};
 $('x-tmz').onclick=()=>{S.tm={ms:0,at:S.tm.at?Date.now():0};clock();save()};
 const two=n=>String(n).padStart(2,'0'),hms=t=>{t=Math.max(0,Math.floor(t/1000));const h=t/3600|0;return(h?h+':':'')+two((t%3600)/60|0)+':'+two(t%60)};
-function clock(){nodes.timer.firstChild.textContent=hms(played());const l=S.brk.end-Date.now();nodes.pause.querySelector('.pc').textContent=l>0?hms(l+999):'';$('pzst').textContent=l>0?`Nog ${hms(l+999)}${S.scene==='break'?'':'. De klok begint opnieuw als je het pauzescherm kiest.'}`:S.scene==='break'?'De klok staat stil. Kies een tijd om te starten.':S.brk.m?`Start op ${S.brk.m} minuten zodra je het pauzescherm kiest.`:'Pauze zonder klok.'}
+/* timer op het scherm: aftellen of stopwatch */
+const afMs=()=>{const a=S.af;return Math.max(0,a.op?(a.loopt?Date.now()-a.st:a.rest):(a.loopt?a.end-Date.now():a.rest))};
+function afStart(m){const a=S.af,n=Date.now();if(m)a.m=m;a.aan=a.loopt=true;if(a.op){a.st=n;a.rest=0}else{a.rest=0;a.end=n+a.m*6e4}afUi();save()}
+function afKnop(){const a=S.af;if(!a.aan||(!a.loopt&&!a.op&&!a.rest))return afStart();const v=afMs();if(a.loopt){a.rest=v;a.loopt=false}else{a.loopt=true;a.op?a.st=Date.now()-v:a.end=Date.now()+v}afUi();save()}
+function afUit(){Object.assign(S.af,{aan:false,loopt:false,rest:0,end:0});afUi();save()}
+function afUi(){const a=S.af,v=afMs(),n=nodes.aftel;if(!n)return;if(isBig&&a.aan&&a.loopt&&!a.op&&v<=0){a.loopt=false;a.rest=0;if(a.s)speel(a.s);if(S.x.ban)banner((a.t||'Timer')+': klaar!','var(--gold)');save()}place(item('aftel'));n.firstChild.textContent=a.t;n.children[1].textContent=hms(v+(a.op?0:999)*(v>0));n.classList.toggle('klaar',a.aan&&!a.op&&v<=0);
+ const f=(i,x)=>{if(document.activeElement!==$(i))$(i).value=x};f('af-op',a.op?'1':'');f('af-t',a.t);f('af-m',a.m);if($('af-s').options.length!==sndList().length+1)opties($('af-s'),[['','Geen'],...sndList()],a.s);f('af-s',a.s);$('af-z').hidden=a.op;$('af-p1').hidden=a.op;$('af-go').textContent=!a.aan||(!a.loopt&&!a.op&&!a.rest)?'Timer starten':a.loopt?'Pauzeren':'Verder';$('af-st').textContent=a.aan?hms(v+(a.op?0:999)*(v>0))+(a.loopt?' loopt':v?' gepauzeerd':' klaar'):'Staat uit.'}
+document.querySelectorAll('[data-af]').forEach(b=>b.onclick=()=>afStart(+b.dataset.af));$('af-go').onclick=()=>{afKnop();$('af-go').blur()};$('af-x').onclick=afUit;$('af-p1').onclick=()=>{const a=S.af;if(!a.aan)return;if(a.loopt)a.end+=6e4;else a.rest+=6e4;afUi();save()};
+$('af-op').onchange=e=>{S.af.op=!!e.target.value;afUit()};$('af-t').oninput=e=>{S.af.t=e.target.value;afUi();save()};$('af-m').onchange=e=>{S.af.m=Math.max(.5,Math.min(600,+e.target.value||5));afUi();save()};$('af-s').onchange=e=>{S.af.s=e.target.value;save()};
+function clock(){afUi();nodes.timer.firstChild.textContent=hms(played());const l=S.brk.end-Date.now();nodes.pause.querySelector('.pc').textContent=l>0?hms(l+999):'';$('pzst').textContent=l>0?`Nog ${hms(l+999)}${S.scene==='break'?'':'. De klok begint opnieuw als je het pauzescherm kiest.'}`:S.scene==='break'?'De klok staat stil. Kies een tijd om te starten.':S.brk.m?`Start op ${S.brk.m} minuten zodra je het pauzescherm kiest.`:'Pauze zonder klok.'}
 setInterval(clock,500);
 let votes=new Map();
 function drawPoll(){const b=nodes.poll.firstChild;b.replaceChildren();place(item('poll'));$('p-go').textContent=S.poll?'Poll weghalen':'Poll starten';if(!S.poll)return;b.append(el('h3','',S.poll.q));const c=S.poll.o.map((_,k)=>[...votes.values()].filter(v=>v===k).length);S.poll.o.forEach((o,k)=>{const d=el('div'),p=el('p'),i=el('i');p.append(el('span','',`${k+1}. ${o}`),el('span','',c[k]));i.style.width=(votes.size?100*c[k]/votes.size:0)+'%';d.append(p,i);b.append(d)})}
 $('p-go').onclick=()=>{if(S.poll)S.poll=null;else{const o=$('p-o').value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,5);if(!$('p-q').value.trim()||o.length<2){$('p-go').textContent='Vul een vraag en 2 antwoorden in';return}S.poll={q:$('p-q').value.trim(),o};votes=new Map()}drawPoll();save()};
 function vote(m){const v=/^\s*([1-5])\s*$/.exec(m.content||'');if(!S.poll||!v||+v[1]>S.poll.o.length)return false;votes.set(m.author.id,v[1]-1);drawPoll();tell({votes:[...votes]});return true}
-function extras(){pzMove();const n=nodes.pause;n.querySelector('.pt').textContent=S.brk.t;n.querySelector('.ps').textContent=S.brk.s;krant();
- document.querySelectorAll('[data-sc]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.sc===S.scene);const a={game:'game',cam:'cam',break:'pause',end:'end'}[b.dataset.sc];b.textContent=keyText(a)+' '+{game:'Game',cam:'Camera',break:'Pauze',end:'Einde'}[b.dataset.sc]});$('camoff').setAttribute('aria-pressed',S.camOff);$('camoff').textContent=`Camera ${S.camOff?'aan':'uit'} (${keyText('camoff')})`;$('mute').setAttribute('aria-pressed',S.muted);$('mute').textContent=`Geluid ${S.muted?'aan':'uit'} (${keyText('mute')})`;
+function extras(){pzMove();const n=nodes.pause;n.querySelector('.pt').textContent=pzTxt('t','pt');n.querySelector('.ps').textContent=pzTxt('s','ps');krant();
+ document.querySelectorAll('[data-sc]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.sc===S.scene);const a={game:'game',cam:'cam',break:'pause',end:'end',muz:'muz'}[b.dataset.sc];b.textContent=keyText(a)+' '+{game:'Game',cam:'Camera',break:'Pauze',end:'Einde',muz:'Muziek'}[b.dataset.sc]});$('camoff').setAttribute('aria-pressed',S.camOff);$('camoff').textContent=`Camera ${S.camOff?'aan':'uit'} (${keyText('camoff')})`;$('micuit').setAttribute('aria-pressed',!!S.micUit&&!!S.dev.mi);$('micuit').textContent=`Mic ${S.micUit&&S.dev.mi?'aan':'uit'} (${keyText('micuit')})`;$('mute').setAttribute('aria-pressed',S.muted);$('mute').textContent=`Geluid ${S.muted?'aan':'uit'} (${keyText('mute')})`;
  nodes.cam.querySelector('.tag').textContent=S.camOff?'Webcam staat uit':'Webcam';$('x-tko').setAttribute('aria-pressed',!P(item('ticker')).off);$('x-tmo').setAttribute('aria-pressed',!P(item('timer')).off);$('x-tmr').textContent=S.tm.at?'Klok pauzeren':'Klok starten';clock()}
 
 /* effecten */
@@ -993,7 +1146,7 @@ function emotes(t,knop){if(!S.x.emo&&!knop)return;const l=[];const rest=t.replac
 
 /* bewaren en doorsturen */
 const toData=b=>new Promise(r=>{const f=new FileReader;f.onload=()=>r(f.result);f.readAsDataURL(b)});
-$('exp').onclick=async()=>{const img={};for(const id of['pausebg',...S.items.filter(i=>i.type==='image').map(i=>i.id),...S.snd.own.map(o=>o.id)]){const b=await idb('readonly',s=>s.get(id));if(b)img[id]=await toData(b)}
+$('exp').onclick=async()=>{const img={};for(const id of['pausebg',...S.items.filter(i=>i.type==='image').map(i=>i.id),...S.snd.own.map(o=>o.id),...Object.values(S.themas).flatMap(t=>Object.values(t.bg||{}))]){const b=await idb('readonly',s=>s.get(id));if(b)img[id]=await toData(b)}
  const a=el('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'jasper.tv',state:{...S,dev:{},lab:{},chan:''},img})],{type:'application/json'}));a.download='jasper-tv-indeling.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);say('istat','Bestand opgeslagen bij je downloads.','ok')};
 $('imp').onclick=()=>$('impf').click();
 $('impf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const o=JSON.parse(await f.text());if(o.app!=='jasper.tv'||!Array.isArray(o.state.items)||!o.state.bosses?.length)throw 0;
@@ -1035,28 +1188,63 @@ let acT=-1,acVast=0,camZwart=0,camHer=0,hGezien=0,hLaatst=null;const hk=document
 /* geluidsmotor opnieuw opbouwen, bijvoorbeeld als het uitvoerapparaat van de Mac verandert */
 async function acNieuw(){const o=ac,oud={};const vid=Object.fromEntries(MAC.map(k=>[k,au[k]?.vid]));for(const k in au){oud[k]=au[k].s;delete au[k]}ac=null;acT=-1;acVast=0;try{await o?.close()}catch{}for(const k in oud)if(oud[k].active)graph(k,oud[k]);for(const k of MAC)if(au[k])au[k].vid=vid[k];ac??=new AudioContext({latencyHint:'interactive'});ac.resume()}
 function zwart(v){try{const c=hk.getContext('2d',{willReadFrequently:true});c.drawImage(v,0,0,16,9);const p=c.getImageData(0,0,16,9).data;for(let i=0;i<p.length;i+=4)if(p[i]+p[i+1]+p[i+2]>18)return false;return true}catch{return false}}
+const hNu=()=>{if(isBig&&!asleep)gezond();pushState();homeUi()};
 function gezond(){if(regie){tell({ik:WID});const stil=Date.now()-hGezien>9000&&!hLaatst?.dicht;hUi(stil?null:hLaatst);return}if(asleep)return;
  if(ac&&ac.state==='running'){const nu=ac.currentTime,v=nu===acT;acT=nu;if(!v)acVast=0;else if(++acVast>=2)acNieuw()}else if(ac&&ac.state!=='closed')ac.resume();
  const v=nodes.cam.querySelector('video'),t=streams.cam?.getVideoTracks()[0];if(t&&!S.camOff){const z=t.readyState!=='live'||t.muted||(v.readyState>=2&&zwart(v));camZwart=z?camZwart+1:0;if(!z)camHer=0;if(camZwart>=3&&camHer<3){camZwart=0;camHer++;video('cam')}}
- if(isBig)tell({hs:{v:VERSIE,geluid:!ac?'':ac.state==='running'&&!acVast?'ok':'klik',dempt:!!S.muted,cam:!S.dev.cam||S.camOff?'':streams.cam&&!camZwart?'ok':'fout',beeld:!S.dev.game?'':nodes.game.classList.contains('on')?'ok':S.dev.game===SCR?'kies':'fout',chat:$('token').value.trim()?(dcOk?'ok':'fout'):'',dicht:document.hidden,vol:vol.matches,mac:MAC.filter(k=>au[k])}})}
+ if(isBig)tell({hs:{v:VERSIE,geluid:!ac?'':ac.state==='running'&&!acVast?'ok':'klik',dempt:!!S.muted,mic:!!S.dev.mi&&!!S.micUit,cam:!S.dev.cam||S.camOff?'':streams.cam&&!camZwart?'ok':'fout',beeld:!S.dev.game?'':nodes.game.classList.contains('on')?'ok':S.dev.game===SCR?'kies':'fout',chat:$('token').value.trim()?(dcOk?'ok':'fout'):'',dicht:document.hidden,vol:vol.matches,mac:MAC.filter(k=>au[k]),bl:bronnen()}})}
 setInterval(gezond,3000);
-function hUi(h){const L=[],p=(t,k)=>L.push([t,k]);if(!h)p(hGezien?'Het grote venster reageert niet':'Wachten op het grote venster',hGezien?'x':'g');else{if(h.vol)p('Groot venster staat in volledig scherm. Zet dat uit met Control + Command + F, anders valt de stream weg als je klikt','x');if(h.dicht)p('Groot venster is helemaal bedekt, kijkers zien nu niets nieuws','x');if(vol.matches)p('Dit paneel staat in volledig scherm. Zet dat uit met Control + Command + F','x');p(h.dempt?'Geluid gedempt (M)':h.geluid==='klik'?'Klik één keer in het grote venster voor het gamegeluid':'Geluid',h.dempt||h.geluid==='klik'?'x':h.geluid?'':'g');p(h.cam==='fout'?'Webcam geeft geen beeld':'Webcam',h.cam==='fout'?'x':h.cam?'':'g');p(h.beeld==='kies'?'Kies je scherm opnieuw':h.beeld==='fout'?'Geen game in beeld':'Beeld',h.beeld==='ok'?'':h.beeld?'x':'g');p(h.chat==='fout'?'Chat niet verbonden':h.chat?'Chat':'Geen botcode',h.chat==='ok'?'':'x');if(h.v!==VERSIE)p('Andere versie, herstart het venster','x')}
+function hUi(h){const L=[],p=(t,k)=>L.push([t,k]);if(!h)p(hGezien?'Het grote venster reageert niet':'Wachten op het grote venster',hGezien?'x':'g');else{if(h.vol)p('Groot venster staat in volledig scherm. Zet dat uit met Control + Command + F, anders valt de stream weg als je klikt','x');if(h.dicht)p('Groot venster is helemaal bedekt, kijkers zien nu niets nieuws','x');if(vol.matches)p('Dit paneel staat in volledig scherm. Zet dat uit met Control + Command + F','x');p(h.dempt?'Geluid gedempt (M)':h.geluid==='klik'?'Klik één keer in het grote venster voor het gamegeluid':'Geluid',h.dempt||h.geluid==='klik'?'x':h.geluid?'':'g');if(h.mic)p('Microfoon uit','x');p(h.cam==='fout'?'Webcam geeft geen beeld':'Webcam',h.cam==='fout'?'x':h.cam?'':'g');p(h.beeld==='kies'?'Kies je scherm opnieuw':h.beeld==='fout'?'Geen game in beeld':'Beeld',h.beeld==='ok'?'':h.beeld?'x':'g');p(h.chat==='fout'?'Chat niet verbonden':h.chat?'Chat':'Geen botcode',h.chat==='ok'?'':'x');if(h.v!==VERSIE)p('Andere versie, herstart het venster','x')}
  const j=JSON.stringify(L);if(hUi.j===j)return;hUi.j=j;$('hst').replaceChildren(...L.map(([t,k])=>el('i',k,t)));$('hs').classList.toggle('fout',L.some(x=>x[1]==='x'))}
 $('kp').hidden=window.name==='jtvpaneel';$('kp').onclick=()=>{if(vol.matches)return toast('Zet eerst het volledige scherm uit met Control + Command + F.');const a=screen,b=Math.min(480,Math.round(a.availWidth*.4)),h=Math.round(a.availHeight*.85);if(!open(location.pathname,'jtvpaneel',`popup=yes,left=${(a.availLeft||0)+a.availWidth-b},top=${(a.availTop||0)+a.availHeight-h},width=${b},height=${h}`))return toast('Chrome blokkeert het venster. Sta pop-ups toe voor deze site.');tell({groot:1})};
 $('hsk').onclick=()=>{flush();tell({herlaad:1});hGezien=Date.now();hLaatst=null;setTimeout(()=>{if(!hLaatst&&bigWin&&!bigWin.closed)try{bigWin.location.reload()}catch{}},6000)};
-md?.addEventListener('devicechange',()=>{clearTimeout(gezond.t);gezond.t=setTimeout(()=>{if(regie||asleep)return;if(ac&&ac.state==='running'&&!ac.sinkId)acNieuw();for(const k of['cam','game'])if(S.dev[k]&&S.dev[k]!==SCR&&!(streams[k]?.active))video(k);for(const k of['a1','a2'])if(S.dev[k]&&!(au[k]?.s.active))audio(k)},1200)});
+md?.addEventListener('devicechange',()=>{clearTimeout(gezond.t);gezond.t=setTimeout(()=>{if(regie||asleep)return;if(ac&&ac.state==='running'&&!ac.sinkId)acNieuw();for(const k of['cam','game'])if(S.dev[k]&&S.dev[k]!==SCR&&!(streams[k]?.active))video(k);for(const k of['a1','a2','mi'])if(S.dev[k]&&!(au[k]?.s.active))audio(k)},1200)});
 addEventListener('online',()=>{if(want&&!dcOk&&!regie){wait=1000;start()}});
 
-/* menu: tabbladen en inklapbare onderdelen, onthouden per computer */
-const TAB={live:['Live','Spel en teller','Soundboard en effecten','Live-melding','Pauzescherm','Doelen',"Extra's",'Tekenen'],bron:['Bronnen','Beeld','Geluid','Discord-chat','Spotify','Telefoon'],stijl:['Uiterlijk','Stijl','Op het scherm','Plaatjes en tekst'],meer:['Meer','Overzicht','Opnemen','Bewaren en doorsturen','Sneltoetsen']},MK='jaspertv.menu';
-let menu={tab:'',dicht:['Pauzescherm','Doelen',"Extra's",'Tekenen','Spotify','Sneltoetsen','Bewaren en doorsturen']};try{menu={...menu,...JSON.parse(localStorage.getItem(MK)||'{}')}}catch{}
+/* home: Jasper kiest zelf welke tegels en geluiden hier staan */
+const HT={teller:'Teller',bron:'Beeld wisselen',geluid:'Geluidjes',pauze:'Pauze',volume:'Volumes',emote:'Emotes',knop:'Snelknoppen',thema:'Spel en thema',doel:'Doelen',timer:'Timer',krant:'Lichtkrant',live:'Live-melding',muziek:'Spotify'},H0=()=>[{t:'teller'},{t:'bron'},{t:'pauze'},{t:'knop'},{t:'emote'},{t:'thema'}],G0=['eend','boem','vuurwerk','taart','politie','schot','dreun','vuurbom','applaus','grap','triest','winst'];
+let hEdit=false;const hSig=new Map(),hL=()=>Array.isArray(S.home)?S.home:H0(),hG=()=>Array.isArray(S.homeG)?S.homeG:G0,hZet=L=>{S.home=L;save();homeUi(true)};
+const knp=(t,f,k='')=>{const b=el('button',k,t);b.onclick=()=>{f();b.blur();homeUi();setTimeout(homeUi,150)};return b},hr=(...x)=>{const d=el('div','hrij');d.append(...x);return d};
+const TEGEL={
+ teller:[()=>[S.mode,S.cur,S.gname,S.bosses.map(b=>[b.n,b.d,b.done])],()=>{if(S.mode==='tel')return S.bosses.map((b,k)=>{const d=hr(el('span','gn',b.n),knp('−',()=>{tel(k,-1);save()}),el('b','',b.d),knp('+',()=>{tel(k,1);save()},'go'));d.classList.add('tl');return d});const c=S.bosses[S.cur],e=el('select');opties(e,S.bosses.map((b,k)=>[k,(b.done?'✓ ':'')+b.n+(b.d?` (${b.d})`:'')]),S.cur);e.setAttribute('aria-label','Huidige boss');e.onchange=()=>{S.cur=+e.value;deaths();save();e.blur();homeUi()};const n=hr(knp('−1',()=>ACT.undo[1]()),el('b','hg',c.d),knp('+1 death',()=>ACT.death[1](),'go'));return[e,n,hr(knp('Vorige',()=>ACT.prev[1]()),knp('Volgende',()=>ACT.next[1]()),knp(c.done?'Toch niet':'Verslagen',()=>ACT.beat[1]()))]}],
+ bron:[()=>[regie?hLaatst?.bl:bronnen()],()=>{const L=(regie?hLaatst?.bl:bronnen())||[];const g=el('div','hg2');g.append(...L.map(([k,n,a])=>{const b=knp(n,()=>kiesBron(k));b.setAttribute('aria-pressed',a);b.classList.add('tog');if(!k.startsWith('dl:'))return b;const w=el('div','hdl'),x=el('button','','✕');x.setAttribute('aria-label',n+' niet meer delen');x.onclick=()=>bronWeg(k.slice(3));w.append(b,x);return w}));const p=el('button','','+ Scherm of app');p.onclick=()=>{p.blur();share()};g.append(p);return[g,el('p','note',L.length>1?'Wisselen kan ook met de toets '+keyText('bron')+'.':'Voeg een scherm of app toe. Die blijft klaarstaan, zodat je er direct naar kunt wisselen.')]}],
+ geluid:[()=>[hG(),sndList(),hEdit],()=>{const L=sndList();if(hEdit){const g=el('div','hvk');g.append(...L.map(([k,n])=>{const l=el('label','ck'),i=el('input');i.type='checkbox';i.checked=hG().includes(k);i.onchange=()=>{S.homeG=i.checked?[...hG(),k]:hG().filter(x=>x!==k);save()};l.append(i,n);return l}));return[el('p','note','Vink aan welke geluidjes je hier wilt.'),g]}const g=el('div','hg3');g.append(...L.filter(x=>hG().includes(x[0])).map(([k,n])=>knp(n,()=>speel(k))),knp('Stop',stil));return[g]}],
+ pauze:[()=>[S.scene==='break',S.brk.m],()=>{const c=el('b','hg hkl');c.textContent=S.brk.end>Date.now()?hms(S.brk.end-Date.now()+999):'--:--';return[hr(c,knp(S.scene==='break'?'Terug naar game':'Pauze starten',()=>scene(S.scene==='break'?'game':'break'),'go')),hr(...[2,5,10,15].map(m=>knp(m+' min',()=>pzSet(m)))),hr(knp('−1',()=>pzAdd(-1)),knp('+1',()=>pzAdd(1)),knp('+5',()=>pzAdd(5)))]}],
+ volume:[()=>[S.vol,S.snd.v,S.snd.eq],()=>[['a1','PlayStation'],['a2','Extra ingang'],['mi','Microfoon'],['scr','Scherm of app'],['mac','Logic'],['mac2','Spotify'],['sv','Geluidjes']].map(([k,n])=>{const l=el('label','hvol',n),i=el('input'),e=$(k==='sv'?'sv':'v-'+k);i.type='range';i.min=0;i.max=e.max||1.5;i.step=.01;i.value=e.value;i.disabled=e.disabled;i.oninput=()=>{e.value=i.value;e.dispatchEvent(new Event('input'))};l.append(i);return l})],
+ emote:[()=>[],()=>{const g=el('div','hg5');g.append(...EMS.map(x=>knp(x,()=>{emoot(x);tell({emo:x})})));return[g]}],
+ knop:[()=>[S.scene==='muz',S.camOff,S.muted,!!P(item('ticker')).off,!!P(item('timer')).off,$('rc-go').textContent],()=>{const g=el('div','hg2');g.append(knp(S.camOff?'Camera aan':'Camera uit',camToggle),knp(S.muted?'Geluid aan':'Geluid uit',muteToggle),knp('Tekenen',()=>ACT.draw[1]()),knp($('rc-go').textContent,()=>$('rc-go').click()),knp(P(item('timer')).off?'Speeltijd tonen':'Speeltijd verbergen',()=>$('x-tmo').click()),knp(S.scene==='muz'?'Terug naar game':'Muziekscherm',()=>scene(S.scene==='muz'?'game':'muz')),knp('Stream afsluiten',()=>$('finish').click()));return[g]}],
+ thema:[()=>[S.game,S.gname,Object.entries(S.games).map(([k,v])=>[k,v.n]),S.style.id,alleTh()],()=>{const f=(t,L,v,z)=>{const l=el('label','',t),e=el('select');opties(e,L,v);e.onchange=()=>{z(e.value);e.blur();homeUi()};l.append(e);return l};return[f('Spel',Object.entries(S.games).map(([k,v])=>[k,k===S.game?S.gname:v.n]),S.game,setGame),f('Thema in beeld',alleTh(),S.style.id,setTheme),hr(knp("Thema's ontwerpen",()=>$('o-open').click()))]}],
+ doel:[()=>[S.goals],()=>[...S.goals.map((g,k)=>{const d=hr(el('span','gn',(reached(g)?'✓ ':'')+g.t),el('b','',g.n>1?`${g.v}/${g.n}`:''),knp('+',()=>{goal(k,1);save()},'go'));d.classList.add('tl');return d}),hFrm('Nieuw doel','Toevoegen',v=>addGoal(v,1))]],
+ timer:[()=>[S.af.aan,S.af.loopt,S.af.op,afMs()>0],()=>[hr(knp($('af-go').textContent,afKnop,'go'),knp('Stop',afUit)),...(S.af.op?[]:[hr(...[1,5,10,15].map(m=>knp(m+' min',()=>afStart(m))))]),hr(knp('Instellen',()=>popSec('Timer')))]],
+ krant:[()=>[S.x.tk,!!P(item('ticker')).off],()=>{const t=el('textarea');t.rows=3;t.value=S.x.tk;t.setAttribute('aria-label','Tekst van de lichtkrant');t.oninput=()=>{$('x-tk').value=t.value;S.x.tk=t.value;extras();save()};return[t,hr(knp(P(item('ticker')).off?'Lichtkrant tonen':'Lichtkrant verbergen',()=>$('x-tko').click()))]}],
+ live:[()=>[$('lvstat').textContent],()=>[hr(knp('Ik ben live, stuur melding',()=>$('lv-go').click(),'go')),el('p','note',$('lvstat').textContent)]],
+ muziek:[()=>[nodes.music.textContent,S.mu.on],()=>[el('p','',nodes.music.classList.contains('none')?'Er speelt niets, of Spotify is niet gekoppeld.':nodes.music.textContent)]]};
+function hFrm(ph,t,f){const d=el('form','hrij'),i=el('input'),b=el('button','',t);i.type='text';i.maxLength=60;i.placeholder=ph;i.setAttribute('aria-label',ph);d.onsubmit=e=>{e.preventDefault();if(i.value.trim())f(i.value.trim());i.blur();save();homeUi(true)};d.append(i,b);return d}
+function homeUi(vol){const H=$('home');if(!H||!secs.size||(menu.tab!=='home'&&menu.tab!=='alles'))return;const L=hL().filter(x=>HT[x.t]),lijst=JSON.stringify([L,hEdit]);
+ if(vol||homeUi.l!==lijst){homeUi.l=lijst;hSig.clear();$('h-edit').textContent=hEdit?'Klaar':'Home aanpassen';$('h-uit').hidden=!hEdit;H.classList.toggle('wijzig',hEdit);
+  H.replaceChildren(...L.map((x,i)=>{const d=el('section','tegel'+(x.b?' br':'')),k=el('div','tk'),in_=el('div','ti');d.dataset.t=x.t;k.append(el('h3','',HT[x.t]));if(hEdit){const z=(t,a,f,uit)=>{const b=el('button','',t);b.title=a;b.setAttribute('aria-label',a+': '+HT[x.t]);b.disabled=!!uit;b.onclick=f;k.append(b)},ruil=(a,b)=>{const q=[...L];[q[a],q[b]]=[q[b],q[a]];hZet(q)};z('←','Naar voren',()=>ruil(i,i-1),!i);z('→','Naar achteren',()=>ruil(i,i+1),i===L.length-1);z(x.b?'Smal':'Breed','Breedte',()=>hZet(L.map((q,j)=>j===i?{...q,b:x.b?0:1}:q)));z('✕','Weghalen',()=>hZet(L.filter((_,j)=>j!==i)));
+   d.draggable=true;d.ondragstart=e=>{homeUi.sleep=i;e.dataTransfer.setData('text/plain',x.t);e.dataTransfer.effectAllowed='move'};d.ondragover=e=>e.preventDefault();d.ondrop=e=>{e.preventDefault();e.stopPropagation();const q=[...L],[m]=q.splice(homeUi.sleep,1);q.splice(i,0,m);hZet(q)}}d.append(k,in_);return d}));
+  const over=Object.keys(HT).filter(t=>!L.some(x=>x.t===t));$('h-bij').replaceChildren(...over.map(t=>{const b=el('button','','+ '+HT[t]);b.onclick=()=>hZet([...L,{t}]);return b}));$('h-bijt').hidden=!over.length}
+ for(const d of H.children){const t=d.dataset.t,[sig,mk]=TEGEL[t],j=JSON.stringify(sig());if(hSig.get(t)===j||(d.contains(document.activeElement)&&['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)&&hSig.has(t)))continue;hSig.set(t,j);d.lastChild.replaceChildren(...mk())}
+ const kl=H.querySelector('.hkl');if(kl)kl.textContent=S.brk.end>Date.now()?hms(S.brk.end-Date.now()+999):'--:--'}
+$('h-edit').onclick=()=>{hEdit=!hEdit;homeUi(true)};$('h-std').onclick=()=>{delete S.home;delete S.homeG;save();homeUi(true)};setInterval(()=>homeUi(),500);
+
+/* menu: tabbladen en onderdelen, onthouden per computer */
+const TAB={home:['Home','Home'],live:['Live','Spel en teller','Soundboard en effecten','Live-melding','Pauzescherm','Doelen',"Extra's",'Timer','Tekenen'],bron:['Bronnen','Beeld','Geluid','Discord-chat','Spotify','Telefoon'],stijl:['Uiterlijk','Stijl','Op het scherm','Plaatjes en tekst'],meer:['Meer','Overzicht','Opnemen','Bewaren en doorsturen','Sneltoetsen']},MK='jaspertv.menu';
+let menu={tab:'',sub:{},dicht:['Pauzescherm','Doelen',"Extra's",'Tekenen','Spotify','Sneltoetsen','Bewaren en doorsturen']};try{menu={...menu,...JSON.parse(localStorage.getItem(MK)||'{}')}}catch{}
 const secs=new Map(),menuOp=()=>{try{localStorage.setItem(MK,JSON.stringify(menu))}catch{}};
-function menuUi(){for(const[n,x]of secs){x.classList.toggle('t',menu.tab==='alles'||TAB[menu.tab].includes(n,1));const d=menu.tab!=='alles'&&menu.dicht.includes(n);x.classList.toggle('dicht',d);x.querySelector('.hh').setAttribute('aria-expanded',!d)}for(const b of $('tabs').children)b.setAttribute('aria-selected',b.dataset.t===menu.tab)}
-const openSec=n=>{menu.dicht=menu.dicht.filter(x=>x!==n);menuUi()};
-{const a=document.querySelector('aside'),w=el('div'),t=el('div');w.id='secs';t.id='tabs';t.setAttribute('role','tablist');const S0=[...a.querySelectorAll(':scope>section')];S0[0].before(t,$('selbox'),$('textedit'),w);
- for(const x of S0){const h=x.querySelector('h2'),n=h.textContent,b=el('button','hh',n);h.replaceChildren(b);x.style.marginTop='';secs.set(n,x);b.onclick=()=>{menu.dicht=menu.dicht.includes(n)?menu.dicht.filter(q=>q!==n):[...menu.dicht,n];menuUi();menuOp();b.blur()}}
+function menuUi(){const alles=menu.tab==='alles',L=alles?[]:TAB[menu.tab].slice(1).filter(n=>secs.has(n));let nu=menu.sub?.[menu.tab];if(!L.includes(nu))nu=L[0];$('secs').classList.toggle('alles',alles);$('subs').replaceChildren(...(L.length>1?L:[]).map(n=>{const b=el('button','',n);b.setAttribute('aria-pressed',n===nu);b.onclick=()=>{menu.sub={...menu.sub,[menu.tab]:n};menuUi();menuOp()};return b}));homeUi();
+ for(const[n,x]of secs){x.classList.toggle('t',alles||n===nu);const d=false;x.classList.toggle('dicht',d);x.querySelector('.hh').setAttribute('aria-expanded',!d)}for(const b of $('tabs').children)b.setAttribute('aria-selected',b.dataset.t===menu.tab)}
+/* knoppen bovenin openen een onderdeel als los vakje */
+let popN='',popPlek=document.createComment('');function popDicht(){if(!popN)return;const x=secs.get(popN);popPlek.replaceWith(x);popN='';$('rpop')?.remove();popKnop()}
+function popKnop(){for(const b of $('rtool')?.children||[])b.setAttribute('aria-expanded',b.dataset.n===popN)}
+function popSec(n){const was=popN;popDicht();if(was===n)return;if(!$('rtop')){menu.tab='live';openSec(n);return}const x=secs.get(n),p=el('div'),c=el('button','popx','✕');p.id='rpop';c.setAttribute('aria-label','Sluiten');c.onclick=popDicht;popPlek=document.createComment('');x.before(popPlek);p.append(c,x);$('rtop').append(p);popN=n;popKnop()}
+addEventListener('pointerdown',e=>{if(popN&&!$('rpop').contains(e.target)&&!$('rtool').contains(e.target)&&!$('main').contains(e.target))popDicht()});addEventListener('keydown',e=>{if(e.key==='Escape')popDicht()});
+const openSec=n=>{if(menu.tab!=='live')return;menu.sub={...menu.sub,live:n};menuUi()};
+{const a=document.querySelector('aside'),w=el('div'),t=el('div');w.id='secs';t.id='tabs';t.setAttribute('role','tablist');const S0=[...a.querySelectorAll(':scope>section')];const u=el('div');u.id='subs';S0[0].before(t,u,$('selbox'),$('textedit'),w);
+ for(const x of S0){const h=x.querySelector('h2'),n=h.textContent,b=el('button','hh',n);h.replaceChildren(b);x.style.marginTop='';secs.set(n,x);}
  for(const n of Object.values(TAB).flatMap(x=>x.slice(1)))if(secs.has(n))w.append(secs.get(n));for(const x of S0)if(x.parentNode!==w)w.append(x);$('pzsec').before(pzPlek);
- for(const k in TAB){const b=el('button','',TAB[k][0]);b.dataset.t=k;b.setAttribute('role','tab');b.onclick=()=>{menu.tab=k;menuUi();menuOp();b.blur()};t.append(b)}if(!TAB[menu.tab]&&menu.tab!=='alles')menu.tab=S.dev.game?'live':'bron';menuUi()}
+ for(const k in TAB){const b=el('button','',TAB[k][0]);b.dataset.t=k;b.setAttribute('role','tab');b.onclick=()=>{menu.tab=k;menuUi();menuOp();b.blur()};t.append(b)}if(!TAB[menu.tab]&&menu.tab!=='alles')menu.tab=S.dev.game?'home':'bron';if(!menu.h2){menu.h2=1;menu.vb=true;if(menu.tab!=='alles'&&S.dev.game)menu.tab='home'}menuUi()}
 
 /* starten */
 S.items.forEach(make);$('mu-on').checked=S.mu.on;musicList();layers();gameList();deaths();goals();lvUi();drawSnd();drawLog();$('e-t').value=S.endT;style();drawKeys();extras();drawPoll();bg();$('b-t').value=S.brk.t;$('b-s').value=S.brk.s;$('b-m').value=S.brk.m;$('b-mute').checked=S.brk.mute;$('x-emo').checked=S.x.emo;$('x-ban').checked=S.x.ban;$('x-cmd').checked=S.x.cmd;$('x-dt').value=S.x.dt;$('x-tk').value=S.x.tk;$('mirror').checked=S.mirror;nodes.cam.classList.toggle('mirror',S.mirror);fit();
@@ -1065,7 +1253,7 @@ try{const t=localStorage.getItem(TKEY);if(t){$('token').value=t;$('remember').ch
 if(isBig){$('bnote').hidden=true;bus.postMessage('over');if(isApp)bus.postMessage({groot0:WID});setTimeout(()=>{if(!ac&&!asleep){ac=new AudioContext({latencyHint:'interactive'});ac.resume()}},900);if(isPop){document.title='Jasper.tv live';if(!document.body.classList.contains('live'))live();try{const t=window.opener?.document.getElementById('token')?.value;if(t&&!$('token').value){$('token').value=t;start()}}catch{}}}else bus.postMessage('wie');
 setTimeout(remoteOn,isBig?0:400);
 setInterval(()=>{if(asleep||!ac)return;const w=$('toast');if(ac.state==='suspended'&&!regie&&!(isBig&&regieEr())){toast('Klik één keer in dit venster om het geluid te starten.',0);w.dataset.w=1}else if(w.dataset.w){delete w.dataset.w;w.hidden=true}},1000);
-devices().then(ok=>{if(asleep)return;if(ok)for(const k of['game','cam','a1','a2'])if(S.dev[k])(k[0]==='a'?audio:video)(k);if(isPop&&S.dev.game===SCR)leen()});
+devices().then(ok=>{if(asleep)return;if(ok)for(const k of['game','cam','a1','a2','mi'])if(S.dev[k])(k==='game'||k==='cam'?video:audio)(k);if(isPop&&S.dev.game===SCR)leen()});
 </script>
 </body>
 </html>
