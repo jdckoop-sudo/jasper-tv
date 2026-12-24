@@ -6,7 +6,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#06043a">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src https://cdn.discordapp.com; connect-src 'self' wss://broker.emqx.io:8084 wss://broker.hivemq.com:8884">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: https://cdn.discordapp.com; connect-src 'self' wss://broker.emqx.io:8084 wss://broker.hivemq.com:8884">
 <title>Jasper.tv telefoon</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -29,6 +29,11 @@ label{display:block;font-size:14px;color:#b0abe6}label input{margin-top:4px}inpu
 :focus-visible{outline:2px solid #4fe3ff;outline-offset:2px}
 #nieuw{border:1px solid #ff62d2;border-radius:6px;padding:12px;margin-top:12px}#nieuw p{margin:0 0 10px}
 #chat{height:240px;overflow-y:auto;overscroll-behavior:contain;background:#07052e;border:1px solid #4640b0;border-radius:6px;padding:10px 12px}#chat p{margin:0 0 8px;overflow-wrap:anywhere}#chat b{color:#ff62d2;margin-right:7px}#chat img{height:1.4em;vertical-align:-.35em}#chat .leeg{color:#b0abe6}
+#pad{position:fixed;inset:0;z-index:20;background:#030228;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));touch-action:none;overscroll-behavior:none;user-select:none;-webkit-user-select:none}
+#vel{touch-action:none;background:#07052e;border:1px solid #4640b0;display:block;width:min(100%,calc((100dvh - 132px)*16/9));aspect-ratio:16/9}
+.bar{display:flex;gap:6px;width:100%;max-width:760px}.bar button,.bar select{min-height:46px;padding:4px 6px;flex:1;min-width:0;font-size:15px}.kl button{border-width:2px}.kl button[aria-pressed=true]{outline:3px solid #fff;outline-offset:1px}
+@media (orientation:portrait){#pad .bar:last-child{display:grid;grid-template-columns:repeat(3,1fr)}}
+@media (orientation:landscape){#pad{gap:6px}#vel{width:min(100%,calc((100dvh - 118px)*16/9))}}
 </style>
 </head>
 <body><main>
@@ -46,6 +51,7 @@ label{display:block;font-size:14px;color:#b0abe6}label input{margin-top:4px}inpu
 <h2>Scherm</h2>
 <div class="g"><button data-a="game">Game</button><button data-a="cam">Camera groot</button><button data-a="pause">Pauze</button><button data-a="end">Einde</button></div>
 <div class="g gap"><button data-a="camoff" id="camoff"></button><button data-a="mute" id="mute"></button></div>
+<button id="po" class="gap">Tekenen op de stream</button>
 <h2>Doelen</h2><div id="goals"></div>
 <form class="g" id="gf" style="grid-template-columns:minmax(0,1fr) 80px 70px"><input id="gt" maxlength="60" placeholder="Nieuw doel" aria-label="Nieuw doel"><input id="gn" type="number" inputmode="numeric" min="1" placeholder="Aantal" aria-label="Aantal, mag leeg"><button aria-label="Doel toevoegen">+</button></form>
 <h2>Instellingen</h2>
@@ -56,14 +62,16 @@ label{display:block;font-size:14px;color:#b0abe6}label input{margin-top:4px}inpu
 <button id="fin" class="gap">Stream afsluiten</button>
 </div>
 </main>
-<script src="koppeling.js?v=20261224172309"></script>
+<div id="pad" hidden role="dialog" aria-label="Tekenen op de stream"><div class="bar kl" id="kl"></div><canvas id="vel" width="960" height="540"></canvas>
+<div class="bar"><button id="dik"></button><button id="gum">Gum</button><button id="terug">Terug</button><button id="wis">Wissen</button><select id="fade" aria-label="Hoe lang blijft het staan"><option value="0">Blijft</option><option value="5">5 sec.</option><option value="15">15 sec.</option><option value="30">30 sec.</option></select><button id="pd">Klaar</button></div></div>
+<script src="koppeling.js?v=20261224173305"></script>
 <script>
 "use strict";
 const $=i=>document.getElementById(i),el=(t,x)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;return e};
 const key=(/^#k=([\w-]{22})$/.exec(location.hash)||[])[1];let L,last=0,S=null,up=0;
 const doe=(d)=>{navigator.vibrate?.(15);L?.send(d)};
 const stat=()=>{const ok=Date.now()-last<14000;$('st').className=ok?'ok':'';$('st').textContent=ok?'Verbonden':up?'MacBook niet gevonden':'Geen internet';$('ui').hidden=!S;$('uit').hidden=!!S};
-function start(){L?.close();up=0;L=Koppeling.open(key,'tel',m=>{if(m.s){last=Date.now();S=m.s;teken();stat()}if(Array.isArray(m.chat))m.chat.forEach(praat);if(m.weg)$('chat').querySelector(`[data-id="${CSS.escape(m.weg)}"]`)?.remove()},n=>{const was=up;up=n;if(n>was)L.send({hoi:1,chat:1});stat()})}
+function start(){L?.close();up=0;L=Koppeling.open(key,'tel',m=>{if(m.s){last=Date.now();S=m.s;teken();stat()}if(typeof m.still==='string')ondergrond(m);if(Array.isArray(m.chat))m.chat.forEach(praat);if(m.weg)$('chat').querySelector(`[data-id="${CSS.escape(m.weg)}"]`)?.remove()},n=>{const was=up;up=n;if(n>was)L.send({hoi:1,chat:1});stat()})}
 const opts=(s,l,v)=>{if(document.activeElement===s)return;s.replaceChildren(...l.map(([k,t])=>{const o=el('option',t);o.value=k;return o}));s.value=v};
 function rij(n,t,plus,min,cls){const d=el('div');d.className='t '+(cls||'');const s=el('div');if(n!=='')s.append(el('b',n));s.append(el('span',t));const m=el('button','−'),p=el('button',plus);m.setAttribute('aria-label',t+' eraf');p.setAttribute('aria-label',t+' erbij');m.onclick=()=>doe(min(-1));p.onclick=()=>doe(min(1));d.append(s,m,p);return d}
 function praat(c){const b=$('chat');if(!c||b.querySelector(`[data-id="${CSS.escape(c.id)}"]`))return;b.querySelector('.leeg')?.remove();const onder=b.scrollHeight-b.scrollTop-b.clientHeight<60,p=el('p');p.dataset.id=c.id;p.append(el('b',c.n));let k=0;const t=String(c.t);for(const x of t.matchAll(/<(a?):(\w+):(\d+)>/g)){p.append(t.slice(k,x.index));const g=el('img');g.alt=':'+x[2]+':';g.src=`https://cdn.discordapp.com/emojis/${x[3]}.${x[1]?'gif':'webp'}?size=48`;p.append(g);k=x.index+x[0].length}p.append(t.slice(k));b.append(p);while(b.children.length>60)b.firstChild.remove();if(onder)b.scrollTop=b.scrollHeight}
@@ -83,6 +91,20 @@ let vt;for(const k of['a1','a2']){$(k).oninput=e=>{clearTimeout(vt);vt=setTimeou
 $('ticker').onclick=()=>doe({flip:'ticker'});$('timer').onclick=()=>doe({flip:'timer'});
 $('gf').onsubmit=e=>{e.preventDefault();const t=$('gt').value.trim();if(!t)return;doe({doel:[t,+$('gn').value||1]});$('gt').value=$('gn').value='';document.activeElement.blur()};
 let ft;$('fin').onclick=e=>{const b=e.target;if(ft){clearTimeout(ft);ft=0;b.textContent='Stream afsluiten';doe({fin:1})}else{b.textContent='Zeker? Tik nog een keer';ft=setTimeout(()=>{ft=0;b.textContent='Stream afsluiten'},3000)}};
+/* tekenen */
+const KL=['#ff62d2','#4fe3ff','#ffd166','#ff5a4f','#5fd38a','#ffffff','#111111'],DK=[['Dun',5],['Middel',11],['Dik',24]],vx=$('vel').getContext('2d');let kleur=KL[0],dik=1,gum=false,eigen=[],bg=null,st=null,padT;
+function lijn(s){const p=s.p;vx.strokeStyle=vx.fillStyle=s.e?'#ffffff55':s.c;vx.lineWidth=s.w;vx.lineCap=vx.lineJoin='round';vx.beginPath();if(p.length===2){vx.arc(p[0],p[1],s.w/2,0,7);vx.fill()}else{vx.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)vx.lineTo(p[i],p[i+1]);vx.stroke()}}
+function vel(){vx.setTransform(1,0,0,1,0,0);vx.clearRect(0,0,960,540);if(bg)vx.drawImage(bg,0,0,960,540);vx.scale(.5,.5);eigen.forEach(lijn)}
+function ondergrond(m){if($('pad').hidden||!m.still.startsWith('data:image/jpeg'))return;const g=new Image();g.onload=()=>{bg=g;eigen=eigen.filter(s=>!(s.klaar&&(m.has?.[s.id]===s.p.length||Date.now()-s.klaar>6000)));vel()};g.src=m.still}
+const vraag=()=>{if(!$('pad').hidden&&!document.hidden)L?.send({still:1})};
+function balk(){[...$('kl').children].forEach((b,i)=>b.setAttribute('aria-pressed',!gum&&KL[i]===kleur));$('dik').textContent=DK[dik][0];$('gum').setAttribute('aria-pressed',gum)}
+$('kl').append(...KL.map((k,i)=>{const b=el('button');b.style.background=k;b.setAttribute('aria-label',['Roze','Blauw','Geel','Rood','Groen','Wit','Zwart'][i]);b.onclick=()=>{kleur=k;gum=false;balk()};return b}));
+$('dik').onclick=()=>{dik=(dik+1)%3;balk()};$('gum').onclick=()=>{gum=!gum;balk()};$('terug').onclick=()=>{eigen.pop();vel();doe({tk:'undo'});setTimeout(vraag,300)};$('wis').onclick=()=>{eigen=[];vel();doe({a:'wipe'});setTimeout(vraag,300)};$('fade').onchange=e=>doe({tk:'fade',v:+e.target.value});
+$('po').onclick=()=>{$('pad').hidden=false;$('fade').value=S?.fade||0;balk();vel();vraag();clearInterval(padT);padT=setInterval(vraag,2500);wakker()};$('pd').onclick=()=>{$('pad').hidden=true;clearInterval(padT);eigen=[]};
+function stuur(z){if(!st)return;const p=st.p.slice(st.weg);if(!p.length&&!z)return;for(let i=0;i===0||i<p.length;i+=600){const d=p.slice(i,i+600);L?.send({streep:{id:st.id,c:st.c,w:st.w,e:st.e,n:st.weg+i,p:d,z:z&&i+600>=p.length}})}st.weg=st.p.length}
+$('vel').onpointerdown=e=>{e.preventDefault();if(st)return;const c=$('vel'),r=c.getBoundingClientRect(),at=m=>[Math.round((m.clientX-r.left)/r.width*1920),Math.round((m.clientY-r.top)/r.height*1080)].map((v,i)=>Math.max(0,Math.min(i?1080:1920,v)));st={id:Math.random().toString(36).slice(2,12),c:kleur,w:DK[dik][1]*(gum?2.5:1),e:gum,p:at(e),weg:0};eigen.push(st);vel();c.setPointerCapture(e.pointerId);const pid=e.pointerId,T=setInterval(()=>stuur(false),100);
+ c.onpointermove=m=>{if(m.pointerId!==pid||st.p.length>10000)return;const q=at(m),n=st.p.length;if(Math.hypot(q[0]-st.p[n-2],q[1]-st.p[n-1])<3)return;st.p.push(...q);vel()};
+ c.onpointerup=c.onpointercancel=m=>{if(m.pointerId!==pid)return;clearInterval(T);c.onpointermove=c.onpointerup=c.onpointercancel=null;stuur(true);st.klaar=Date.now();st=null;setTimeout(vraag,350)}};
 let lock;async function wakker(){try{if(!document.hidden)lock=await navigator.wakeLock?.request('screen')}catch{}}
 if(Koppeling.valid(key)){start();setInterval(()=>{if(!document.hidden){L.send({hoi:1});stat()}},5000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){start();wakker()}});addEventListener('click',wakker,{once:true})}
 else{$('st').textContent='Niet gekoppeld';$('uitt').textContent='Scan de QR-code in Jasper.tv op je MacBook. Die vind je daar bij Telefoon.'}
