@@ -1,0 +1,27 @@
+{
+ "id": "./",
+ "name": "Jasper.tv",
+ "short_name": "Jasper.tv",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#06043a",
+ "theme_color": "#06043a",
+ "lang": "nl",
+ "icons": [
+  {
+   "src": "icoon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icoon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ],
+ "display_override": [
+  "window-controls-overlay",
+  "standalone"
+ ]
+}

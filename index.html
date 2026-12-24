@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data: https://cdn.discordapp.com https://i.scdn.co; media-src blob: mediastream:; connect-src 'self' wss://gateway.discord.gg wss://*.discord.gg wss://broker.emqx.io:8084 wss://broker.hivemq.com:8884">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; manifest-src 'self'; img-src 'self' blob: data: https://cdn.discordapp.com https://i.scdn.co; media-src blob: mediastream:; connect-src 'self' wss://gateway.discord.gg wss://*.discord.gg wss://broker.emqx.io:8084 wss://broker.hivemq.com:8884">
 <title>Jasper.tv</title>
+<link rel="manifest" href="app.webmanifest"><link rel="icon" href="icoon-192.png"><meta name="theme-color" content="#06043a">
 <style>
 :root{--field:#07052e;--panel:#0c0a42;--line:#2b2780;--text:#f0eeff;--dim:#b0abe6;--gold:#ff62d2;--ember:#4fe3ff;
 --serif:"Avenir Next",Avenir,system-ui,-apple-system,"Segoe UI",sans-serif;--ui:system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -116,10 +117,12 @@ details{margin-top:10px}summary{cursor:pointer;color:var(--gold)}
 .grow{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:5px;align-items:center;margin-top:8px}.grow button{padding:5px 9px}.grow span{overflow-wrap:anywhere}.grow.ok span{text-decoration:line-through;color:var(--dim)}
 #sleep{position:fixed;inset:0;z-index:99;background:#06043a;display:grid;place-content:center;padding:24px;text-align:center}#sleep[hidden],#toast[hidden]{display:none}#sleep>div{max-width:520px}
 #toast{position:fixed;z-index:98;left:50%;bottom:28px;transform:translateX(-50%);max-width:min(620px,90vw);background:#0c0a42;border:1px solid var(--gold);border-radius:4px;padding:12px 18px;font-size:16px;text-align:center}
+#greep{display:none}
+@media (display-mode:window-controls-overlay){#greep{display:block;position:fixed;top:0;left:env(titlebar-area-x,0);width:env(titlebar-area-width,100%);height:env(titlebar-area-height,28px);z-index:97;-webkit-app-region:drag;app-region:drag}aside{padding-top:calc(env(titlebar-area-height,28px) + 10px)}}
 </style>
 </head>
 <body>
-<div id="sleep" hidden><div><h1>Jasper.tv draait in het grote venster</h1><p>Laat dit tabblad gewoon open. Sluit je het grote venster, dan gaat het hier verder.</p><button id="wakeup">Hier verder gaan</button></div></div><div id="toast" role="status" hidden></div>
+<div id="sleep" hidden><div><h1>Jasper.tv draait in een ander venster</h1><p>Deel in Discord dat venster, niet dit tabblad. Sluit je het andere venster, dan gaat het hier verder.</p><button id="wakeup">Hier verder gaan</button></div></div><div id="greep"></div><div id="toast" role="status" hidden></div>
 <main id="main"><div id="stage" aria-label="Streambeeld"><canvas id="waves" width="1280" height="720"></canvas><canvas id="deco" width="1280" height="720" hidden></canvas><canvas id="draw" width="1920" height="1080"></canvas><div id="fx"></div></div></main>
 <aside>
 <h1>Jasper.tv</h1>
@@ -128,7 +131,7 @@ details{margin-top:10px}summary{cursor:pointer;color:var(--gold)}
 <button class="go" id="big" style="margin-bottom:8px">Groot venster</button>
 <button id="live" style="width:100%">Livebeeld tonen (H)</button>
 <p class="note">Verbergt dit paneel. Druk weer op <kbd id="hk">H</kbd> om terug te gaan.</p>
-<p class="note" id="bnote">Gebruik <b>Groot venster</b> in plaats van de volledige-schermknop van je Mac. Dan blijft de stream staan als je van app wisselt.</p>
+<div id="bnote"><button id="inst" style="width:100%;margin-top:8px">Installeren als app, zonder adresbalk</button><p class="note" id="instn">Eenmalig. Dan is de rand met het adres boven je stream weg.</p></div>
 
 <div class="scenes" role="group" aria-label="Scherm kiezen"><button data-sc="game">1 Game</button><button data-sc="cam">2 Camera</button><button data-sc="break">3 Pauze</button><button data-sc="end">4 Einde</button></div>
 <div class="row"><button class="tog" id="camoff">Camera uit (C)</button><button class="tog" id="mute">Geluid uit (M)</button></div>
@@ -268,10 +271,10 @@ details{margin-top:10px}summary{cursor:pointer;color:var(--gold)}
 </section>
 </aside>
 
-<script src="qrcode.js?v=20261224173746"></script><script src="koppeling.js?v=20261224173746"></script>
+<script src="qrcode.js?v=20261224174656"></script><script src="koppeling.js?v=20261224174656"></script>
 <script>
 "use strict";
-const VERSIE="20261224173746";
+const VERSIE="20261224174656";
 const $=id=>document.getElementById(id), KEY='jaspertv.state', TKEY='jaspertv.token';
 const BOSSES=['Onderweg','Iudex Gundyr','Vordt of the Boreal Valley','Curse-Rotted Greatwood','Crystal Sage','Abyss Watchers','Deacons of the Deep','High Lord Wolnir','Old Demon King','Pontiff Sulyvahn','Aldrich, Devourer of Gods','Yhorm the Giant','Dancer of the Boreal Valley','Dragonslayer Armour','Oceiros, the Consumed King','Champion Gundyr','Ancient Wyvern','Nameless King','Lothric, Younger Prince','Soul of Cinder',"Champion's Gravetender",'Sister Friede','Demon Prince','Halflight, Spear of the Church','Darkeater Midir','Slave Knight Gael'];
 const layout=()=>[
@@ -485,15 +488,20 @@ $('rl').onclick=async()=>{try{await navigator.clipboard.writeText(phoneUrl());sa
 async function versie(){if(asleep||nieuw||!location.protocol.startsWith('http'))return;try{const v=(await(await fetch('versie.json?'+Date.now(),{cache:'no-store'})).json()).versie;if(v&&v!==VERSIE){nieuw=true;$('nieuw').hidden=false;pushState(true)}}catch{}}
 setInterval(versie,120000);setTimeout(versie,5000);$('ververs').onclick=()=>{flush();location.reload()};
 
-/* groot venster: een los venster zo groot als het scherm, dus geen volledig scherm van het systeem */
-let isBig=false;try{if(location.hash==='#groot'){history.replaceState(null,'',location.pathname);sessionStorage.setItem('jaspertv.groot','1')}isBig=sessionStorage.getItem('jaspertv.groot')==='1'&&!!window.name.startsWith('jaspertv')}catch{}
-const bus='BroadcastChannel'in window?new BroadcastChannel('jaspertv'):{postMessage(){}};let bigWin=null,bigT;
+/* schermvullend zonder volledig scherm van het systeem. Als app wordt hetzelfde venster groot, vanuit een tabblad komt er een los venster */
+const isApp=matchMedia('(display-mode:standalone)').matches||matchMedia('(display-mode:window-controls-overlay)').matches;let isPop=false;try{if(location.hash==='#groot'){history.replaceState(null,'',location.pathname);sessionStorage.setItem('jaspertv.groot','1')}isPop=!isApp&&sessionStorage.getItem('jaspertv.groot')==='1'&&window.name.startsWith('jaspertv')}catch{}
+const isBig=isApp||isPop,vol=matchMedia('(display-mode:fullscreen)');
+const bus='BroadcastChannel'in window?new BroadcastChannel('jaspertv'):{postMessage(){}};let wekT;
 function toast(t,ms=7000){const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);if(ms)toast.t=setTimeout(()=>{e.hidden=true},ms)}
-function bigWindow(){const a=screen,x=a.availLeft||0,y=a.availTop||0;if(isBig){moveTo(x,y);resizeTo(a.availWidth,a.availHeight);return}
- flush();bigWin=open(location.pathname+'#groot','jaspertv-groot',`popup=yes,left=${x},top=${y},width=${a.availWidth},height=${a.availHeight}`);if(!bigWin)return toast('Chrome blokkeert het venster. Klik rechts in de adresbalk en sta pop-ups toe voor deze site.');
- clearInterval(bigT);bigT=setInterval(()=>{if(bigWin.closed){clearInterval(bigT);if(asleep)location.reload()}},700)}
+function bigWindow(){if(vol.matches)return toast('Je venster staat in volledig scherm. Zet dat eerst uit met Control + Command + F, anders valt de stream weg als je van app wisselt.',9000);
+ const a=screen,x=a.availLeft||0,y=a.availTop||0;if(!isBig){flush();if(!open(location.pathname+'#groot','jaspertv-groot',`popup=yes,left=${x},top=${y},width=${a.availWidth},height=${a.availHeight}`))toast('Chrome blokkeert het venster. Klik rechts in de adresbalk en sta pop-ups toe voor deze site.');return}
+ moveTo(x,y);resizeTo(a.availWidth,a.availHeight);
+ if(!document.body.classList.contains('live'))live()}
+let prompt0=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompt0=e});addEventListener('appinstalled',()=>{$('instn').textContent='Gelukt. Deel in Discord voortaan het app-venster Jasper.tv.'});
+$('inst').onclick=async()=>{if(prompt0){const p=prompt0;prompt0=null;p.prompt();return}$('instn').textContent='Klik in Chrome rechtsboven op de drie puntjes, dan op "Streamen, opslaan en delen" en "Pagina installeren als app". Heb je hem al? Open Jasper.tv dan via Launchpad of Spotlight.'};
 function goSleep(){if(asleep)return;flush();asleep=true;for(const k in streams)streams[k]?.getTracks().forEach(t=>{t.onended=null;t.stop()});for(const k in au)au[k].s.getTracks().forEach(t=>{t.onended=null;t.stop()});ac?.close();stop();lock?.release();remote?.close();remote=null;$('sleep').hidden=false}
-bus.onmessage=e=>{if(e.data==='wie'&&isBig)bus.postMessage('over');if(e.data==='over'&&!isBig)goSleep();if(e.data==='terug'&&isBig){flush();close()}};
+bus.onmessage=e=>{if(e.data==='wie'&&isBig)bus.postMessage('over');if(e.data==='over'){clearTimeout(wekT);if(!isBig)goSleep()}if(e.data==='terug'&&isBig){flush();close()}if(e.data==='weg'&&asleep)wekT=setTimeout(()=>location.reload(),4000)};
+if(isBig)addEventListener('pagehide',()=>bus.postMessage('weg'));
 $('big').onclick=bigWindow;$('wakeup').onclick=()=>{bus.postMessage('terug');setTimeout(()=>location.reload(),500)};
 /* scherm wakker houden tijdens het livebeeld */
 let lock=null;async function awake(){if(asleep||document.hidden||!navigator.wakeLock)return;if(document.body.classList.contains('live')){if(!lock||lock.released)try{lock=await navigator.wakeLock.request('screen')}catch{}}else{lock?.release();lock=null}}
@@ -503,13 +511,13 @@ let hidAt=0;document.addEventListener('visibilitychange',()=>{if(asleep)return;i
 function live(){document.body.classList.toggle('live');document.activeElement?.blur();select(null);fit();awake()}
 $('live').onclick=live;
 let idleT;addEventListener('pointermove',()=>{document.body.classList.remove('idle');clearTimeout(idleT);idleT=setTimeout(()=>document.body.classList.add('idle'),2000)});
-const ACT={death:['Death erbij',()=>add(1),['ArrowUp','+','=']],t2:['Teller 2 erbij',()=>S.mode==='tel'&&tel(1,1),['k']],t3:['Teller 3 erbij',()=>S.mode==='tel'&&tel(2,1),['l']],draw:['Tekenen aan of uit',()=>drawMode(),['t']],wipe:['Tekening wissen',()=>wipe(),['w']],goal:['Eerste open doel erbij',()=>goal(S.goals.findIndex(g=>!reached(g)),1),['g']],undo:['Death eraf',()=>add(-1),['ArrowDown','-']],next:['Volgende boss',()=>step(1),['ArrowRight']],prev:['Vorige boss',()=>step(-1),['ArrowLeft']],beat:['Boss verslagen',beat,['v']],game:['Scherm: game',()=>scene('game'),['1']],cam:['Scherm: camera groot',()=>scene('cam'),['2']],pause:['Scherm: pauze',()=>scene('break'),['3']],end:['Scherm: einde',()=>scene('end'),['4']],camoff:['Camera aan of uit',()=>camToggle(),['c']],mute:['Geluid aan of uit',()=>muteToggle(),['m']],big:['Groot venster',()=>bigWindow(),['f']],live:['Paneel tonen of verbergen',live,['h']]};
+const ACT={death:['Death erbij',()=>add(1),['ArrowUp','+','=']],t2:['Teller 2 erbij',()=>S.mode==='tel'&&tel(1,1),['k']],t3:['Teller 3 erbij',()=>S.mode==='tel'&&tel(2,1),['l']],draw:['Tekenen aan of uit',()=>drawMode(),['t']],wipe:['Tekening wissen',()=>wipe(),['w']],goal:['Eerste open doel erbij',()=>goal(S.goals.findIndex(g=>!reached(g)),1),['g']],undo:['Death eraf',()=>add(-1),['ArrowDown','-']],next:['Volgende boss',()=>step(1),['ArrowRight']],prev:['Vorige boss',()=>step(-1),['ArrowLeft']],beat:['Boss verslagen',beat,['v']],game:['Scherm: game',()=>scene('game'),['1']],cam:['Scherm: camera groot',()=>scene('cam'),['2']],pause:['Scherm: pauze',()=>scene('break'),['3']],end:['Scherm: einde',()=>scene('end'),['4']],camoff:['Camera aan of uit',()=>camToggle(),['c']],mute:['Geluid aan of uit',()=>muteToggle(),['m']],big:['Schermvullend',()=>bigWindow(),['f']],live:['Paneel tonen of verbergen',live,['h']]};
 const aName=a=>{if(S.mode==='tel'){const k={death:0,t2:1,t3:2}[a];if(k!=null)return S.bosses[k]?S.bosses[k].n+' erbij':'';if(a==='undo')return'Laatste eraf';if(['next','prev','beat'].includes(a))return''}else if(a==='t2'||a==='t3')return'';return ACT[a][0]};
 const keysOf=a=>S.keys[a]||ACT[a][2],norm=e=>e.key.length===1?e.key.toLowerCase():e.key;
 const nice=k=>({ArrowUp:'↑',ArrowDown:'↓',ArrowLeft:'←',ArrowRight:'→',' ':'Spatie'}[k]||(k.length===1?k.toUpperCase():k));
 const keyText=a=>keysOf(a).filter(k=>k!=='=' || S.keys[a]).map(nice).join(' of ')||'Geen';
 let rec=null;
-function drawKeys(){$('keys').replaceChildren(...Object.keys(ACT).filter(aName).map(a=>{const d=el('div','key'),b=el('button',rec===a?'rec':'',rec===a?'Druk een toets':keyText(a));b.setAttribute('aria-label',aName(a)+': '+keyText(a)+', veranderen');b.onclick=()=>{rec=rec===a?null:a;drawKeys();if(rec)say('kstat','Druk op de toets voor "'+aName(a)+'". Escape annuleert.')};d.append(el('span','',aName(a)),b);return d}));$('hk').textContent=keyText('live');drawUi();$('big').textContent=`${isBig?'Venster weer groot maken':'Groot venster'} (${keyText('big')})`;$('live').textContent=`Livebeeld tonen (${keyText('live')})`}
+function drawKeys(){$('keys').replaceChildren(...Object.keys(ACT).filter(aName).map(a=>{const d=el('div','key'),b=el('button',rec===a?'rec':'',rec===a?'Druk een toets':keyText(a));b.setAttribute('aria-label',aName(a)+': '+keyText(a)+', veranderen');b.onclick=()=>{rec=rec===a?null:a;drawKeys();if(rec)say('kstat','Druk op de toets voor "'+aName(a)+'". Escape annuleert.')};d.append(el('span','',aName(a)),b);return d}));$('hk').textContent=keyText('live');drawUi();$('big').textContent=`Schermvullend (${keyText('big')})`;$('live').textContent=`Livebeeld tonen (${keyText('live')})`}
 $('kreset').onclick=()=>{S.keys={};rec=null;drawKeys();extras();say('kstat','Standaardtoetsen staan weer aan.','ok');save()};
 function setKey(e){e.preventDefault();e.stopPropagation();const k=norm(e);if(k==='Escape'){rec=null;drawKeys();return say('kstat','Niets veranderd.')}
  if(['Shift','Control','Alt','Meta','CapsLock','Dead'].includes(k))return;
@@ -743,8 +751,7 @@ $('mu-on').onchange=e=>{S.mu.on=e.target.checked;save();if(want){stop();wait=100
 S.items.forEach(make);$('mu-on').checked=S.mu.on;musicList();layers();gameList();deaths();goals();drawLog();$('e-t').value=S.endT;style();drawKeys();extras();drawPoll();bg();$('b-t').value=S.brk.t;$('b-s').value=S.brk.s;$('b-m').value=S.brk.m;$('b-mute').checked=S.brk.mute;$('x-emo').checked=S.x.emo;$('x-ban').checked=S.x.ban;$('x-dt').value=S.x.dt;$('x-tk').value=S.x.tk;$('mirror').checked=S.mirror;nodes.cam.classList.toggle('mirror',S.mirror);fit();
 try{const h=/^#bot=(.+)$/.exec(location.hash);if(h){history.replaceState(null,'',location.pathname);if(TOK.test(h[1]))localStorage.setItem(TKEY,h[1])}}catch{}
 try{const t=localStorage.getItem(TKEY);if(t){$('token').value=t;$('remember').checked=true;start()}}catch{}
-if(isBig){document.title='Jasper.tv live';$('bnote').hidden=true;bus.postMessage('over');if(!document.body.classList.contains('live'))live();
- try{const t=window.opener?.document.getElementById('token')?.value;if(t&&!$('token').value){$('token').value=t;start()}}catch{}}else bus.postMessage('wie');
+if(isBig){$('bnote').hidden=true;bus.postMessage('over');if(isPop){document.title='Jasper.tv live';if(!document.body.classList.contains('live'))live();try{const t=window.opener?.document.getElementById('token')?.value;if(t&&!$('token').value){$('token').value=t;start()}}catch{}}}else bus.postMessage('wie');
 setTimeout(remoteOn,isBig?0:400);
 setInterval(()=>{if(asleep||!ac)return;const w=$('toast');if(ac.state==='suspended'){toast('Klik één keer in dit venster om het geluid te starten.',0);w.dataset.w=1}else if(w.dataset.w){delete w.dataset.w;w.hidden=true}},1000);
 devices().then(ok=>{if(asleep)return;if(ok)for(const k of['game','cam','a1','a2'])if(S.dev[k])(k[0]==='a'?audio:video)(k)});
