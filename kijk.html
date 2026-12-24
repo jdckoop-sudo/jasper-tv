@@ -1,36 +1,42 @@
 <!DOCTYPE html>
 <html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><meta name="theme-color" content="#06043a">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self'; media-src blob: mediastream:; connect-src wss://broker.emqx.io:8084 wss://broker.hivemq.com:8884">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self'; media-src blob: mediastream:; frame-src 'self'; connect-src wss://broker.emqx.io:8084 wss://broker.hivemq.com:8884">
 <link rel="icon" href="icoon-192.png"><title>Jasper.tv live kijken</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
 html,body{margin:0;height:100%}body{background:#030220;color:#f0eeff;font:17px/1.45 "Avenir Next",Avenir,system-ui,sans-serif;display:flex;flex-direction:column}
-#beeld{flex:1;min-height:0;position:relative;display:grid;place-items:center;overflow:hidden}video{width:100%;height:100%;object-fit:contain;display:block}
+#beeld{flex:1;min-height:0;position:relative;display:grid;place-items:center;overflow:hidden}iframe{width:100%;height:100%;border:0;display:block}#beeld{container-type:size}
 #over{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;padding:24px;background:linear-gradient(#030220f2,#0a0550f2)}
 h1{font-size:clamp(34px,7vw,62px);line-height:1;margin:0 0 14px;padding-bottom:16px;border-bottom:3px solid;border-image:linear-gradient(90deg,#ff62d2,#8d5bff,#4fe3ff) 1}#over p{margin:0 0 20px;max-width:34em;color:#c9c5f2}
 button{font:inherit;color:inherit;background:#1b1768;border:1px solid #4640b0;border-radius:6px;min-height:46px;padding:8px 14px;cursor:pointer;user-select:none;-webkit-user-select:none}button:hover{background:#29239a}button:active{transform:scale(.94)}.go{background:#ff62d2;border-color:#ff62d2;color:#12052f;font-weight:600;font-size:20px;padding:12px 34px}.go:hover{background:#ff8bdf}
 footer{display:flex;gap:7px;align-items:center;flex-wrap:wrap;padding:9px 12px calc(9px + env(safe-area-inset-bottom));background:#0c0a42}#ems{display:flex;gap:6px;flex-wrap:wrap}#ems button{font-size:23px;padding:3px 10px;line-height:1.3}#ems button:disabled{opacity:.4}
 #n{margin-left:auto;color:#c9c5f2;font-size:15px}:focus-visible{outline:2px solid #4fe3ff;outline-offset:2px}@media (max-width:600px){#n{margin-left:0}}
 </style></head><body>
-<div id="beeld"><video id="v" playsinline autoplay></video><div id="over"><h1>Jasper.tv</h1><p id="t">Kijk live mee. Stuur emotes, praten doe je in Discord. Je maakt direct verbinding met de streamer, die daarbij je IP-adres kan zien.</p><button class="go" id="go">Kijken</button></div></div>
+<div id="beeld"><iframe id="f" title="Stream" hidden></iframe><audio id="v" autoplay></audio><div id="over"><h1>Jasper.tv</h1><p id="t">Kijk live mee. Stuur emotes, praten doe je in Discord. Je maakt direct verbinding met de streamer, die daarbij je IP-adres kan zien.</p><button class="go" id="go">Kijken</button></div></div>
 <footer><div id="ems" role="group" aria-label="Emotes"></div><span id="n"></span><button id="snd" hidden>Geluid uit</button><button id="vol" hidden>Volledig scherm</button></footer>
-<script src="koppeling.js?v=20261224200735"></script>
+<script src="koppeling.js?v=20261224201730"></script>
 <script>
 "use strict";const $=i=>document.getElementById(i),key=/[#&]k=([\w-]{22})(?:&|$)/.exec(location.hash)?.[1]||'';let L=null,pc=null,dc=null,id='',T=0,t0=0,aan=false;
 const stereo=x=>x.replace(/(a=fmtp:\d+ [^\r\n]*useinbandfec=1)/g,'$1;stereo=1');
 const zeg=(t,b)=>{$('t').textContent=t;$('over').hidden=false;$('go').hidden=!b};
-function dicht(){dc=null;if(pc){pc.onconnectionstatechange=null;pc.close();pc=null}$('v').srcObject=null;$('n').textContent='';for(const b of $('ems').children)b.disabled=true}
+/* de overlay wordt nagetekend door dezelfde pagina als bij Jasper, in kijkstand */
+let api=null,wacht=[],spoor={},aanB={game:false,cam:false};const plaat=new Map(),stuur=o=>{if(dc?.readyState==='open')dc.send(JSON.stringify(o))};
+function kVraag(k){if(dc?.readyState==='open')stuur({img:k});else wacht.push({vraag:k})}
+function kKlaar(){api=$('f').contentWindow.kijkApi;const w=wacht;wacht=[];for(const x of w)x.vraag?stuur({img:x.vraag}):api.m(x);beelden()}
+const beelden=()=>{if(api)for(const k of['game','cam'])api.beeld(k,aanB[k]?spoor[k]:null)};
+function plaatje(d){if('n'in d){if(!d.n)return api?.img(d.img,undefined);plaat.set(d.img,{n:d.n,t:/^image\//.test(d.t)?d.t:'image/png',L:[]});return}const p=plaat.get(d.img);if(!p)return;p.L[d.i]=Uint8Array.from(atob(d.d),c=>c.charCodeAt(0));if(p.L.filter(Boolean).length===p.n){plaat.delete(d.img);api?.img(d.img,new Blob(p.L,{type:p.t}))}}
+function dicht(){dc=null;if(pc){pc.onconnectionstatechange=null;pc.close();pc=null}$('v').srcObject=null;spoor={};aanB={game:false,cam:false};api=null;wacht=[];plaat.clear();$('f').hidden=true;$('f').removeAttribute('src');$('n').textContent='';for(const b of $('ems').children)b.disabled=true}
 function vraag(){if(!aan||pc)return;id=Koppeling.newKey();t0=Date.now();L.send({hoi:1,id})}
 async function bericht(m){if(!aan||!m)return;if(m.stop){dicht();return zeg('De stream is gestopt. Blijf hier, dan begint hij vanzelf als Jasper weer start.')}if(m.naar!==id)return;if(m.vol){zeg('Alle plekken zijn bezet. Ik probeer het vanzelf opnieuw.');return}
  if(typeof m.offer!=='string'||pc)return;const p=pc=new RTCPeerConnection({iceServers:[{urls:['stun:stun.cloudflare.com:3478','stun:stun.l.google.com:19302']}]});t0=Date.now();
- p.ontrack=e=>{const v=$('v');if(v.srcObject!==e.streams[0])v.srcObject=e.streams[0];v.play().catch(()=>{v.muted=true;v.play().catch(()=>{});knop()})};
- p.ondatachannel=e=>{dc=e.channel;dc.onmessage=q=>{let d;try{d=JSON.parse(q.data)}catch{return}if(Array.isArray(d.ems))emotes(d.ems);if(Number.isInteger(d.n))$('n').textContent=d.n===1?'1 kijker':d.n+' kijkers'}};
+ p.ontrack=e=>{const m=e.transceiver.mid;if(m==='0'){const v=$('v');v.srcObject=new MediaStream([e.track]);v.play().catch(()=>{v.muted=true;v.play().catch(()=>{});knop()})}else{spoor[m==='1'?'game':'cam']=e.track;beelden()}};
+ p.ondatachannel=e=>{dc=e.channel;$('f').src='index.html?kijk='+id+'#kijk';$('f').hidden=false;dc.onmessage=q=>{let d;try{d=JSON.parse(q.data)}catch{return}if(Array.isArray(d.ems))emotes(d.ems);if(Number.isInteger(d.n)&&!d.img)$('n').textContent=d.n===1?'1 kijker':d.n+' kijkers';if(d.aan){aanB={game:!!d.aan.game,cam:!!d.aan.cam};beelden()}if(typeof d.img==='string')plaatje(d);if(d.m&&typeof d.m==='object')api?api.m(d.m):wacht.push(d.m)}};
  p.onconnectionstatechange=()=>{const c=p.connectionState;if(c==='connected'){$('over').hidden=true;$('snd').hidden=$('vol').hidden=false}else if(c==='failed'||c==='disconnected'||c==='closed'){if(c==='disconnected')setTimeout(()=>{if(pc===p&&p.connectionState!=='connected')opnieuw()},5000);else if(pc===p)opnieuw(c==='failed')}};
  try{await p.setRemoteDescription({type:'offer',sdp:m.offer});const a=await p.createAnswer();a.sdp=stereo(a.sdp);await p.setLocalDescription(a);await new Promise(z=>{if(p.iceGatheringState==='complete')return z();const t=setTimeout(z,2500);p.onicegatheringstatechange=()=>{if(p.iceGatheringState==='complete'){clearTimeout(t);z()}}});L.send({antwoord:p.localDescription.sdp,id})}catch{opnieuw()}}
 let mis=0;function opnieuw(f){dicht();if(f)mis++;zeg(mis>1?'Je netwerk laat geen directe verbinding toe. Probeer een ander netwerk, zoals je mobiele data. Ik blijf het proberen.':'Verbinding kwijt, ik maak opnieuw verbinding.')}
-function emotes(l){$('ems').replaceChildren(...l.filter(x=>typeof x==='string'&&x.length<12).slice(0,16).map(x=>{const b=document.createElement('button');b.textContent=x;b.setAttribute('aria-label','Emote '+x);b.onclick=()=>{if(dc?.readyState!=='open')return;dc.send(JSON.stringify({emo:x}));for(const q of $('ems').children)q.disabled=true;setTimeout(()=>{for(const q of $('ems').children)q.disabled=!dc},700)};return b}))}
+function emotes(l){$('ems').replaceChildren(...l.filter(x=>typeof x==='string'&&x.length<12).slice(0,16).map(x=>{const b=document.createElement('button');b.textContent=x;b.setAttribute('aria-label','Emote '+x);b.onclick=()=>{if(dc?.readyState!=='open')return;stuur({emo:x});for(const q of $('ems').children)q.disabled=true;setTimeout(()=>{for(const q of $('ems').children)q.disabled=!dc},700)};return b}))}
 const knop=()=>{$('snd').textContent=$('v').muted?'Geluid aan':'Geluid uit'};
-$('snd').onclick=()=>{$('v').muted=!$('v').muted;knop()};$('vol').onclick=()=>{const b=$('beeld'),v=$('v');if(document.fullscreenElement)document.exitFullscreen();else if(b.requestFullscreen)b.requestFullscreen().catch(()=>{});else v.webkitEnterFullscreen?.()};
+$('snd').onclick=()=>{$('v').muted=!$('v').muted;knop()};$('vol').onclick=()=>{const b=$('beeld'),v=$('v');if(document.fullscreenElement)document.exitFullscreen();else b.requestFullscreen?.().catch(()=>{})};
 $('go').onclick=()=>{aan=true;zeg('Verbinden...');L=Koppeling.open(key,'tel',bericht,n=>{if(n&&!pc)vraag()});T=setInterval(()=>{if(!pc&&Date.now()-t0>9000){vraag();if($('t').textContent==='Verbinden...')zeg('Jasper is nog niet live met deze link. Blijf hier, dan begint het vanzelf.')}else if(pc&&pc.connectionState!=='connected'&&Date.now()-t0>20000)opnieuw(true)},1000)};
 addEventListener('pagehide',()=>{if(dc?.readyState==='open')dc.send('{"weg":1}');pc?.close()});if(!key||!window.RTCPeerConnection)zeg(key?'Deze browser kan dit niet. Gebruik een recente Chrome, Safari, Edge of Firefox.':'Deze link is niet compleet. Vraag Jasper om de hele link.');
 </script></body></html>
