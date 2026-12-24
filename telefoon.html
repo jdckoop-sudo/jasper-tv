@@ -35,6 +35,7 @@ label{display:block;font-size:14px;color:#b0abe6}label input{margin-top:4px}inpu
 @media (orientation:portrait){#pad .bar:last-child{display:grid;grid-template-columns:repeat(3,1fr)}}
 @media (orientation:landscape){#pad{gap:6px}#vel{width:min(100%,calc((100dvh - 118px)*16/9))}}
 #snd button{overflow:hidden;text-overflow:ellipsis;font-size:15px;padding:6px}#ems button{font-size:25px}
+.kop{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;width:100%;min-height:40px;font-weight:600;cursor:pointer}.kop::after{content:"";width:9px;height:9px;border:solid #b0abe6;border-width:0 2px 2px 0;transform:rotate(45deg);margin-right:8px}.kop[aria-expanded=false]::after{transform:rotate(-45deg)}h2{margin:12px 0 4px;border-top:1px solid #2b2780;padding-top:4px}
 </style>
 </head>
 <body><main>
@@ -48,7 +49,7 @@ label{display:block;font-size:14px;color:#b0abe6}label input{margin-top:4px}inpu
 <h2>Teller</h2>
 <div id="boss"><p class="score"><b id="n"></b><span id="bn"></span></p><button class="big" data-a="death">+1 death</button>
 <div class="g gap"><button data-a="undo">−1</button><button data-a="beat" id="beat">Verslagen</button><button data-a="prev">Vorige boss</button><button data-a="next">Volgende boss</button></div>
-<select id="bs" class="gap" aria-label="Boss kiezen"></select></div>
+<select id="bs" class="gap" aria-label="Boss kiezen"></select><form id="nbf" class="g gap" style="grid-template-columns:minmax(0,1fr) 70px"><input id="nb" maxlength="60" placeholder="Eigen boss of gebied" aria-label="Eigen boss of gebied"><button aria-label="Boss of gebied toevoegen">+</button></form></div>
 <div id="tel"></div>
 <h2>Geluiden en effecten</h2>
 <div id="snd" class="g" style="grid-template-columns:repeat(3,minmax(0,1fr))"></div><button id="stil" class="gap">Stop en opruimen</button>
@@ -57,14 +58,17 @@ label{display:block;font-size:14px;color:#b0abe6}label input{margin-top:4px}inpu
 <h2>Scherm</h2>
 <div class="g"><button data-a="game">Game</button><button data-a="cam">Camera groot</button><button data-a="pause">Pauze</button><button data-a="end">Einde</button></div>
 <div class="g gap"><button data-a="camoff" id="camoff"></button><button data-a="mute" id="mute"></button></div>
-<div id="pzb"><h2>Pauzescherm</h2>
+<h2>Pauzescherm</h2>
 <p class="score" style="margin:0 0 8px"><b id="pzl" style="font-size:40px"></b><span id="pzi"></span></p>
 <div class="g" style="grid-template-columns:repeat(4,1fr)"><button data-m="2">2 min</button><button data-m="5">5 min</button><button data-m="10">10 min</button><button data-m="15">15 min</button></div>
 <div class="g gap" style="grid-template-columns:repeat(4,1fr)"><button data-d="-1">−1</button><button data-d="1">+1</button><button data-d="5">+5</button><button data-m="0">Uit</button></div>
-<form id="pzf"><label class="gap">Titel<input id="pzt" maxlength="120"></label><label class="gap">Regel eronder<input id="pzs" maxlength="120"></label><button class="gap" id="pzok">Tekst op het scherm zetten</button></form></div>
-<button id="po" class="gap">Tekenen op de stream</button>
+<form id="pzf"><label class="gap">Titel<input id="pzt" maxlength="120"></label><label class="gap">Regel eronder<input id="pzs" maxlength="120"></label><button class="gap" id="pzok">Tekst op het scherm zetten</button></form>
+<h2>Tekenen</h2>
+<button id="po">Tekenen op de stream</button>
 <h2>Doelen</h2><div id="goals"></div>
 <form class="g" id="gf" style="grid-template-columns:minmax(0,1fr) 80px 70px"><input id="gt" maxlength="60" placeholder="Nieuw doel" aria-label="Nieuw doel"><input id="gn" type="number" inputmode="numeric" min="1" placeholder="Aantal" aria-label="Aantal, mag leeg"><button aria-label="Doel toevoegen">+</button></form>
+<h2>Live-melding</h2>
+<button id="lv">Ik ben live, stuur melding</button><p id="lvt" style="margin:8px 0 0;color:#b0abe6;font-size:15px"></p>
 <h2>Instellingen</h2>
 <div class="g"><label>Spel<select id="game"></select></label><label>Thema<select id="theme"></select></label></div>
 <label class="gap">Geluid 1 (game)<input type="range" id="a1" min="0" max="1.5" step=".05"></label>
@@ -75,7 +79,7 @@ label{display:block;font-size:14px;color:#b0abe6}label input{margin-top:4px}inpu
 </main>
 <div id="pad" hidden role="dialog" aria-label="Tekenen op de stream"><div class="bar kl" id="kl"></div><canvas id="vel" width="960" height="540"></canvas>
 <div class="bar"><button id="dik"></button><button id="gum">Gum</button><button id="terug">Terug</button><button id="wis">Wissen</button><select id="fade" aria-label="Hoe lang blijft het staan"><option value="0">Blijft</option><option value="5">5 sec.</option><option value="15">15 sec.</option><option value="30">30 sec.</option></select><button id="pd">Klaar</button></div></div>
-<script src="koppeling.js?v=20261224180202"></script>
+<script src="koppeling.js?v=20261224182042"></script>
 <script>
 "use strict";
 const $=i=>document.getElementById(i),el=(t,x)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;return e};
@@ -90,6 +94,7 @@ let laatst='';const EIGEN=(/v=(\d+)/.exec(document.querySelector('script[src]').
 async function versie(){try{laatst=(await(await fetch('versie.json?'+Date.now(),{cache:'no-store'})).json()).versie||'';if(S)teken();let g;try{g=sessionStorage.getItem('jtv.v')}catch{}if(laatst&&laatst!==EIGEN&&g!==laatst){try{sessionStorage.setItem('jtv.v',laatst)}catch{}location.reload()}}catch{}}
 setTimeout(versie,1500);setInterval(()=>{if(!document.hidden&&$('pad').hidden&&!vuil)versie()},120000);
 function praat(c){const b=$('chat');if(!c||b.querySelector(`[data-id="${CSS.escape(c.id)}"]`))return;b.querySelector('.leeg')?.remove();const onder=b.scrollHeight-b.scrollTop-b.clientHeight<60,p=el('p');p.dataset.id=c.id;p.append(el('b',c.n));let k=0;const t=String(c.t);for(const x of t.matchAll(/<(a?):(\w+):(\d+)>/g)){p.append(t.slice(k,x.index));const g=el('img');g.alt=':'+x[2]+':';g.src=`https://cdn.discordapp.com/emojis/${x[3]}.${x[1]?'gif':'webp'}?size=48`;p.append(g);k=x.index+x[0].length}p.append(t.slice(k));b.append(p);while(b.children.length>60)b.firstChild.remove();if(onder)b.scrollTop=b.scrollHeight}
+let lt;$('lv').onclick=e=>{const b=e.target;if(lt){clearTimeout(lt);lt=0;doe({live:1})}else{b.textContent='Zeker? Tik nog een keer';lt=setTimeout(()=>{lt=0;teken()},3000)}};
 $('dcb').onclick=()=>doe({dc:1});
 $('vv').onclick=()=>{doe({ververs:1});$('vv').textContent='Bezig…';setTimeout(()=>location.reload(),2500)};
 let pzEind=0,vuil=false;const mmss=t=>{t=Math.ceil(t/1000);return String(t/60|0).padStart(2,'0')+':'+String(t%60).padStart(2,'0')};
@@ -106,10 +111,11 @@ function teken(){const j=JSON.stringify([S.snd,S.ems]);if(j!==sj){sj=j;const k=(
  $('goals').replaceChildren(...S.goals.map((g,k)=>rij('',g.t+(g.n>1?` (${g.v}/${g.n})`:''),g.n>1?'+1':'✓',d=>({goal:[k,d]}),g.v>=g.n?'ok2':'')));
  opts($('game'),S.games,S.game);opts($('theme'),S.themes,S.theme);
  for(const k of['a1','a2'])if(document.activeElement!==$(k))$(k).value=S.vol[k];
- $('ticker').textContent=S.ticker?'Lichtkrant uit':'Lichtkrant aan';$('timer').textContent=S.timer?'Speeltijd uit':'Speeltijd aan'}
+ if(S.live){$('lv').disabled=!S.live.ok;$('lv').textContent=S.live.aan?'Melding opnieuw sturen':'Ik ben live, stuur melding';$('lvt').textContent=S.live.t}$('ticker').textContent=S.ticker?'Lichtkrant uit':'Lichtkrant aan';$('timer').textContent=S.timer?'Speeltijd uit':'Speeltijd aan'}
 document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>doe({a:b.dataset.a}));
 $('bs').onchange=e=>{doe({boss:+e.target.value});e.target.blur()};$('game').onchange=e=>{doe({game:e.target.value});e.target.blur()};$('theme').onchange=e=>{doe({theme:e.target.value});e.target.blur()};
 let vt;for(const k of['a1','a2']){$(k).oninput=e=>{clearTimeout(vt);vt=setTimeout(()=>doe({vol:[k,+e.target.value]}),120)};$(k).onchange=e=>e.target.blur()}
+$('nbf').onsubmit=e=>{e.preventDefault();const v=$('nb').value.trim();if(v)doe({nb:v});$('nb').value='';document.activeElement.blur()};
 $('ticker').onclick=()=>doe({flip:'ticker'});$('timer').onclick=()=>doe({flip:'timer'});
 $('gf').onsubmit=e=>{e.preventDefault();const t=$('gt').value.trim();if(!t)return;doe({doel:[t,+$('gn').value||1]});$('gt').value=$('gn').value='';document.activeElement.blur()};
 let ft;$('fin').onclick=e=>{const b=e.target;if(ft){clearTimeout(ft);ft=0;b.textContent='Stream afsluiten';doe({fin:1})}else{b.textContent='Zeker? Tik nog een keer';ft=setTimeout(()=>{ft=0;b.textContent='Stream afsluiten'},3000)}};
@@ -130,6 +136,9 @@ $('vel').onpointerdown=e=>{e.preventDefault();if(st)return;const c=$('vel'),r=c.
 let lock;async function wakker(){try{if(!document.hidden)lock=await navigator.wakeLock?.request('screen')}catch{}}
 if(Koppeling.valid(key)){start();setInterval(()=>{if(!document.hidden){L.send({hoi:1});stat()}},5000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){start();wakker()}});addEventListener('click',wakker,{once:true})}
 else{$('st').textContent='Niet gekoppeld';$('uitt').textContent='Scan de QR-code in Jasper.tv op je MacBook. Die vind je daar bij Telefoon.'}
+/* onderdelen inklappen */
+{let dicht;try{dicht=JSON.parse(localStorage.getItem('jtv.dicht'))}catch{}dicht=Array.isArray(dicht)?dicht:['Pauzescherm','Instellingen','Doelen','Emotes op het scherm'];
+for(const h of[...$('ui').querySelectorAll(':scope>h2')]){const n=h.textContent,w=el('div'),b=el('button',n);b.className='kop';while(h.nextSibling&&h.nextSibling.nodeName!=='H2')w.append(h.nextSibling);h.after(w);h.replaceChildren(b);const u=()=>{w.hidden=dicht.includes(n);b.setAttribute('aria-expanded',!w.hidden)};b.onclick=()=>{dicht=dicht.includes(n)?dicht.filter(x=>x!==n):[...dicht,n];u();try{localStorage.setItem('jtv.dicht',JSON.stringify(dicht))}catch{}};u()}}
 addEventListener('hashchange',()=>location.reload());
 </script>
 </body>
