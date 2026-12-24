@@ -239,6 +239,7 @@ body.edit .item.none:not(.off)>:not(.handle){visibility:hidden}body.edit .item.n
 .sres{max-height:240px;overflow-y:auto;margin-top:7px}.sres button{display:grid;grid-template-columns:38px minmax(0,1fr);gap:9px;align-items:center;width:100%;text-align:left;background:none;border:0;padding:5px 6px;border-radius:5px}.sres button:hover{background:#1b1768}.sres img,.sres i{width:38px;height:38px;object-fit:cover;background:#1b1768;border-radius:3px;display:block}.sres b,.sres small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}.sres small{color:var(--dim)}
 body.live #ontwerp{display:none}
 #vzwrap{border-top:1px solid var(--line);margin-top:8px;padding-top:10px;flex:none;max-height:34vh;overflow-y:auto}#vzwrap h2{font-size:15px;margin:0}.vzl h4{margin:8px 0 2px;font-size:13px;font-weight:600;color:var(--dim)}.vzr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:5px;align-items:center;margin-top:5px}.vzr b,.vzr small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}.vzr small{color:var(--dim)}.vzr button{padding:6px 11px;width:auto}
+#demplet{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;border:1px solid #ff5a4f;background:#3a1030;border-radius:6px;padding:10px 16px;margin-bottom:10px}#demplet b{flex:1 1 340px;font-weight:600}#demplet button{width:auto;min-height:42px;padding:8px 18px}
 #schild{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;border:1px solid var(--gold);background:var(--field);border-radius:6px;padding:12px 16px;margin-bottom:10px}#schild>div{flex:1 1 380px}#schild b{display:block;font-size:16px}#schild span{color:var(--dim);font-size:14px}#schild button{width:auto;min-height:44px;padding:8px 18px}
 .clip{border:1px solid var(--line);border-radius:6px;padding:10px 12px;margin-top:10px;background:var(--field)}.clip b,.clip small{display:block;overflow-wrap:anywhere}.clip small{color:var(--dim);margin-bottom:8px}.clip .hrij{flex-wrap:wrap}.clip .hrij button{flex:1 1 120px}.clip video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000;margin-top:10px;pointer-events:auto}
 .btabs{display:flex;gap:22px;border-bottom:1px solid var(--line);margin:10px 0 4px}.btabs button{background:none;border:0;border-bottom:3px solid transparent;border-radius:0;padding:10px 1px;font-size:16px;color:var(--dim);margin-bottom:-1px}.btabs button[aria-selected=true]{color:var(--text);font-weight:600;border-color:var(--gold)}
@@ -496,10 +497,10 @@ body.live #ontwerp{display:none}
 </section>
 </aside>
 
-<script src="achtergronden.js?v=20261224221237"></script><script src="achtergronden2.js?v=20261224221237"></script><script src="ontwikkelaar.js?v=20261224221237"></script><script src="clips.js?v=20261224221237"></script><script src="verzoek.js?v=20261224221237"></script><script src="themabalk.js?v=20261224221237"></script><script src="qrcode.js?v=20261224221237"></script><script src="koppeling.js?v=20261224221237"></script>
+<script src="achtergronden.js?v=20261224230503"></script><script src="achtergronden2.js?v=20261224230503"></script><script src="ontwikkelaar.js?v=20261224230503"></script><script src="clips.js?v=20261224230503"></script><script src="verzoek.js?v=20261224230503"></script><script src="themabalk.js?v=20261224230503"></script><script src="qrcode.js?v=20261224230503"></script><script src="koppeling.js?v=20261224230503"></script>
 <script>
 "use strict";
-const VERSIE="20261224221237";
+const VERSIE="20261224230503";
 /* in de kijkpagina tekent deze pagina alleen na: niets opslaan, niets bedienen */
 const KIJK=location.hash==='#kijk'&&window.parent!==window;
 const localStorage=KIJK?{getItem:()=>null,setItem(){},removeItem(){}}:(()=>{try{return window.localStorage}catch{return{getItem:()=>null,setItem(){},removeItem(){}}}})();
@@ -1125,7 +1126,7 @@ function camToggle(){S.camOff=!S.camOff;video('cam');extras();S.items.forEach(pl
 const wireAll=()=>['a1','a2','scr','mi',...MAC].forEach(wire);
 /* alleen je stem dempen; werkt voor een microfoon die via Jasper.tv loopt */
 function micToggle(){if(!S.dev.mi){(regie||!isBig?toast:t=>say('astat',t,'bad'))('Je praat via Discord. Demp je microfoon daar met Command + Shift + M. Wil je het hier doen? Kies je microfoon dan bij Beeld en geluid > Geluid en demp hem in Discord.',11000);return}S.micUit=!S.micUit;wire('mi');extras();save()}
-function muteToggle(){S.muted=!S.muted;wireAll();extras();save()}
+function muteToggle(){S.muted=!S.muted;wireAll();extras();save();dempLet()}
 $('camoff').onclick=camToggle;/* zes keer snel klikken opent het developerdashboard; vanaf de derde klik blijft het geluid zoals het was */
 let muN=0,muT=0,muV=false;$('mute').onclick=()=>{const n=Date.now();if(n-muT>1100)muN=0;muT=n;if(!muN++)muV=S.muted;if(muN<3)return muteToggle();if(S.muted!==muV)muteToggle();if(muN===6){muN=0;DEV.open()}};$('micuit').onclick=()=>{micToggle();$('micuit').blur()};
 const item=id=>S.items.find(i=>i.id===id);
