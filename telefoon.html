@@ -50,8 +50,8 @@ label{display:block;font-size:14px;color:#b0abe6}label input{margin-top:4px}inpu
 <div class="g gap"><button data-a="undo">−1</button><button data-a="beat" id="beat">Verslagen</button><button data-a="prev">Vorige boss</button><button data-a="next">Volgende boss</button></div>
 <select id="bs" class="gap" aria-label="Boss kiezen"></select></div>
 <div id="tel"></div>
-<h2>Geluiden</h2>
-<div id="snd" class="g" style="grid-template-columns:repeat(3,minmax(0,1fr))"></div><button id="stil" class="gap">Stop geluiden</button>
+<h2>Geluiden en effecten</h2>
+<div id="snd" class="g" style="grid-template-columns:repeat(3,minmax(0,1fr))"></div><button id="stil" class="gap">Stop en opruimen</button>
 <h2>Emotes op het scherm</h2>
 <div id="ems" class="g" style="grid-template-columns:repeat(4,1fr)"></div>
 <h2>Scherm</h2>
@@ -75,16 +75,20 @@ label{display:block;font-size:14px;color:#b0abe6}label input{margin-top:4px}inpu
 </main>
 <div id="pad" hidden role="dialog" aria-label="Tekenen op de stream"><div class="bar kl" id="kl"></div><canvas id="vel" width="960" height="540"></canvas>
 <div class="bar"><button id="dik"></button><button id="gum">Gum</button><button id="terug">Terug</button><button id="wis">Wissen</button><select id="fade" aria-label="Hoe lang blijft het staan"><option value="0">Blijft</option><option value="5">5 sec.</option><option value="15">15 sec.</option><option value="30">30 sec.</option></select><button id="pd">Klaar</button></div></div>
-<script src="koppeling.js?v=20261224175454"></script>
+<script src="koppeling.js?v=20261224180202"></script>
 <script>
 "use strict";
 const $=i=>document.getElementById(i),el=(t,x)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;return e};
 const key=(/^#k=([\w-]{22})$/.exec(location.hash)||[])[1];let L,last=0,S=null,up=0;
 const doe=(d)=>{navigator.vibrate?.(15);L?.send(d)};
 const stat=()=>{const ok=Date.now()-last<14000;$('st').className=ok?'ok':'';$('st').textContent=ok?'Verbonden':up?'MacBook niet gevonden':'Geen internet';$('ui').hidden=!S;$('uit').hidden=!!S};
-function start(){L?.close();up=0;L=Koppeling.open(key,'tel',m=>{if(m.s){last=Date.now();S=m.s;teken();stat()}if(typeof m.still==='string')ondergrond(m);if(Array.isArray(m.chat))m.chat.forEach(praat);if(m.weg)$('chat').querySelector(`[data-id="${CSS.escape(m.weg)}"]`)?.remove()},n=>{const was=up;up=n;if(n>was)L.send({hoi:1,chat:1});stat()})}
+function start(){L?.close();up=0;L=Koppeling.open(key,'tel',m=>{if(m.s&&Array.isArray(m.s.rows)){last=Date.now();S={snd:[],ems:[],pz:{t:'',s:'',m:0,l:0},goals:[],themes:[],vol:{},dc:true,...m.s};teken();stat()}if(typeof m.still==='string')ondergrond(m);if(Array.isArray(m.chat))m.chat.forEach(praat);if(m.weg)$('chat').querySelector(`[data-id="${CSS.escape(m.weg)}"]`)?.remove()},n=>{const was=up;up=n;if(n>was)L.send({hoi:1,chat:1});stat()})}
 const opts=(s,l,v)=>{if(document.activeElement===s)return;s.replaceChildren(...l.map(([k,t])=>{const o=el('option',t);o.value=k;return o}));s.value=v};
 function rij(n,t,plus,min,cls){const d=el('div');d.className='t '+(cls||'');const s=el('div');if(n!=='')s.append(el('b',n));s.append(el('span',t));const m=el('button','−'),p=el('button',plus);m.setAttribute('aria-label',t+' eraf');p.setAttribute('aria-label',t+' erbij');m.onclick=()=>doe(min(-1));p.onclick=()=>doe(min(1));d.append(s,m,p);return d}
+/* loopt de MacBook of deze pagina achter op de versie die online staat? */
+let laatst='';const EIGEN=(/v=(\d+)/.exec(document.querySelector('script[src]').src)||[])[1];
+async function versie(){try{laatst=(await(await fetch('versie.json?'+Date.now(),{cache:'no-store'})).json()).versie||'';if(S)teken();let g;try{g=sessionStorage.getItem('jtv.v')}catch{}if(laatst&&laatst!==EIGEN&&g!==laatst){try{sessionStorage.setItem('jtv.v',laatst)}catch{}location.reload()}}catch{}}
+setTimeout(versie,1500);setInterval(()=>{if(!document.hidden&&$('pad').hidden&&!vuil)versie()},120000);
 function praat(c){const b=$('chat');if(!c||b.querySelector(`[data-id="${CSS.escape(c.id)}"]`))return;b.querySelector('.leeg')?.remove();const onder=b.scrollHeight-b.scrollTop-b.clientHeight<60,p=el('p');p.dataset.id=c.id;p.append(el('b',c.n));let k=0;const t=String(c.t);for(const x of t.matchAll(/<(a?):(\w+):(\d+)>/g)){p.append(t.slice(k,x.index));const g=el('img');g.alt=':'+x[2]+':';g.src=`https://cdn.discordapp.com/emojis/${x[3]}.${x[1]?'gif':'webp'}?size=48`;p.append(g);k=x.index+x[0].length}p.append(t.slice(k));b.append(p);while(b.children.length>60)b.firstChild.remove();if(onder)b.scrollTop=b.scrollHeight}
 $('dcb').onclick=()=>doe({dc:1});
 $('vv').onclick=()=>{doe({ververs:1});$('vv').textContent='Bezig…';setTimeout(()=>location.reload(),2500)};
@@ -94,7 +98,7 @@ setInterval(pzKlok,500);document.querySelectorAll('[data-m]').forEach(b=>b.oncli
 for(const i of['pzt','pzs'])$(i).oninput=()=>{vuil=true};
 $('pzf').onsubmit=e=>{e.preventDefault();doe({pz:[$('pzt').value,$('pzs').value]});vuil=false;document.activeElement.blur();$('pzok').textContent='Staat erop';setTimeout(()=>{$('pzok').textContent='Tekst op het scherm zetten'},1500)};
 let sj='';$('stil').onclick=()=>doe({stil:1});
-function teken(){const j=JSON.stringify([S.snd,S.ems]);if(j!==sj){sj=j;const k=(L,f)=>L.map(x=>{const b=el('button',f(x)[0]);b.onclick=()=>doe(f(x)[1]);return b});$('snd').replaceChildren(...k(S.snd,x=>[x[1],{snd:x[0]}]));$('ems').replaceChildren(...k(S.ems,x=>[x,{emo:x}]))}pzEind=S.scene==='break'?Date.now()+S.pz.l:0;if(!vuil&&!$('pzf').contains(document.activeElement)){$('pzt').value=S.pz.t.replace(/\n/g,' ');$('pzs').value=S.pz.s}pzKlok();$('nieuw').hidden=!S.nieuw;const lg=$('chat').querySelector('.leeg');if(lg)lg.textContent='Nog geen berichten.';$('dcx').hidden=S.dc;$('dcb').hidden=!S.dt;$('dct').textContent=S.dt?'De Discord-chat is nu niet verbonden.':'De Discord-chat staat nog niet ingesteld op je MacBook. Open daar de privélink met de botcode.';const b=S.mode==='boss';$('boss').hidden=!b;$('tel').hidden=b;
+function teken(){const j=JSON.stringify([S.snd,S.ems]);if(j!==sj){sj=j;const k=(L,f)=>L.map(x=>{const b=el('button',f(x)[0]);b.onclick=()=>doe(f(x)[1]);return b});$('snd').replaceChildren(...k(S.snd,x=>[x[1],{snd:x[0]}]));$('ems').replaceChildren(...k(S.ems,x=>[x,{emo:x}]))}pzEind=S.scene==='break'?Date.now()+S.pz.l:0;if(!vuil&&!$('pzf').contains(document.activeElement)){$('pzt').value=S.pz.t.replace(/\n/g,' ');$('pzs').value=S.pz.s}pzKlok();$('nieuw').hidden=!(S.nieuw||(laatst&&S.v!==laatst));const lg=$('chat').querySelector('.leeg');if(lg)lg.textContent='Nog geen berichten.';$('dcx').hidden=S.dc;$('dcb').hidden=!S.dt;$('dct').textContent=S.dt?'De Discord-chat is nu niet verbonden.':'De Discord-chat staat nog niet ingesteld op je MacBook. Open daar de privélink met de botcode.';const b=S.mode==='boss';$('boss').hidden=!b;$('tel').hidden=b;
  if(b){const c=S.rows[S.cur];$('n').textContent=c[1];$('bn').textContent=c[0]+', '+S.rows.reduce((a,x)=>a+x[1],0)+' totaal';$('beat').textContent=c[2]?'Toch niet verslagen':'Verslagen';opts($('bs'),S.rows.map((x,k)=>[k,(x[2]?'✓ ':'')+x[0]+(x[1]?` (${x[1]})`:'')]),S.cur)}
  else $('tel').replaceChildren(...S.rows.map((x,k)=>rij(x[1],x[0],'+1',d=>({tel:[k,d]}))));
  document.querySelectorAll('[data-a]').forEach(x=>{const m={game:'game',cam:'cam',pause:'break',end:'end'}[x.dataset.a];if(m)x.setAttribute('aria-pressed',S.scene===m)});
