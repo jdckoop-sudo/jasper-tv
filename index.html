@@ -74,7 +74,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:0;font-size:1
 .lay.off button:first-child{color:var(--dim);text-decoration:line-through}
 details{margin-top:10px}summary{cursor:pointer;color:var(--gold)}
 @media (prefers-reduced-motion:reduce){.dc b.hit{animation:none}.msg{transition:none}}
-.deaths,.music,.msg,.ticker,.timer,.poll{background:rgb(var(--blkc,9 7 48)/var(--blk,.85))!important}
+.deaths,.music,.goals,.msg,.ticker,.timer,.poll{background:rgb(var(--blkc,9 7 48)/var(--blk,.85))!important}
 #stage{font-family:var(--serif)}.msgs{font-family:var(--cf,var(--ui))}
 .pause{background:center/cover;display:grid;place-content:center;text-align:center;text-shadow:0 3px 14px #000}
 .pause.off,.poll.off{display:none}
@@ -104,6 +104,9 @@ details{margin-top:10px}summary{cursor:pointer;color:var(--gold)}
 .tc{display:none;height:100%}.deaths.tel .dc{display:none}.deaths.tel .tc{display:flex;align-items:center;justify-content:space-around;gap:2cqw;padding:0 3cqw;text-align:center}
 .tc b{display:block;font-size:56cqh;line-height:1;font-weight:400;color:var(--ember);font-variant-numeric:lining-nums tabular-nums}.tc span{display:block;font-size:min(17cqh,5cqw);line-height:1.2}
 .trow{display:grid;grid-template-columns:1fr 74px auto auto;gap:6px;align-items:center;margin-top:8px}.trow input{margin:0!important}
+.goals{border-top:3px solid var(--gold);overflow:hidden}.goals.none{display:none!important}.gl{height:100%;padding:0 5cqw;display:flex;flex-direction:column;justify-content:space-evenly;font-size:min(7.5cqw,calc(100cqh/(var(--n,1) + 1.4)/1.35));line-height:1.25}
+.gl div{display:grid;grid-template-columns:1.3em minmax(0,1fr) auto;gap:.2em}.gl span:nth-child(2){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gl h3{margin:0;font-size:1em;font-weight:600;color:var(--gold)}.gl .ok{opacity:.65}.gl .ok span:nth-child(2){text-decoration:line-through}.gl .ok span:first-child{color:var(--ember)}
+.grow{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:5px;align-items:center;margin-top:8px}.grow button{padding:5px 9px}.grow span{overflow-wrap:anywhere}.grow.ok span{text-decoration:line-through;color:var(--dim)}
 </style>
 </head>
 <body>
@@ -149,6 +152,11 @@ details{margin-top:10px}summary{cursor:pointer;color:var(--gold)}
 <div class="row"><input id="newboss" type="text" placeholder="Eigen boss" aria-label="Naam van eigen boss" maxlength="60" style="margin:0"><button id="addboss" class="fit">Toevoegen</button></div>
 <p class="note">Al deaths van eerder? Zet ze bij "Onderweg", dan tellen ze mee in het totaal.</p></div>
 </section>
+
+<section><h2>Doelen</h2>
+<div class="row" style="margin-top:0"><input type="text" id="go-t" maxlength="60" placeholder="Bijv. Versla 3 bosses" aria-label="Nieuw doel" style="margin:0"><input type="number" id="go-n" class="fit" min="1" max="9999" placeholder="Aantal" aria-label="Aantal, mag leeg" style="margin:0;width:84px"><button id="go-a" class="fit">Zet erbij</button></div>
+<p class="note">Vul een aantal in als je wilt meetellen, zoals 0/3. Laat het leeg voor een gewoon vinkje.</p>
+<div id="golist"></div><div class="row"><button id="go-c">Gehaalde doelen weghalen</button></div></section>
 
 <section><h2>Overzicht</h2>
 <p class="note" style="margin-top:0">Klaar met streamen? Dan komt het overzicht in beeld en wordt deze stream bewaard. De totalen lopen gewoon door.</p>
@@ -233,15 +241,16 @@ const layout=()=>[
  {id:'deaths',type:'deaths',x:40,y:40,w:520,h:150},
  {id:'music',type:'music',x:40,y:205,w:520,h:110},
  {id:'chat',type:'chat',x:40,y:560,w:520,h:450},
+ {id:'goals',type:'goals',x:1460,y:415,w:420,h:175},
  {id:'timer',type:'timer',x:1600,y:320,w:280,h:80,off:true},
  {id:'poll',type:'poll',x:1340,y:600,w:540,h:400},
  {id:'ticker',type:'ticker',x:0,y:1020,w:1920,h:60,off:true}];
-const overs=()=>({cam:{cam:{x:0,y:0,w:1920,h:1080,z:5},game:{x:1400,y:770,w:480,h:270,z:25}},break:{game:{off:true},cam:{off:true},deaths:{off:true},pause:{off:false}},end:{game:{off:true},cam:{off:true},deaths:{off:true},chat:{off:true},music:{off:true},recap:{off:false}}});
+const overs=()=>({cam:{cam:{x:0,y:0,w:1920,h:1080,z:5},game:{x:1400,y:770,w:480,h:270,z:25}},break:{game:{off:true},cam:{off:true},deaths:{off:true},pause:{off:false}},end:{game:{off:true},cam:{off:true},deaths:{off:true},chat:{off:true},music:{off:true},goals:{off:true},recap:{off:false}}});
 const THEMES={golf:['Neongolven','#ff62d2','#4fe3ff','sans'],as:['As en goud','#d3aa5c','#e2612f','serif'],bloed:['Bloedrood','#d9574a','#f0e4d8','serif'],maan:['Maanlicht','#8fb8e8','#e8f1ff','serif'],moeras:['Gifmoeras','#9dbf5a','#d6e85c','serif'],neon:['Neon','#ff5fc4','#59e3ff','sans'],kaal:['Rustig wit','#ffffff','#ffffff','sans']};
 const FONTS={serif:'"Hoefler Text",Palatino,"Palatino Linotype",Georgia,serif',sans:'"Avenir Next",Avenir,system-ui,sans-serif',mono:'"American Typewriter","Courier New",monospace',hand:'"Bradley Hand","Segoe Print","Comic Sans MS",cursive'};
 const T=(n,b='')=>({n,d:0,done:false,b});
 const presets=()=>({ds3:{n:'Dark Souls III',mode:'boss',bosses:BOSSES.map(n=>T(n)),cur:1},gta:{n:'GTA',mode:'tel',bosses:[T('Deaths','*')],cur:0},rl:{n:'Rocket League',mode:'tel',bosses:[T('Gewonnen','GEWONNEN'),T('Verloren','VERLOREN'),T('Doelpunten','DOELPUNT')],cur:0}});
-const fresh=()=>({items:layout(),bosses:BOSSES.map(n=>({n,d:0,done:false})),cur:1,dev:{},lab:{},vol:{a1:1,a2:1},mono:{},mirror:false,ttl:30,cfs:28,chan:'',over:overs(),scene:'game',camOff:false,muted:false,brk:{t:'Even pauze',s:'Zo terug',m:5,mute:true,end:0},v:2,style:{th:'golf',c1:'#ff62d2',c2:'#4fe3ff',f:'sans',b:.75,w:true},x:{emo:true,ban:true,dt:'JASPER IS DOOD',tk:'Welkom bij Jasper.tv! Praat mee in #jasper-tv op Discord'},tm:{ms:0,at:0},poll:null,keys:{},game:'ds3',mode:'boss',gname:'Dark Souls III',games:presets(),mu:{on:false,who:''},log:[],ses:null,endT:'Dat was de stream'});
+const fresh=()=>({items:layout(),bosses:BOSSES.map(n=>({n,d:0,done:false})),cur:1,dev:{},lab:{},vol:{a1:1,a2:1},mono:{},mirror:false,ttl:30,cfs:28,chan:'',over:overs(),scene:'game',camOff:false,muted:false,brk:{t:'Even pauze',s:'Zo terug',m:5,mute:true,end:0},v:2,style:{th:'golf',c1:'#ff62d2',c2:'#4fe3ff',f:'sans',b:.75,w:true},x:{emo:true,ban:true,dt:'JASPER IS DOOD',tk:'Welkom bij Jasper.tv! Praat mee in #jasper-tv op Discord'},tm:{ms:0,at:0},poll:null,keys:{},game:'ds3',mode:'boss',gname:'Dark Souls III',games:presets(),mu:{on:false,who:''},goals:[],log:[],ses:null,endT:'Dat was de stream'});
 function merge(o){const f=fresh(),n={...f,...o};for(const k of['mu','keys','dev','lab','vol','mono','brk','style','x','tm'])n[k]={...f[k],...(o[k]||{})};n.games={...f.games,...(o.games||{})};n.over={};for(const k in f.over)n.over[k]={...f.over[k],...((o.over||{})[k]||{})};
  if(!(o.v>=2)){n.v=2;if(n.style.th==='as')n.style=f.style}
  layout().forEach((d,k)=>{if(!n.items.some(i=>i.id===d.id))n.items.splice(k,0,d)});if(!o.over?.end)n.items.forEach(i=>{if(i.type==='image'||i.type==='text')n.over.end[i.id]={off:true}});return n}
@@ -264,7 +273,7 @@ const idb=async(mode,f)=>{const d=await db;if(!d)return;return new Promise(r=>{c
 const stage=$('stage'),nodes={};let scale=1,sel=null;
 function fit(){const m=$('main');scale=Math.min(m.clientWidth/1920,m.clientHeight/1080);stage.style.transform=`translate(${(m.clientWidth-1920*scale)/2}px,${(m.clientHeight-1080*scale)/2}px) scale(${scale})`}
 new ResizeObserver(fit).observe($('main'));
-const NAMES={game:'Game',cam:'Webcam',deaths:'Teller',chat:'Discord-chat',image:'Plaatje',pause:'Pauzescherm',recap:'Overzicht',music:'Spotify-nummer',ticker:'Lichtkrant',timer:'Speeltijd',poll:'Poll'};
+const NAMES={game:'Game',cam:'Webcam',deaths:'Teller',chat:'Discord-chat',image:'Plaatje',pause:'Pauzescherm',recap:'Overzicht',music:'Spotify-nummer',goals:'Doelen',ticker:'Lichtkrant',timer:'Speeltijd',poll:'Poll'};
 const label=i=>i.type==='text'?'Tekst: '+i.text.split('\n')[0]:i.name||NAMES[i.type];
 const P=i=>S.scene==='game'?i:{...i,...((S.over[S.scene]||{})[i.id]||{})};
 const W=i=>S.scene==='game'?i:((S.over[S.scene]??={})[i.id]??={});
@@ -277,7 +286,7 @@ function make(i){
  if(i.type==='image'){const g=el('img');g.alt='';n.append(g);idb('readonly',s=>s.get(i.id)).then(b=>{if(b)g.src=URL.createObjectURL(b)})}
  if(i.type==='text')n.append(el('span','',i.text));
  if(i.type==='pause')n.append(el('div','pt'),el('div','ps'),el('div','pc'));
- if(i.type==='recap')n.append(el('div','rc'));if(i.type==='music'){const m=el('div','mu'),t=el('div'),g=el('img');g.alt='';t.append(el('b'),el('span'),el('i'));m.append(g,t);n.append(m);n.classList.add('none')}if(i.type==='ticker')n.append(el('span'));if(i.type==='timer')n.append(el('div'));if(i.type==='poll')n.append(el('div'));
+ if(i.type==='recap')n.append(el('div','rc'));if(i.type==='goals'){n.append(el('div','gl'));n.classList.add('none')}if(i.type==='music'){const m=el('div','mu'),t=el('div'),g=el('img');g.alt='';t.append(el('b'),el('span'),el('i'));m.append(g,t);n.append(m);n.classList.add('none')}if(i.type==='ticker')n.append(el('span'));if(i.type==='timer')n.append(el('div'));if(i.type==='poll')n.append(el('div'));
  const h=el('div','handle');n.append(h);
  n.onpointerdown=e=>{if(document.body.classList.contains('live')||e.button)return;e.preventDefault();document.activeElement.blur();select(i.id);
   const rs=e.target===h,sx=e.clientX,sy=e.clientY,o={...P(i)},q=W(i);n.setPointerCapture(e.pointerId);
@@ -344,6 +353,16 @@ $('g-k').onchange=e=>{$('g-tl').hidden=e.target.value!=='t'};
 $('g-add').onclick=()=>{const n=$('g-n').value.trim(),k=$('g-k').value,t=$('g-t').value.split(',').map(x=>x.trim()).filter(Boolean).slice(0,3);if(!n||(k==='t'&&!t.length)){$('g-st').textContent='Vul eerst een naam'+(k==='t'?' en minstens één teller':'')+' in.';return}
  const id=uid();S.games[id]={n,mode:k==='b'?'boss':'tel',cur:0,bosses:k==='b'?[T('Onderweg')]:k==='d'?[T('Deaths','*')]:t.map(x=>T(x))};$('g-n').value=$('g-t').value='';$('g-st').textContent=n+' is toegevoegd en staat aan.';setGame(id)};
 
+/* doelen */
+const reached=g=>g.v>=g.n;
+function goals(){const n=nodes.goals,b=n.firstChild;n.classList.toggle('none',!S.goals.length);b.style.setProperty('--n',S.goals.length);b.replaceChildren(el('h3','','Doelen'),...S.goals.map(g=>{const d=el('div',reached(g)?'ok':'');d.append(el('span','',reached(g)?'✓':'○'),el('span','',g.t),el('span','',g.n>1?`${g.v}/${g.n}`:''));return d}));
+ $('golist').replaceChildren(...S.goals.map((g,k)=>{const d=el('div','grow'+(reached(g)?' ok':'')),bt=(t,a,f)=>{const x=el('button','',t);x.setAttribute('aria-label',a+': '+g.t);x.title=a;x.onclick=f;return x};
+  d.append(el('span','',g.t+(g.n>1?` (${g.v}/${g.n})`:'')),bt('−','Terug',()=>goal(k,-1)),bt(g.n>1?'+1':'✓',g.n>1?'Eén erbij':'Gehaald',()=>goal(k,1)),bt('✕','Verwijderen',()=>{S.goals.splice(k,1);goals()}));return d}));save()}
+function goal(k,d){const g=S.goals[k];if(!g)return;const was=reached(g);g.v=Math.max(0,Math.min(g.n,g.v+d));if(!was&&reached(g)&&S.x.ban)banner('Doel gehaald: '+g.t,'var(--gold)');goals()}
+$('go-a').onclick=()=>{const t=$('go-t').value.trim();if(!t||S.goals.length>=8)return;S.goals.push({t,n:Math.max(1,Math.min(9999,Math.floor(+$('go-n').value)||1)),v:0});$('go-t').value=$('go-n').value='';goals();$('go-t').focus()};
+for(const i of['go-t','go-n'])$(i).onkeydown=e=>{if(e.key==='Enter')$('go-a').click()};
+$('go-c').onclick=()=>{S.goals=S.goals.filter(g=>!reached(g));goals()};
+
 /* overzicht per stream */
 const session=(v=S)=>({t:Date.now(),g:v.gname||v.n,mode:v.mode,rows:v.bosses.map((b,k)=>({n:b.n,s:Math.max(0,b.d-(v.ses?.base[k]??b.d)),t:b.d,done:b.done})).filter(x=>v.mode==='tel'||x.t||x.s||x.done)});
 const brief=L=>L.mode==='tel'?L.rows.map(x=>`${x.n} ${x.s}`).join(', '):`${sum(L,'s')} deaths`;
@@ -363,7 +382,7 @@ $('e-t').oninput=e=>{S.endT=e.target.value;drawRecap();save()};
 function live(){document.body.classList.toggle('live');document.activeElement?.blur();select(null);fit()}
 $('live').onclick=live;
 let idleT;addEventListener('pointermove',()=>{document.body.classList.remove('idle');clearTimeout(idleT);idleT=setTimeout(()=>document.body.classList.add('idle'),2000)});
-const ACT={death:['Death erbij',()=>add(1),['ArrowUp','+','=']],t2:['Teller 2 erbij',()=>S.mode==='tel'&&tel(1,1),['k']],t3:['Teller 3 erbij',()=>S.mode==='tel'&&tel(2,1),['l']],undo:['Death eraf',()=>add(-1),['ArrowDown','-']],next:['Volgende boss',()=>step(1),['ArrowRight']],prev:['Vorige boss',()=>step(-1),['ArrowLeft']],beat:['Boss verslagen',beat,['v']],game:['Scherm: game',()=>scene('game'),['1']],cam:['Scherm: camera groot',()=>scene('cam'),['2']],pause:['Scherm: pauze',()=>scene('break'),['3']],end:['Scherm: einde',()=>scene('end'),['4']],camoff:['Camera aan of uit',()=>camToggle(),['c']],mute:['Geluid aan of uit',()=>muteToggle(),['m']],live:['Paneel tonen of verbergen',live,['h']]};
+const ACT={death:['Death erbij',()=>add(1),['ArrowUp','+','=']],t2:['Teller 2 erbij',()=>S.mode==='tel'&&tel(1,1),['k']],t3:['Teller 3 erbij',()=>S.mode==='tel'&&tel(2,1),['l']],goal:['Eerste open doel erbij',()=>goal(S.goals.findIndex(g=>!reached(g)),1),['g']],undo:['Death eraf',()=>add(-1),['ArrowDown','-']],next:['Volgende boss',()=>step(1),['ArrowRight']],prev:['Vorige boss',()=>step(-1),['ArrowLeft']],beat:['Boss verslagen',beat,['v']],game:['Scherm: game',()=>scene('game'),['1']],cam:['Scherm: camera groot',()=>scene('cam'),['2']],pause:['Scherm: pauze',()=>scene('break'),['3']],end:['Scherm: einde',()=>scene('end'),['4']],camoff:['Camera aan of uit',()=>camToggle(),['c']],mute:['Geluid aan of uit',()=>muteToggle(),['m']],live:['Paneel tonen of verbergen',live,['h']]};
 const aName=a=>{if(S.mode==='tel'){const k={death:0,t2:1,t3:2}[a];if(k!=null)return S.bosses[k]?S.bosses[k].n+' erbij':'';if(a==='undo')return'Laatste eraf';if(['next','prev','beat'].includes(a))return''}else if(a==='t2'||a==='t3')return'';return ACT[a][0]};
 const keysOf=a=>S.keys[a]||ACT[a][2],norm=e=>e.key.length===1?e.key.toLowerCase():e.key;
 const nice=k=>({ArrowUp:'↑',ArrowDown:'↓',ArrowLeft:'←',ArrowRight:'→',' ':'Spatie'}[k]||(k.length===1?k.toUpperCase():k));
@@ -538,7 +557,7 @@ $('mu-who').onchange=e=>{S.mu.who=e.target.value;music();save()};
 $('mu-on').onchange=e=>{S.mu.on=e.target.checked;save();if(want){stop();wait=1000;start()}music()};
 
 /* starten */
-S.items.forEach(make);$('mu-on').checked=S.mu.on;musicList();layers();gameList();deaths();drawLog();$('e-t').value=S.endT;style();drawKeys();extras();drawPoll();bg();$('b-t').value=S.brk.t;$('b-s').value=S.brk.s;$('b-m').value=S.brk.m;$('b-mute').checked=S.brk.mute;$('x-emo').checked=S.x.emo;$('x-ban').checked=S.x.ban;$('x-dt').value=S.x.dt;$('x-tk').value=S.x.tk;$('mirror').checked=S.mirror;nodes.cam.classList.toggle('mirror',S.mirror);fit();
+S.items.forEach(make);$('mu-on').checked=S.mu.on;musicList();layers();gameList();deaths();goals();drawLog();$('e-t').value=S.endT;style();drawKeys();extras();drawPoll();bg();$('b-t').value=S.brk.t;$('b-s').value=S.brk.s;$('b-m').value=S.brk.m;$('b-mute').checked=S.brk.mute;$('x-emo').checked=S.x.emo;$('x-ban').checked=S.x.ban;$('x-dt').value=S.x.dt;$('x-tk').value=S.x.tk;$('mirror').checked=S.mirror;nodes.cam.classList.toggle('mirror',S.mirror);fit();
 try{const t=localStorage.getItem(TKEY);if(t){$('token').value=t;$('remember').checked=true;start()}}catch{}
 devices().then(ok=>{if(ok)for(const k of['game','cam','a1','a2'])if(S.dev[k])(k[0]==='a'?audio:video)(k)});
 </script>
