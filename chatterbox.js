@@ -2,7 +2,7 @@
    De stem klinkt in het streamvenster zelf, dus hij zit ook in Discord, clips en de kijklink. */
 "use strict";
 const CB={W:null,n:0,wacht:new Map(),rij:[],bezig:false,wie:new Map(),g:null,nu:null,beurt:0,
- /* model, spreker, toonhoogte. Om en om vrouw en man, zodat twee mensen na elkaar goed te onderscheiden zijn */
+ /* model, spreker, toonhoogte */
  ST:[['nathalie',0,1],['pim',0,1],['nathalie',0,1.22],['rdh',0,1],['pim',0,1.38],['ronnie',0,1],['nathalie',0,.86]],MAXRIJ:6,MAXTEKST:180,
  vraag(o){if(!CB.W){CB.W=new Worker('stem/lees.js?v='+VERSIE,{type:'module'});CB.W.onmessage=e=>{const f=CB.wacht.get(e.data.id);CB.wacht.delete(e.data.id);f?.(e.data)};CB.W.onerror=()=>{for(const f of CB.wacht.values())f({fout:'laadt niet'});CB.wacht.clear();CB.W=null}}return new Promise(z=>{const id=++CB.n;CB.wacht.set(id,z);CB.W.postMessage({id,...o})})},
  /* wie nog geen stem heeft krijgt de volgende; zijn alle zeven op, dan de stem die het langst stil was */
@@ -27,4 +27,6 @@ const CB={W:null,n:0,wacht:new Map(),rij:[],bezig:false,wie:new Map(),g:null,nu:
  zetAan(v){S.cb.aan=v;save();CB.ui();CB.naZet();pushState()},
  naZet(){CB.vol();if(!S.cb.aan)CB.stil();else if(isBig)CB.klaarzetten()},
  ui(){if(!$('cb-aan'))return;$('cb-aan').checked=S.cb.aan;if(document.activeElement!==$('cb-v'))$('cb-v').value=S.cb.v;const b=$('cb-knop');if(b){b.textContent=S.cb.aan?'Chatterbox aan':'Chatterbox uit';b.setAttribute('aria-pressed',S.cb.aan)}},
- begin(){$('cb-aan').onchange=e=>CB.zetAan(e.target.checked);$('cb-v').oninput=e=>{S.cb.v=+e.target.value;CB.vol();save()};$('cb-t').onclick=()=>{$('cb-t').blur();CB.proef()};const h=$('regie')?.querySelector('h2');if(h){const b=el('button','tog');b.id='cb-knop';b.type='button';b.title='Chatberichten voorlezen op je stream';b.onclick=()=>{b.blur();CB.zetAan(!S.cb.aan)};h.after(b)}CB.ui();if(isBig)setTimeout(()=>CB.klaarzetten(),4000)}};
+ /* elke stream een andere volgorde, dus ook een andere verdeling over de kijkers */
+ schud(){const L=CB.ST;for(let i=L.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[L[i],L[j]]=[L[j],L[i]]}},
+ begin(){CB.schud();$('cb-aan').onchange=e=>CB.zetAan(e.target.checked);$('cb-v').oninput=e=>{S.cb.v=+e.target.value;CB.vol();save()};$('cb-t').onclick=()=>{$('cb-t').blur();CB.proef()};const h=$('regie')?.querySelector('h2');if(h){const b=el('button','tog');b.id='cb-knop';b.type='button';b.title='Chatberichten voorlezen op je stream';b.onclick=()=>{b.blur();CB.zetAan(!S.cb.aan)};h.after(b)}CB.ui();if(isBig)setTimeout(()=>CB.klaarzetten(),4000)}};
