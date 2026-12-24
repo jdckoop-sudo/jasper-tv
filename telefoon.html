@@ -52,7 +52,7 @@ label{display:block;font-size:14px;color:#b0abe6}label input{margin-top:4px}inpu
 <select id="bs" class="gap" aria-label="Boss kiezen"></select><form id="nbf" class="g gap" style="grid-template-columns:minmax(0,1fr) 70px"><input id="nb" maxlength="60" placeholder="Eigen boss of gebied" aria-label="Eigen boss of gebied"><button aria-label="Boss of gebied toevoegen">+</button></form></div>
 <div id="tel"></div>
 <h2>Geluiden en effecten</h2>
-<div id="snd" class="g" style="grid-template-columns:repeat(3,minmax(0,1fr))"></div><button id="stil" class="gap">Stop en opruimen</button>
+<div id="snd" class="g" style="grid-template-columns:repeat(3,minmax(0,1fr))"></div><button id="stil" class="gap">Alles stoppen</button>
 <h2>Emotes op het scherm</h2>
 <div id="ems" class="g" style="grid-template-columns:repeat(4,1fr)"></div>
 <h2>Scherm</h2>
@@ -81,7 +81,7 @@ label{display:block;font-size:14px;color:#b0abe6}label input{margin-top:4px}inpu
 </main>
 <div id="pad" hidden role="dialog" aria-label="Tekenen op de stream"><div class="bar kl" id="kl"></div><canvas id="vel" width="960" height="540"></canvas>
 <div class="bar"><button id="dik"></button><button id="gum">Gum</button><button id="terug">Terug</button><button id="wis">Wissen</button><select id="fade" aria-label="Hoe lang blijft het staan"><option value="0">Blijft</option><option value="5">5 sec.</option><option value="15">15 sec.</option><option value="30">30 sec.</option></select><button id="pd">Klaar</button></div></div>
-<script src="koppeling.js?v=20261224202831"></script>
+<script src="koppeling.js?v=20261224203841"></script>
 <script>
 "use strict";
 const $=i=>document.getElementById(i),el=(t,x)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;return e};
@@ -107,7 +107,7 @@ $('pzf').onsubmit=e=>{e.preventDefault();doe({pz:[$('pzt').value,$('pzs').value]
 let sj='';$('stil').onclick=()=>doe({stil:1});
 document.querySelectorAll('[data-af]').forEach(b=>b.onclick=()=>doe({af:+b.dataset.af}));let blj='';function beelden(){const j=JSON.stringify(S.bl||[]);if(j===blj)return;blj=j;$('bl').replaceChildren(...(S.bl||[]).map(([k,n,a])=>{const b=el('button',n);b.setAttribute('aria-pressed',!!a);b.onclick=()=>doe({bron:k});return b}))}
 function teken(){beelden();const j=JSON.stringify([S.snd,S.ems]);if(j!==sj){sj=j;const k=(L,f)=>L.map(x=>{const b=el('button',f(x)[0]);b.onclick=()=>doe(f(x)[1]);return b});$('snd').replaceChildren(...k(S.snd,x=>[x[1],{snd:x[0]}]));$('ems').replaceChildren(...k(S.ems,x=>[x,{emo:x}]))}pzEind=S.scene==='break'?Date.now()+S.pz.l:0;if(!vuil&&!$('pzf').contains(document.activeElement)){$('pzt').value=S.pz.t.replace(/\n/g,' ');$('pzs').value=S.pz.s}pzKlok();$('nieuw').hidden=!(S.nieuw||(laatst&&S.v!==laatst));const lg=$('chat').querySelector('.leeg');if(lg)lg.textContent='Nog geen berichten.';$('dcx').hidden=S.dc;$('dcb').hidden=!S.dt;$('dct').textContent=S.dt?'De Discord-chat is nu niet verbonden.':'De Discord-chat staat nog niet ingesteld op je MacBook. Open daar de privélink met de botcode.';const b=S.mode==='boss';$('boss').hidden=!b;$('tel').hidden=b;
- if(b){const c=S.rows[S.cur];$('n').textContent=c[1];$('bn').textContent=c[0]+', '+S.rows.reduce((a,x)=>a+x[1],0)+' totaal';$('beat').textContent=c[2]?'Toch niet verslagen':'Verslagen';opts($('bs'),S.rows.map((x,k)=>[k,(x[2]?'✓ ':'')+x[0]+(x[1]?` (${x[1]})`:'')]),S.cur)}
+ if(b){const c=S.rows[S.cur];$('n').textContent=c[1];$('bn').textContent=c[0]+', '+S.rows.reduce((a,x)=>a+x[1],0)+' totaal';$('beat').textContent=c[2]?'Niet verslagen':'Verslagen';opts($('bs'),S.rows.map((x,k)=>[k,(x[2]?'✓ ':'')+x[0]+(x[1]?` (${x[1]})`:'')]),S.cur)}
  else $('tel').replaceChildren(...S.rows.map((x,k)=>rij(x[1],x[0],'+1',d=>({tel:[k,d]}))));
  document.querySelectorAll('[data-a]').forEach(x=>{const m={game:'game',cam:'cam',pause:'break',end:'end',muz:'muz'}[x.dataset.a];if(m)x.setAttribute('aria-pressed',S.scene===m)});
  $('camoff').textContent=S.camOff?'Camera aanzetten':'Camera uitzetten';$('camoff').setAttribute('aria-pressed',S.camOff);$('mute').textContent=S.muted?'Geluid aanzetten':'Geluid uitzetten';$('mute').setAttribute('aria-pressed',S.muted);
