@@ -52,7 +52,7 @@ try{put(JSON.parse(localStorage.getItem(K))||{})}catch{}
 $('f').oninput=()=>{try{localStorage.setItem(K,JSON.stringify(get()))}catch{}};
 function tekst(){const d=get();
  if(!d.a.some(Boolean)&&!d.bad.trim()&&!d.idea.trim()){$('st').textContent='Vul eerst iets in.';return''}
- const t=['**Feedback Jasper.tv**',...A.map(a=>[a,Q.filter((_,i)=>d.a[i]===a)]).filter(x=>x[1].length).map(([a,l])=>`**${a}:** ${l.join(', ')}`),d.bad.trim()&&`**Ging mis:** ${d.bad.trim()}`,d.idea.trim()&&`**Wens:** ${d.idea.trim()}`,'`'+navigator.userAgent+'`'].filter(Boolean).join('\n');
+ const t=['**Feedback Jasper.tv**',...A.map(a=>[a,Q.filter((_,i)=>d.a[i]===a)]).filter(x=>x[1].length).map(([a,l])=>`**${a}:** ${l.join(', ')}`),d.bad.trim()&&`**Ging mis:** ${d.bad.trim()}`,d.idea.trim()&&`**Wens:** ${d.idea.trim()}`,'`'+navigator.userAgent.replace(/^.*(Chrome\/\d+).*$/,'$1')+' '+(localStorage.getItem('jaspertv.staat')||'').replace(/[`"{}]/g,'').slice(0,220)+'`'].filter(Boolean).join('\n');
  return t}
 async function kopie(){const t=tekst();if(!t)return;$('out').value=t;try{await navigator.clipboard.writeText(t);$('out').hidden=true;$('st').textContent='Gekopieerd. Plak het nu in een privébericht aan Jelle op Discord.'}catch{$('out').hidden=false;$('out').select();$('st').textContent='Kopieer de tekst hieronder zelf.'}}
 /* versturen: de webhook staat niet in de code, maar komt uit de link die Jelle stuurt */
