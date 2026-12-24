@@ -142,6 +142,7 @@ body.regie .scenes{grid-template-columns:repeat(6,1fr);margin:0}body.regie .scen
 .item{--rk:color-mix(in srgb,var(--gold) calc(var(--rand,1)*100%),transparent)}
 body.regie aside>.note,aside .kopnoot{display:none}.sg button{white-space:normal!important;line-height:1.2}
 body.regie aside>.row{margin-top:8px}.wie{max-height:170px;overflow-y:auto;border:1px solid var(--line);border-radius:4px;padding:2px 10px 8px;margin-top:6px}.wie label.ck{margin-top:6px}
+.sg button{position:relative}.sg button i{position:absolute;right:3px;top:1px;font:600 10px var(--ui);color:var(--ember)}.wijzig button{cursor:grab;border-style:dashed}.wijzig button.pak{border-color:var(--gold);color:var(--gold)}.wijzig button.over{background:#4640b0}
 </style>
 </head>
 <body>
@@ -207,16 +208,17 @@ body.regie aside>.row{margin-top:8px}.wie{max-height:170px;overflow-y:auto;borde
 </section>
 
 <section><h2>Soundboard en effecten</h2>
-<p class="note" style="margin:0 0 8px">Bij de eerste tien en bij Gewonnen gebeurt er ook iets op het scherm.</p>
+<p class="note" style="margin:0 0 8px">Bij de knoppen met een plaatje gebeurt er ook iets op het scherm.</p>
 <div id="snds" class="sg"></div>
-<div class="row"><button id="s-stop">Stop en opruimen</button></div>
+<div id="s-pijl" hidden><p class="note">Sleep een knop naar zijn nieuwe plek, of klik erop en gebruik de pijlen.</p><div class="row"><button id="s-l" aria-label="Naar voren">←</button><button id="s-r" aria-label="Naar achteren">→</button><button id="s-0">Beginvolgorde</button></div></div>
+<div class="row"><button id="s-stop">Stop en opruimen</button><button id="s-vlg">Volgorde aanpassen</button></div>
 <details><summary>Eigen geluiden en instellingen</summary>
 <label>Volume<input type="range" id="sv" min="0" max="1.5" step=".05"></label>
 <div class="row"><button id="s-add">Eigen geluid toevoegen</button></div><input type="file" id="s-file" accept="audio/*" multiple hidden>
 <div class="row"><label style="margin:0">Bij een death<select id="s-d"></select></label><label style="margin:0">Bij boss verslagen<select id="s-w"></select></label></div>
 <label>Muziek bij Firebomb<select id="s-f"></select></label><p class="note">Voeg het liedje zelf toe als eigen geluid. Hieronder kies je vanaf welke seconde en hoe lang het speelt.</p>
 <label class="ck"><input type="checkbox" id="s-eq">Zelfde volume als de game</label>
-<div id="s-own"></div><p class="status" id="sstat" role="status">Shift + 1 tot en met 9 speelt de eerste negen.</p>
+<div id="s-own"></div><p class="status" id="sstat" role="status">Het cijfer op de knop is de toets op je numerieke toetsenblok. Shift + 1 tot en met 9 kan ook.</p>
 </details>
 <h2 style="margin-top:16px">Emotes op het scherm</h2><div id="emos" class="sg" style="grid-template-columns:repeat(8,1fr)"></div></section>
 
@@ -333,10 +335,10 @@ body.regie aside>.row{margin-top:8px}.wie{max-height:170px;overflow-y:auto;borde
 </section>
 </aside>
 
-<script src="qrcode.js?v=20261224182042"></script><script src="koppeling.js?v=20261224182042"></script>
+<script src="qrcode.js?v=20261224182438"></script><script src="koppeling.js?v=20261224182438"></script>
 <script>
 "use strict";
-const VERSIE="20261224182042";
+const VERSIE="20261224182438";
 const $=id=>document.getElementById(id), KEY='jaspertv.state', TKEY='jaspertv.token';
 const BOSSES=['Onderweg','Iudex Gundyr','Vordt of the Boreal Valley','Curse-Rotted Greatwood','Crystal Sage','Abyss Watchers','Deacons of the Deep','High Lord Wolnir','Old Demon King','Pontiff Sulyvahn','Aldrich, Devourer of Gods','Yhorm the Giant','Dancer of the Boreal Valley','Dragonslayer Armour','Oceiros, the Consumed King','Champion Gundyr','Ancient Wyvern','Nameless King','Lothric, Younger Prince','Soul of Cinder',"Champion's Gravetender",'Sister Friede','Demon Prince','Halflight, Spear of the Church','Darkeater Midir','Slave Knight Gael'];
 const layout=()=>[
@@ -520,7 +522,8 @@ addEventListener('beforeunload',e=>{if(R0)e.preventDefault()});
 
 /* soundboard: ingebouwde geluiden worden ter plekke gemaakt, eigen geluiden staan in de browser */
 const SND={eend:'🦆 Eend',boem:'💥 Ontploffing',vuurwerk:'🎆 Vuurwerk',taart:'🥧 Taart',spook:'👻 Spoken',ufo:'🛸 Ufo',politie:'🚓 Politie',schot:'🔫 Zwaar schot',dreun:'😳 Dreun',vuurbom:'🔥 Firebomb',toeter:'Toeter',grap:'Ba dum tss',applaus:'Applaus',triest:'Trieste trombone',winst:'🎊 Gewonnen',roffel:'Tromgeroffel',bel:'Bel',arre:'Arrenbellen',laser:'Laser'},EMS=['🔥','💀','😂','❤️','👏','🎉','😱','🎄'];
-const sndList=()=>[...Object.entries(SND),...S.snd.own.map(o=>[o.id,o.n])];const sBuf=new Map();
+const sndList=()=>{const A=[...Object.entries(SND),...S.snd.own.map(o=>[o.id,o.n])],v=S.snd.vlg||[],p=k=>{const i=v.indexOf(k);return i<0?1e3:i};return A.map((x,i)=>[x,p(x[0]),i]).sort((a,b)=>a[1]-b[1]||a[2]-b[2]).map(x=>x[0])};
+let sWijzig=false,sPak='';function sZet(k,i){const L=sndList().map(x=>x[0]),a=L.indexOf(k);if(a<0)return;L.splice(a,1);L.splice(Math.max(0,Math.min(L.length,i)),0,k);S.snd.vlg=L;drawSnd();save()}const sBuf=new Map();
 function maak(k,A,uit){let out=uit;const n=A.currentTime+.03,T=(ty,f0,f1,t,d,g,lp)=>{const o=A.createOscillator(),v=A.createGain();o.type=ty;o.frequency.setValueAtTime(f0,n+t);o.frequency.exponentialRampToValueAtTime(f1,n+t+d);v.gain.setValueAtTime(.0001,n+t);v.gain.linearRampToValueAtTime(g,n+t+.012);v.gain.setValueAtTime(g,n+t+d*.55);v.gain.exponentialRampToValueAtTime(.0001,n+t+d);if(lp){const q=A.createBiquadFilter();q.type='lowpass';q.frequency.value=lp;o.connect(q);q.connect(v)}else o.connect(v);v.connect(out);o.start(n+t);o.stop(n+t+d+.05);return o};
  const B=A.createBuffer(1,A.sampleRate,A.sampleRate),bd=B.getChannelData(0);for(let i=0;i<bd.length;i++)bd[i]=Math.random()*2-1;
  const R=(t,d,g,ty,f)=>{const b=A.createBufferSource(),q=A.createBiquadFilter(),v=A.createGain();b.buffer=B;b.loop=true;q.type=ty;q.frequency.value=f;v.gain.setValueAtTime(g,n+t);v.gain.exponentialRampToValueAtTime(.0001,n+t+d);b.connect(q);q.connect(v);v.connect(out);b.start(n+t,Math.random()*.9);b.stop(n+t+d+.02)};
@@ -553,9 +556,10 @@ async function speel(k){if(k!=='kill'&&!sndList().some(x=>x[0]===k))return;if(re
  if(SMP[k]&&!S.snd.own.some(o=>o.id===k))try{const q=ac.createBufferSource(),w=ac.createGain();q.buffer=await klank(k);w.gain.value=SMP[k];q.connect(w);w.connect(g);q.start();return}catch{}
  if(SND[k]||k==='kill')return maak(k,ac,g);let b=sBuf.get(k);if(!b){const f=await idb('readonly',s=>s.get(k));if(!f)return say('sstat','Dit geluid staat niet op deze computer.','bad');b=await ac.decodeAudioData(await f.arrayBuffer());sBuf.set(k,b)}const q=ac.createBufferSource();q.buffer=b;q.connect(g);const o=S.snd.own.find(x=>x.id===k)||{},van=Math.min(o.van||0,Math.max(0,b.duration-.1)),du=o.duur?Math.min(o.duur,b.duration-van):0;if(du){g.gain.setValueAtTime(vol,ac.currentTime+Math.max(0,du-.35));g.gain.linearRampToValueAtTime(0,ac.currentTime+du)}q.start(0,van,du||undefined)}catch{say('sstat','Dit geluid kan niet worden afgespeeld.','bad')}}
 const stil=()=>{if(regie)return tell({stil:1});ruimOp();tell({leeg:1});(speel.aan||[]).forEach(g=>g.disconnect());speel.aan=[]};
-function drawSnd(){const L=sndList();$('snds').replaceChildren(...L.map(([k,n],i)=>{const b=el('button','',n);b.title=n+(i<9?` (Shift + ${i+1})`:'');b.onclick=()=>speel(k);return b}));$('sv').value=S.snd.v;$('s-eq').checked=!!S.snd.eq;$('sv').disabled=!!S.snd.eq;for(const[i,k]of[['s-d','d'],['s-w','w'],['s-f','f']]){$(i).replaceChildren(...[['',k==='f'?'Standaard':'Geen'],...(k==='f'?S.snd.own.map(o=>[o.id,o.n]):L)].map(([a,n])=>{const o=el('option','',n);o.value=a;return o}));$(i).value=S.snd[k]}
+function drawSnd(){const L=sndList();$('snds').classList.toggle('wijzig',sWijzig);$('s-vlg').textContent=sWijzig?'Klaar':'Volgorde aanpassen';$('s-pijl').hidden=!sWijzig;$('snds').replaceChildren(...L.map(([k,n],i)=>{const b=el('button','',n);if(i<10){const c=el('i','',(i+1)%10);b.append(c)}b.title=n+(i<10?` (numeriek ${(i+1)%10}${i<9?` of Shift + ${i+1}`:''})`:'');b.draggable=sWijzig;b.classList.toggle('pak',sWijzig&&sPak===k);
+ b.onclick=()=>{if(!sWijzig)return speel(k);sPak=sPak===k?'':k;drawSnd()};b.ondragstart=e=>{sPak=k;e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',k)};b.ondragover=e=>{if(sWijzig){e.preventDefault();b.classList.add('over')}};b.ondragleave=()=>b.classList.remove('over');b.ondrop=e=>{if(!sWijzig)return;e.preventDefault();e.stopPropagation();sZet(sPak,i)};return b}));$('sv').value=S.snd.v;$('s-eq').checked=!!S.snd.eq;$('sv').disabled=!!S.snd.eq;for(const[i,k]of[['s-d','d'],['s-w','w'],['s-f','f']]){$(i).replaceChildren(...[['',k==='f'?'Standaard':'Geen'],...(k==='f'?S.snd.own.map(o=>[o.id,o.n]):L)].map(([a,n])=>{const o=el('option','',n);o.value=a;return o}));$(i).value=S.snd[k]}
  $('s-own').replaceChildren(...S.snd.own.map(o=>{const d=el('div','grow'),x=el('button','','✕');d.style.gridTemplateColumns='minmax(0,1fr) 62px 62px auto';const nu=(k,a,m)=>{const q=el('input');q.type='number';q.min=0;q.max=m;q.step=k==='van'?.5:1;q.value=o[k]||0;q.title=a;q.style.margin=0;q.setAttribute('aria-label',a+' van '+o.n);q.onchange=()=>{o[k]=Math.max(0,Math.min(m,+q.value||0));save()};return q};x.setAttribute('aria-label',o.n+' verwijderen');x.onclick=()=>{S.snd.own=S.snd.own.filter(y=>y.id!==o.id);for(const k of['d','w','f'])if(S.snd[k]===o.id)S.snd[k]='';idb('readwrite',s=>s.delete(o.id));sBuf.delete(o.id);drawSnd();save()};d.append(el('span','',o.n),nu('van','Vanaf seconde',3600),nu('duur','Seconden, 0 is helemaal',600),x);return d}));if(S.snd.own.length){const h=el('div','grow');h.style.gridTemplateColumns='minmax(0,1fr) 62px 62px 34px';h.append(el('small','','Eigen geluid'),el('small','','Vanaf'),el('small','','Duur'));$('s-own').prepend(h)}}
-$('sv').oninput=e=>{S.snd.v=+e.target.value;save()};$('s-d').onchange=e=>{S.snd.d=e.target.value;save()};$('s-w').onchange=e=>{S.snd.w=e.target.value;save()};$('s-f').onchange=e=>{S.snd.f=e.target.value;save()};$('s-eq').onchange=e=>{S.snd.eq=e.target.checked;$('sv').disabled=S.snd.eq;save()};$('s-stop').onclick=stil;$('s-add').onclick=()=>$('s-file').click();
+$('sv').oninput=e=>{S.snd.v=+e.target.value;save()};$('s-d').onchange=e=>{S.snd.d=e.target.value;save()};$('s-w').onchange=e=>{S.snd.w=e.target.value;save()};$('s-f').onchange=e=>{S.snd.f=e.target.value;save()};$('s-eq').onchange=e=>{S.snd.eq=e.target.checked;$('sv').disabled=S.snd.eq;save()};$('s-vlg').onclick=()=>{sWijzig=!sWijzig;sPak='';drawSnd()};const sSchuif=d=>{const i=sndList().findIndex(x=>x[0]===sPak);if(i>=0)sZet(sPak,i+d)};$('s-l').onclick=()=>sSchuif(-1);$('s-r').onclick=()=>sSchuif(1);$('s-0').onclick=()=>{delete S.snd.vlg;sPak='';drawSnd();save()};$('s-stop').onclick=stil;$('s-add').onclick=()=>$('s-file').click();
 $('s-file').onchange=async e=>{const F=[...e.target.files];e.target.value='';for(const f of F){if(S.snd.own.length>=24){say('sstat','Er passen 24 eigen geluiden in.','bad');break}if(!f.type.startsWith('audio/')||f.size>8e6){say('sstat',f.name+' is geen geluid of groter dan 8 MB.','bad');continue}const id=uid();await idb('readwrite',s=>s.put(f,id));S.snd.own.push({id,n:f.name.replace(/\.\w+$/,'').slice(0,30)});say('sstat',f.name+' is toegevoegd.'+(f.size>6e5?' Hij speelt 8 seconden; dat pas je hieronder aan.':''),'ok');if(f.size>6e5)S.snd.own.at(-1).duur=8}drawSnd();save()};
 /* effecten op het scherm: eenden, ontploffingen, vuurwerk, taart, spoken en een ufo. Geen felle flitsen over het hele beeld */
 const hc=$('show').getContext('2d'),GR=985;let Z=[],hT=0,hLast=0,schud=0,zoom=0;const ra=(a,b)=>a+Math.random()*(b-a),kies=l=>l[Math.random()*l.length|0];
@@ -749,7 +753,7 @@ function setKey(e){e.preventDefault();e.stopPropagation();const k=norm(e);if(k==
  S.keys[rec]=[k];say('kstat',`${nice(k)} is nu "${aName(rec)}".`+(from?` Dat was "${from}".`:''),'ok');rec=null;document.activeElement?.blur();drawKeys();extras();save()}
 addEventListener('keydown',e=>{if(asleep)return;const t=e.target;if(rec)return setKey(e);
  if(e.repeat||e.metaKey||e.ctrlKey||e.altKey||/^(TEXTAREA|SELECT)$/.test(t.tagName)||(t.tagName==='INPUT'&&t.type!=='checkbox'))return;
- if(e.shiftKey&&/^Digit[1-9]$/.test(e.code)){e.preventDefault();const q=sndList()[e.code[5]-1];if(q)speel(q[0]);return}
+ if(/^Numpad\d$/.test(e.code)||(e.shiftKey&&/^Digit[1-9]$/.test(e.code))){e.preventDefault();const q=sndList()[(+e.code.slice(-1)+9)%10];if(q)speel(q[0]);return}
  const k=norm(e),a=Object.keys(ACT).find(a=>keysOf(a).includes(k));if(a){e.preventDefault();ACT[a][1]()}});
 document.querySelectorAll('aside select').forEach(s=>s.addEventListener('change',()=>s.blur()));
 
