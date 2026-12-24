@@ -47,7 +47,8 @@ video{width:100%;height:100%;display:block;pointer-events:none}
 .msg.gone{opacity:0}
 .msg>img{width:1.9em;height:1.9em;border-radius:50%}
 .msg b{color:var(--gold);font-weight:600;display:block;font-size:.8em}
-.msg span{overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+.msg.past{display:none}.smal .msg{grid-template-columns:1.5em minmax(0,1fr);gap:.2em .4em;align-items:center}.smal .msg>div{display:contents}.smal .msg>img{width:1.5em;height:1.5em}.smal .msg b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.smal .msg span{grid-column:1/-1}
+.msg>div{min-width:0}.msg span{overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:var(--rg,40);-webkit-box-orient:vertical;overflow:hidden}
 .msg span img{height:1.35em;vertical-align:-.3em}
 aside{background:var(--panel);border-left:1px solid var(--line);overflow-y:auto;padding:16px 16px 40px}
 h1{font:600 30px/1 var(--serif);margin:0 0 14px;padding-bottom:12px;border-bottom:2px solid;border-image:linear-gradient(90deg,#ff62d2,#8d5bff,#4fe3ff) 1}
@@ -497,10 +498,10 @@ body.live #ontwerp{display:none}
 </section>
 </aside>
 
-<script src="achtergronden.js?v=20261224230503"></script><script src="achtergronden2.js?v=20261224230503"></script><script src="ontwikkelaar.js?v=20261224230503"></script><script src="clips.js?v=20261224230503"></script><script src="verzoek.js?v=20261224230503"></script><script src="themabalk.js?v=20261224230503"></script><script src="qrcode.js?v=20261224230503"></script><script src="koppeling.js?v=20261224230503"></script>
+<script src="achtergronden.js?v=20261224232151"></script><script src="achtergronden2.js?v=20261224232151"></script><script src="ontwikkelaar.js?v=20261224232151"></script><script src="clips.js?v=20261224232151"></script><script src="verzoek.js?v=20261224232151"></script><script src="themabalk.js?v=20261224232151"></script><script src="qrcode.js?v=20261224232151"></script><script src="koppeling.js?v=20261224232151"></script>
 <script>
 "use strict";
-const VERSIE="20261224230503";
+const VERSIE="20261224232151";
 /* in de kijkpagina tekent deze pagina alleen na: niets opslaan, niets bedienen */
 const KIJK=location.hash==='#kijk'&&window.parent!==window;
 const localStorage=KIJK?{getItem:()=>null,setItem(){},removeItem(){}}:(()=>{try{return window.localStorage}catch{return{getItem:()=>null,setItem(){},removeItem(){}}}})();
@@ -949,7 +950,7 @@ function refresh(){const v=(i,x,p='value')=>{const e=$(i);if(e!==document.active
  v('scr-on',S.scrOn,'checked');v('mirror',S.mirror,'checked');v('ratio',S.ratio!==false,'checked');v('b-t',pzTxt('t','pt'));v('b-s',pzTxt('s','ps'));v('b-m',S.brk.m);v('b-mute',S.brk.mute,'checked');v('x-emo',S.x.emo,'checked');v('x-ban',S.x.ban,'checked');v('x-cmd',S.x.cmd,'checked');v('x-dt',S.x.dt);v('x-pt',S.x.pt);v('x-tk',S.x.tk);v('tr',S.tr);v('ttl',S.ttl);v('cfs',S.cfs);v('chan',S.chan);v('s-mic',echt('mic')||'');v('s-mi',echt('mi')||'');v('v-mi',S.vol.mi??1);v('mono-mi',S.mono.mi!==false,'checked');v('mu-on',S.mu.on,'checked');v('mu-who',S.mu.who);v('e-t',S.endT);$('scrau').hidden=S.dev.game!==SCR}
 function apply(j){if(ontw){ontw.nieuw=j;return}if(j===lastSync)return;lastSync=j;const n=JSON.parse(j),od={...S.dev},oc=S.camOff;applying=true;
  try{S.games=n.games;into(S,n);for(const i of S.items)if(!nodes[i.id])make(i);for(const k in nodes)if(!S.items.some(i=>i.id===k)){nodes[k].remove();delete nodes[k];if(sel===k)select(null)}
-  for(const i of S.items)if(i.type==='text')nodes[i.id].querySelector('span').textContent=i.text;nodes.cam.classList.toggle('mirror',S.mirror);S.items.forEach(place);layers();gameList();deaths();goals();drawRecap();drawLog();style();drawKeys();extras();drawPoll();drawUi();drawSnd();lvUi();music();vzUi();clipUi();refresh()}finally{applying=false}
+  for(const i of S.items)if(i.type==='text')nodes[i.id].querySelector('span').textContent=i.text;nodes.cam.classList.toggle('mirror',S.mirror);S.items.forEach(place);layers();gameList();deaths();goals();drawRecap();drawLog();style();drawKeys();extras();drawPoll();drawUi();drawSnd();lvUi();music();vzUi();clipUi();refresh();chatPas()}finally{applying=false}
  for(const k of['game','cam'])if(od[k]!==S.dev[k]||(k==='cam'&&oc!==S.camOff))video(k);for(const k of['a1','a2','mi'])if(od[k]!==S.dev[k])audio(k);wireAll();pushState()}
 function goRegie(){if(regie)return;if(R0){R0.stop();toast('De opname in dit tabblad is gestopt en wordt gedownload. Start hem opnieuw vanuit het regiepaneel.')}flush();if(document.body.classList.contains('live'))live();drawMode(false);for(const k in au)au[k].s.getTracks().forEach(t=>{t.onended=null;if(k!=='scr')t.stop()});for(const k in au)delete au[k];ac?.close();ac=null;stop();remote?.close();remote=null;clearTimeout(syncT);syncT=0;regie=true;setTimeout(()=>tell({ik:WID}),50);recUi();document.body.classList.add('regie');vbUi();document.title='Jasper.tv regie';fit();$('rchat').replaceChildren(el('p','note','Nog geen berichten.'));bus.postMessage({hoi:1})}
 /* voorbeeld van het streamvenster; staat uit tot je erom vraagt en wordt dan pas geladen */
@@ -1079,13 +1080,16 @@ const box=()=>nodes.chat.querySelector('.msgs'),chans=new Map();
 const clean=(text,m)=>text.replace(/<@!?(\d+)>/g,(_,id)=>{const u=(m.mentions||[]).find(x=>x.id===id);return'@'+(u?u.global_name||u.username:'iemand')}).replace(/<#(\d+)>/g,(_,id)=>'#'+(chans.get(id)||'kanaal')).replace(/<@&\d+>/g,'@rol');
 function rich(span,text,m){emo(span,clean(text,m))}
 function emo(span,text){ let p=0;for(const x of text.matchAll(/<a?:(\w+):(\d+)>/g)){const gif=x[0][1]==='a';span.append(text.slice(p,x.index));const g=el('img');g.alt=':'+x[1]+':';g.src=`https://cdn.discordapp.com/emojis/${x[2]}.${gif?'gif':'webp'}?size=64`;span.append(g);p=x.index+x[0].length}span.append(text.slice(p))}
+/* alleen hele berichten tonen: wat niet past verdwijnt, en een te lang nieuwste bericht krijgt kleinere letters */
+function chatPas(){const b=box(),H=b.clientHeight,W=b.clientWidth;if(!H||!W)return;const L=[...b.children].filter(n=>n.classList.contains('msg')&&!n.classList.contains('gone')).reverse();b.classList.toggle('smal',W<13*S.cfs);let vol=0,om=false;
+ L.forEach((n,i)=>{n.classList.remove('past');n.style.fontSize='';n.style.removeProperty('--rg');if(om)return n.classList.add('past');if(!i){let f=S.cfs;const min=Math.max(15,S.cfs*.6);while(n.offsetHeight>H&&f>min){f=Math.max(min,f-1);n.style.fontSize=f+'px'}if(n.offsetHeight>H){const t=n.querySelector('span'),lh=f*1.3;n.style.setProperty('--rg',Math.max(1,Math.floor((H-(n.offsetHeight-t.offsetHeight))/lh)))}}vol+=n.offsetHeight+(i?10:0);if(vol>H+1&&i){n.classList.add('past');om=true}})}
 function show(m){const a=m.author,n=el('div','msg');n.dataset.id=m.id;let av;
  if(a.id==='0')av=el('span');else{av=el('img');av.alt='';av.src=a.avatar?`https://cdn.discordapp.com/avatars/${a.id}/${a.avatar}.webp?size=64`:`https://cdn.discordapp.com/embed/avatars/${Number((BigInt(a.id)>>22n)%6n)}.png`}
- const r=el('div'),s=el('span');r.append(el('b','',(m.member&&m.member.nick)||a.global_name||a.username),s);let t=(m.content||'').slice(0,400);if(m.attachments?.length||m.sticker_items?.length)t+=(t?' ':'')+'[afbeelding]';if(!t)return;rich(s,t,m);emotes(m.content||'');if(m.id!=='t')toPhone({id:m.id,n:r.firstChild.textContent,t:clean(t,m)});
- n.append(av,r);box().append(n);while(box().children.length>12)box().firstChild.remove();if(S.ttl>0)setTimeout(()=>{n.classList.add('gone');setTimeout(()=>n.remove(),700)},S.ttl*1000)}
+ const r=el('div'),s=el('span');r.append(el('b','',(m.member&&m.member.nick)||a.global_name||a.username),s);let t=[...(m.content||'')];t=t.length>400?t.slice(0,400).join('')+'…':t.join('');if(m.attachments?.length||m.sticker_items?.length)t+=(t?' ':'')+'[afbeelding]';if(!t)return;rich(s,t,m);emotes(m.content||'');if(m.id!=='t')toPhone({id:m.id,n:r.firstChild.textContent,t:clean(t,m)});
+ n.append(av,r);box().append(n);while(box().children.length>12)box().firstChild.remove();chatPas();if(S.ttl>0)setTimeout(()=>{n.classList.add('gone');setTimeout(()=>{n.remove();chatPas()},700)},S.ttl*1000)}
 $('testmsg').onclick=()=>show({id:'t',author:{id:'0',username:'Testbericht'},content:'Zo ziet een bericht uit Discord eruit 🔥💀'});
 $('ttl').value=S.ttl;$('ttl').onchange=e=>{S.ttl=Math.max(0,+e.target.value||0);save()};
-$('cfs').value=S.cfs;$('cfs').onchange=e=>{S.cfs=Math.max(14,Math.min(80,+e.target.value||28));e.target.value=S.cfs;place(S.items.find(i=>i.id==='chat'));save()};
+$('cfs').value=S.cfs;$('cfs').onchange=e=>{S.cfs=Math.max(14,Math.min(80,+e.target.value||28));e.target.value=S.cfs;place(S.items.find(i=>i.id==='chat'));chatPas();save()};
 $('chan').onchange=e=>{S.chan=e.target.value;save();chatState()};
 function chanList(){const s=$('chan');s.replaceChildren(...[...chans].map(([id,n])=>{const o=el('option','','#'+n);o.value=id;return o}));if(!chans.has(S.chan))S.chan=[...chans].find(([,n])=>/^jasper-?tv$/.test(n))?.[0]||'';s.value=S.chan;save();chatState();tell({chans:[...chans]})}
 const chatState=()=>{if(!regie){dcOk=!!(ws&&S.chan);pushState()}return S.chan?say('dstat','Verbonden met #'+chans.get(S.chan)+'.','ok'):say('dstat',chans.size?'Verbonden. Kies nog een kanaal.':'Verbonden, maar de bot zit nog niet in een server.','bad')};
@@ -1556,6 +1560,7 @@ if(KIJK){const MAG=['st','ban','dr','tr','emo','vis','leeg','msg','weg','votes',
  self.kijkApi={m(o){const q={};for(const k of MAG)if(k in o)q[k]=o[k];if(q.st&&typeof q.st!=='string')delete q.st;try{bus.onmessage({data:q})}catch(e){console.warn(e)}},
   beeld(k,t){const n=nodes[k],v=n.querySelector('video');if(!t){n.classList.remove('on');v.srcObject=null;return}if(v.srcObject?.getVideoTracks()[0]!==t){v.srcObject=new MediaStream([t]);v.play().catch(()=>{})}n.classList.add('on')},
   img(k,b){kPak(k);kImg.get(k).ok(b)}};parent.kKlaar?.()}
+new ResizeObserver(chatPas).observe(box());
 if(!KIJK){clipStart();vzStart();thStart()}
 if(!KIJK)setTimeout(remoteOn,isBig?0:400);
 setTimeout(()=>{try{if(isBig&&sessionStorage.getItem('jaspertv.kijkaan'))kStart()}catch{}},1200);
