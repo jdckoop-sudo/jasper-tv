@@ -123,7 +123,10 @@ details{margin-top:10px}summary{cursor:pointer;color:var(--gold)}
 
 <section style="margin-top:16px"><h2>Beeld</h2>
 <button id="perm">Camera en geluid toestaan</button>
-<label>Game (capture card)<select id="s-game"></select></label>
+<label>Beeld of scherm<select id="s-game"></select></label>
+<div class="row"><button id="pickscr">Scherm of app kiezen</button></div>
+<div id="scrau" hidden><label class="ck"><input type="checkbox" id="scr-on">Geluid van het scherm of de app meesturen</label><input type="range" id="v-scr" min="0" max="1.5" step=".01" aria-label="Volume van scherm of app"><div class="meter"><i id="m-scr"></i></div></div>
+<p class="note">Kies een capture card in de lijst, of deel een heel scherm, een venster of een tabblad met de knop.</p>
 <label>Webcam<select id="s-cam"></select></label>
 <label class="ck"><input type="checkbox" id="mirror">Webcam spiegelen</label>
 <p class="status" id="vstat" role="status">Nog geen beeld gekozen.</p>
@@ -171,6 +174,7 @@ details{margin-top:10px}summary{cursor:pointer;color:var(--gold)}
 <label>Kanaal<select id="chan"><option value="">Verbind eerst</option></select></label>
 <div class="row"><label style="margin:0">Zichtbaar (sec.)<input type="number" id="ttl" min="0" max="3600"></label><label style="margin:0">Lettergrootte<input type="number" id="cfs" min="14" max="80"></label></div>
 <p class="note">0 seconden laat berichten staan.</p>
+<details><summary>Code voor iemand anders klaarzetten</summary><p class="note">Vul de botcode in en maak een privélink. Wie hem opent, heeft de code meteen ingevuld en wordt verbonden. De link is net zo geheim als de code: stuur hem alleen in een privébericht.</p><div class="row"><button id="tlink">Privélink kopiëren</button></div></details>
 <details><summary>Hoe kom ik aan een botcode?</summary><ol class="note" style="padding-left:18px"><li>Ga naar discord.com/developers/applications en maak een New Application.</li><li>Zet bij Bot "Message Content Intent" aan.</li><li>Kies bij OAuth2 onder Scopes "bot" en bij rechten "View Channels". Open de link die verschijnt en voeg de bot toe aan de server.</li><li>Klik bij Bot op Reset Token en plak de code hierboven. Deel hem met niemand.</li></ol></details>
 <p class="status" id="dstat" role="status">Niet verbonden.</p>
 </section>
@@ -180,7 +184,7 @@ details{margin-top:10px}summary{cursor:pointer;color:var(--gold)}
 <label>Aftellen in minuten (0 = uit)<input type="number" id="b-m" min="0" max="180"></label>
 <div class="row"><button id="b-bg">Achtergrond kiezen</button><button id="b-no">Achtergrond weg</button></div>
 <input type="file" id="b-file" accept="image/*" hidden>
-<label class="ck"><input type="checkbox" id="b-mute">Geluid 1 uit tijdens de pauze</label></section>
+<label class="ck"><input type="checkbox" id="b-mute">Geluid 1 en schermgeluid uit tijdens de pauze</label></section>
 
 <section><h2>Stijl</h2>
 <label>Thema<select id="theme"></select></label>
@@ -250,7 +254,7 @@ const THEMES={golf:['Neongolven','#ff62d2','#4fe3ff','sans'],as:['As en goud','#
 const FONTS={serif:'"Hoefler Text",Palatino,"Palatino Linotype",Georgia,serif',sans:'"Avenir Next",Avenir,system-ui,sans-serif',mono:'"American Typewriter","Courier New",monospace',hand:'"Bradley Hand","Segoe Print","Comic Sans MS",cursive'};
 const T=(n,b='')=>({n,d:0,done:false,b});
 const presets=()=>({ds3:{n:'Dark Souls III',mode:'boss',bosses:BOSSES.map(n=>T(n)),cur:1},gta:{n:'GTA',mode:'tel',bosses:[T('Deaths','*')],cur:0},rl:{n:'Rocket League',mode:'tel',bosses:[T('Gewonnen','GEWONNEN'),T('Verloren','VERLOREN'),T('Doelpunten','DOELPUNT')],cur:0}});
-const fresh=()=>({items:layout(),bosses:BOSSES.map(n=>({n,d:0,done:false})),cur:1,dev:{},lab:{},vol:{a1:1,a2:1},mono:{},mirror:false,ttl:30,cfs:28,chan:'',over:overs(),scene:'game',camOff:false,muted:false,brk:{t:'Even pauze',s:'Zo terug',m:5,mute:true,end:0},v:2,style:{th:'golf',c1:'#ff62d2',c2:'#4fe3ff',f:'sans',b:.75,w:true},x:{emo:true,ban:true,dt:'JASPER IS DOOD',tk:'Welkom bij Jasper.tv! Praat mee in #jasper-tv op Discord'},tm:{ms:0,at:0},poll:null,keys:{},game:'ds3',mode:'boss',gname:'Dark Souls III',games:presets(),mu:{on:false,who:''},goals:[],log:[],ses:null,endT:'Dat was de stream'});
+const fresh=()=>({items:layout(),bosses:BOSSES.map(n=>({n,d:0,done:false})),cur:1,dev:{},lab:{},scrOn:true,vol:{a1:1,a2:1,scr:1},mono:{},mirror:false,ttl:30,cfs:28,chan:'',over:overs(),scene:'game',camOff:false,muted:false,brk:{t:'Even pauze',s:'Zo terug',m:5,mute:true,end:0},v:2,style:{th:'golf',c1:'#ff62d2',c2:'#4fe3ff',f:'sans',b:.75,w:true},x:{emo:true,ban:true,dt:'JASPER IS DOOD',tk:'Welkom bij Jasper.tv! Praat mee in #jasper-tv op Discord'},tm:{ms:0,at:0},poll:null,keys:{},game:'ds3',mode:'boss',gname:'Dark Souls III',games:presets(),mu:{on:false,who:''},goals:[],log:[],ses:null,endT:'Dat was de stream'});
 function merge(o){const f=fresh(),n={...f,...o};for(const k of['mu','keys','dev','lab','vol','mono','brk','style','x','tm'])n[k]={...f[k],...(o[k]||{})};n.games={...f.games,...(o.games||{})};n.over={};for(const k in f.over)n.over[k]={...f.over[k],...((o.over||{})[k]||{})};
  if(!(o.v>=2)){n.v=2;if(n.style.th==='as')n.style=f.style}
  layout().forEach((d,k)=>{if(!n.items.some(i=>i.id===d.id))n.items.splice(k,0,d)});if(!o.over?.end)n.items.forEach(i=>{if(i.type==='image'||i.type==='text')n.over.end[i.id]={off:true}});return n}
@@ -273,14 +277,14 @@ const idb=async(mode,f)=>{const d=await db;if(!d)return;return new Promise(r=>{c
 const stage=$('stage'),nodes={};let scale=1,sel=null;
 function fit(){const m=$('main');scale=Math.min(m.clientWidth/1920,m.clientHeight/1080);stage.style.transform=`translate(${(m.clientWidth-1920*scale)/2}px,${(m.clientHeight-1080*scale)/2}px) scale(${scale})`}
 new ResizeObserver(fit).observe($('main'));
-const NAMES={game:'Game',cam:'Webcam',deaths:'Teller',chat:'Discord-chat',image:'Plaatje',pause:'Pauzescherm',recap:'Overzicht',music:'Spotify-nummer',goals:'Doelen',ticker:'Lichtkrant',timer:'Speeltijd',poll:'Poll'};
+const NAMES={game:'Beeld',cam:'Webcam',deaths:'Teller',chat:'Discord-chat',image:'Plaatje',pause:'Pauzescherm',recap:'Overzicht',music:'Spotify-nummer',goals:'Doelen',ticker:'Lichtkrant',timer:'Speeltijd',poll:'Poll'};
 const label=i=>i.type==='text'?'Tekst: '+i.text.split('\n')[0]:i.name||NAMES[i.type];
 const P=i=>S.scene==='game'?i:{...i,...((S.over[S.scene]||{})[i.id]||{})};
 const W=i=>S.scene==='game'?i:((S.over[S.scene]??={})[i.id]??={});
 function place(it){const n=nodes[it.id],i=P(it),k=S.items.indexOf(it);n.style.cssText=`opacity:${i.op??1};${i.type==='chat'?`--fs:${S.cfs}px;`:''}`+`left:${i.x}px;top:${i.y}px;z-index:${i.z??k*10};`+(i.type==='text'?`font-size:${i.h}px;color:${i.color}`:`width:${i.w}px;height:${i.h}px`);n.classList.toggle('off',!!i.off||(i.type==='poll'&&!S.poll)||(i.type==='cam'&&S.camOff&&document.body.classList.contains('live')));n.classList.toggle('sel',sel===i.id)}
 function make(i){
  const n=nodes[i.id]=el('div','item '+i.type);
- if(i.type==='game'||i.type==='cam'){const v=el('video');v.muted=true;v.playsInline=true;v.autoplay=true;n.append(v,el('div','tag',i.type==='game'?'Kies je capture card bij Beeld':'Webcam'))}
+ if(i.type==='game'||i.type==='cam'){const v=el('video');v.muted=true;v.playsInline=true;v.autoplay=true;n.append(v,el('div','tag',i.type==='game'?'Kies je beeld of scherm bij Beeld':'Webcam'))}
  if(i.type==='deaths'){const d=el('div','dc'),r=el('div');r.append(el('div','nm'),el('div','tot'));d.append(el('b'),r);n.append(d,el('div','tc'))}
  if(i.type==='chat'){n.append(el('div','msgs'))}
  if(i.type==='image'){const g=el('img');g.alt='';n.append(g);idb('readonly',s=>s.get(i.id)).then(b=>{if(b)g.src=URL.createObjectURL(b)})}
@@ -402,34 +406,48 @@ document.querySelectorAll('aside select').forEach(s=>s.addEventListener('change'
 
 /* beeld en geluid */
 const pick=(k,s)=>{S.dev[k]=s.value;S.lab[k]=s.value?s.selectedOptions[0].text:'';save()};
-const streams={},md=navigator.mediaDevices,why=e=>({NotAllowedError:'Chrome of macOS geeft geen toestemming. Kijk bij Systeeminstellingen > Privacy en beveiliging.',NotReadableError:'Het apparaat is al in gebruik. Zet het uit in Discord en probeer opnieuw.',NotFoundError:'Apparaat niet gevonden. Zit de kabel er goed in?',OverconstrainedError:'Dit apparaat is niet meer aangesloten.'}[e.name]||'Lukt niet: '+(e.message||e.name));
+const SCR='@scherm',streams={},md=navigator.mediaDevices,why=e=>({NotAllowedError:'Chrome of macOS geeft geen toestemming. Kijk bij Systeeminstellingen > Privacy en beveiliging.',NotReadableError:'Het apparaat is al in gebruik. Zet het uit in Discord en probeer opnieuw.',NotFoundError:'Apparaat niet gevonden. Zit de kabel er goed in?',OverconstrainedError:'Dit apparaat is niet meer aangesloten.'}[e.name]||'Lukt niet: '+(e.message||e.name));
 async function devices(){if(!md)return say('vstat','Open deze pagina via https of als bestand in Chrome.','bad');
  const d=await md.enumerateDevices();for(const[k,kind]of[['game','videoinput'],['cam','videoinput'],['a1','audioinput'],['a2','audioinput']]){const s=$('s-'+k),none=el('option','','Geen');none.value='';
- const list=d.filter(x=>x.kind===kind&&x.deviceId);s.replaceChildren(none,...list.map((x,n)=>{const o=el('option','',x.label||'Apparaat '+(n+1));o.value=x.deviceId;return o}));
- if(S.dev[k]&&!list.some(x=>x.deviceId===S.dev[k])&&S.lab[k]){const x=list.find(x=>x.label===S.lab[k]);if(x){S.dev[k]=x.deviceId;save()}}
- if(S.dev[k]&&!list.some(x=>x.deviceId===S.dev[k])&&list.length){const o=el('option','','Niet aangesloten');o.value=S.dev[k];s.append(o)}
+ const list=d.filter(x=>x.kind===kind&&x.deviceId);s.replaceChildren(none,...(k==='game'&&md.getDisplayMedia?[Object.assign(el('option','','Scherm, app of tabblad'),{value:SCR})]:[]),...list.map((x,n)=>{const o=el('option','',x.label||'Apparaat '+(n+1));o.value=x.deviceId;return o}));
+ if(S.dev[k]&&S.dev[k]!==SCR&&!list.some(x=>x.deviceId===S.dev[k])&&S.lab[k]){const x=list.find(x=>x.label===S.lab[k]);if(x){S.dev[k]=x.deviceId;save()}}
+ if(S.dev[k]&&S.dev[k]!==SCR&&!list.some(x=>x.deviceId===S.dev[k])&&list.length){const o=el('option','','Niet aangesloten');o.value=S.dev[k];s.append(o)}
  s.value=S.dev[k]||''}
  return d.some(x=>x.label)}
 $('perm').onclick=async()=>{if(!md)return devices();let err;for(const c of[{video:true},{audio:true}])try{(await md.getUserMedia(c)).getTracks().forEach(t=>t.stop())}catch(e){err=e}
  await devices();err?say('vstat',why(err),'bad'):say('vstat','Toestemming gegeven. Kies nu je apparaten.','ok')};
 const seq={};
-async function video(k){const my=seq[k]=(seq[k]||0)+1;streams[k]?.getTracks().forEach(t=>t.stop());delete streams[k];const n=nodes[k],v=n.querySelector('video');v.srcObject=null;n.classList.remove('on');if(!S.dev[k]||(k==='cam'&&S.camOff))return;
+async function video(k){const my=seq[k]=(seq[k]||0)+1;streams[k]?.getTracks().forEach(t=>t.stop());delete streams[k];const n=nodes[k],v=n.querySelector('video');v.srcObject=null;n.classList.remove('on');if(k==='game'){audio('scr');$('scrau').hidden=true;n.querySelector('.tag').textContent=S.dev.game===SCR?'Klik op "Scherm of app kiezen"':'Kies je beeld of scherm bij Beeld'}if(!S.dev[k]||S.dev[k]===SCR||(k==='cam'&&S.camOff))return;
  try{const s=await md.getUserMedia({video:{deviceId:{exact:S.dev[k]},width:{ideal:k==='game'?1920:1280},height:{ideal:k==='game'?1080:720},frameRate:{ideal:k==='game'?60:30}}});
  if(seq[k]!==my){s.getTracks().forEach(t=>t.stop());return}
  streams[k]=s;v.srcObject=s;v.play().catch(()=>{});n.classList.add('on');const t=s.getVideoTracks()[0],q=t.getSettings();t.onended=()=>{n.classList.remove('on');say('vstat',NAMES[k]+' is weggevallen. Kies het apparaat opnieuw.','bad')};
  say('vstat',`${NAMES[k]}: ${q.width}×${q.height}, ${Math.round(q.frameRate||0)} beelden per seconde`,'ok')}catch(e){if(seq[k]===my)say('vstat',NAMES[k]+': '+why(e),'bad')}}
 let ac;const au={};
-async function audio(k){const my=seq[k]=(seq[k]||0)+1;if(au[k]){au[k].s.getTracks().forEach(t=>t.stop());au[k].src.disconnect();au[k].g.disconnect();delete au[k];$('m-'+k).style.transform='scaleX(0)'}if(!S.dev[k])return;
+function graph(k,s){ac??=new AudioContext({latencyHint:'interactive'});const src=ac.createMediaStreamSource(s),g=ac.createGain(),an=ac.createAnalyser();an.fftSize=1024;au[k]={s,src,g,an};wire(k);src.connect(g);g.connect(ac.destination);src.connect(an);ac.resume()}
+async function audio(k){const my=seq[k]=(seq[k]||0)+1;if(au[k]){au[k].s.getTracks().forEach(t=>t.stop());au[k].src.disconnect();au[k].g.disconnect();delete au[k];$('m-'+k).style.transform='scaleX(0)'}if(k==='scr'||!S.dev[k])return;
  try{const s=await md.getUserMedia({audio:{deviceId:{exact:S.dev[k]},echoCancellation:false,noiseSuppression:false,autoGainControl:false,channelCount:{ideal:2}}});
  if(seq[k]!==my){s.getTracks().forEach(t=>t.stop());return}
- ac??=new AudioContext({latencyHint:'interactive'});const src=ac.createMediaStreamSource(s),g=ac.createGain(),an=ac.createAnalyser();an.fftSize=1024;au[k]={s,src,g,an};wire(k);src.connect(g);g.connect(ac.destination);src.connect(an);ac.resume();
+ graph(k,s);
  s.getAudioTracks()[0].onended=()=>say('astat','Geluid is weggevallen. Kies het apparaat opnieuw.','bad');
  say('astat',ac.state==='running'?'Geluid loopt. Beweegt het balkje?':'Klik één keer op de pagina om het geluid te starten.','ok')}catch(e){if(seq[k]===my)say('astat',why(e),'bad')}}
 /* mono: links en rechts optellen, zodat één ingang van een geluidskaart aan beide kanten klinkt */
-function wire(k){const a=au[k];if(!a)return;a.g.channelCountMode='explicit';a.g.channelInterpretation='speakers';a.g.channelCount=S.mono[k]?1:2;a.g.gain.value=S.muted||(k==='a1'&&S.scene==='break'&&S.brk.mute)?0:S.vol[k]*(S.mono[k]?2:1)}
+function wire(k){const a=au[k];if(!a)return;a.g.channelCountMode='explicit';a.g.channelInterpretation='speakers';a.g.channelCount=S.mono[k]?1:2;a.g.gain.value=S.muted||(k==='scr'&&!S.scrOn)||(k!=='a2'&&S.scene==='break'&&S.brk.mute)?0:S.vol[k]*(S.mono[k]?2:1)}
 const buf=new Float32Array(1024);setInterval(()=>{for(const k in au){au[k].an.getFloatTimeDomainData(buf);let p=0;for(const x of buf)p=Math.max(p,Math.abs(x));$('m-'+k).style.transform=`scaleX(${Math.min(1,p)})`}},100);
 for(const e of['pointerdown','keydown'])addEventListener(e,()=>{if(ac&&ac.state!=='running')ac.resume().then(()=>say('astat','Geluid loopt. Beweegt het balkje?','ok'))});
-for(const k of['game','cam'])$('s-'+k).onchange=e=>{pick(k,e.target);video(k)};
+for(const k of['game','cam'])$('s-'+k).onchange=e=>{if(e.target.value===SCR)return share();pick(k,e.target);video(k)};
+/* scherm, venster of tabblad delen; Chrome toont zelf het keuzevenster */
+async function share(){let s;if(!md?.getDisplayMedia)return say('vstat','Deze browser kan geen scherm delen. Gebruik Chrome op een computer.','bad');
+ const own=!!md.getSupportedConstraints().restrictOwnAudio;
+ try{s=await md.getDisplayMedia({video:{frameRate:{ideal:60},width:{max:1920},height:{max:1080}},audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false,suppressLocalAudioPlayback:true,restrictOwnAudio:true},systemAudio:'include',windowAudio:'window',selfBrowserSurface:'exclude',surfaceSwitching:'include'})}
+ catch(e){$('s-game').value=S.dev.game||'';return say('vstat',e.name==='InvalidStateError'?'Klik op de knop "Scherm of app kiezen".':e.name==='NotAllowedError'?'Niets gekozen. Krijg je op een Mac geen keuze? Sta Chrome toe bij Systeeminstellingen > Privacy en beveiliging > Schermopname.':why(e),'bad')}
+ S.dev.game=SCR;S.lab.game='';$('s-game').value=SCR;save();await video('game');const n=nodes.game,v=n.querySelector('video'),t=s.getVideoTracks()[0];t.contentHint='motion';streams.game=s;v.srcObject=s;v.play().catch(()=>{});n.classList.add('on');
+ const kind=t.getSettings().displaySurface,nm={monitor:'Scherm',window:'Venster',browser:'Tabblad'}[kind]||'Scherm',a=s.getAudioTracks()[0],safe=kind!=='monitor'||own;
+ if(a&&safe){graph('scr',new MediaStream([a]));$('scrau').hidden=false}
+ t.onended=()=>{if(streams.game!==s)return;video('game');say('vstat','Het delen is gestopt.')};
+ say('vstat',nm+(a&&safe?' wordt gedeeld, met geluid.':' wordt gedeeld, zonder geluid. Vink in het keuzevenster geluid delen aan, als dat er staat.'),a&&safe?'ok':'')}
+$('pickscr').onclick=share;
+$('scr-on').checked=S.scrOn;$('scr-on').onchange=e=>{S.scrOn=e.target.checked;wire('scr');save()};
+$('v-scr').value=S.vol.scr;$('v-scr').oninput=e=>{S.vol.scr=+e.target.value;wire('scr');save()};
 for(const k of['a1','a2']){$('s-'+k).onchange=e=>{pick(k,e.target);audio(k)};$('v-'+k).value=S.vol[k];$('v-'+k).oninput=e=>{S.vol[k]=+e.target.value;wire(k);save()};$('mono-'+k).checked=!!S.mono[k];$('mono-'+k).onchange=e=>{S.mono[k]=e.target.checked;wire(k);save()}}
 $('mirror').onchange=e=>{S.mirror=e.target.checked;nodes.cam.classList.toggle('mirror',S.mirror);save()};
 md?.addEventListener('devicechange',devices);
@@ -467,15 +485,17 @@ function start(){const token=$('token').value.trim().replace(/^Bot\s+/i,'');if(!
  w.onclose=e=>{if(w!==ws)return;clearInterval(hb);const f={4004:'Deze botcode klopt niet. Maak een nieuwe aan en plak die hier.',4014:S.mu.on?'Zet bij de bot alle drie de intents aan (Presence, Server Members en Message Content), of zet Spotify hieronder uit.':'Zet bij de bot "Message Content Intent" aan en verbind opnieuw.'}[e.code];
   if(f){ws=null;want=false;$('connect').textContent='Verbinden';return say('dstat',f,'bad')}
   if(want){say('dstat','Verbinding weg, ik probeer het opnieuw…','bad');reT=setTimeout(start,wait);wait=Math.min(60000,wait*2)}}}
+const TOK=/^[\w-]{15,}\.[\w-]{4,}\.[\w-]{20,}$/;
 const keep=()=>{try{$('remember').checked?localStorage.setItem(TKEY,$('token').value.trim()):localStorage.removeItem(TKEY)}catch{}};
 $('remember').onchange=keep;
+$('tlink').onclick=async()=>{const t=$('token').value.trim().replace(/^Bot\s+/i,'');if(!TOK.test(t))return say('dstat','Vul eerst een geldige botcode in.','bad');try{await navigator.clipboard.writeText(location.href.split(/[?#]/)[0]+'#bot='+t);say('dstat','Privélink gekopieerd. Stuur hem alleen in een privébericht.','ok')}catch{say('dstat','Kopiëren lukt niet in dit venster.','bad')}};
 $('connect').onclick=()=>{if(want){stop();say('dstat','Niet verbonden.');music()}else{keep();wait=1000;start()}};
 
 /* schermen */
-function scene(k){if(k==='break'&&S.scene!=='break'&&S.brk.m>0)S.brk.end=Date.now()+S.brk.m*6e4;S.scene=k;select(sel);layers();extras();['a1','a2'].forEach(wire);save()}
+function scene(k){if(k==='break'&&S.scene!=='break'&&S.brk.m>0)S.brk.end=Date.now()+S.brk.m*6e4;S.scene=k;select(sel);layers();extras();['a1','a2','scr'].forEach(wire);save()}
 document.querySelectorAll('[data-sc]').forEach(b=>b.onclick=()=>scene(b.dataset.sc));
 function camToggle(){S.camOff=!S.camOff;video('cam');extras();S.items.forEach(place);save()}
-function muteToggle(){S.muted=!S.muted;['a1','a2'].forEach(wire);extras();save()}
+function muteToggle(){S.muted=!S.muted;['a1','a2','scr'].forEach(wire);extras();save()}
 $('camoff').onclick=camToggle;$('mute').onclick=muteToggle;
 const item=id=>S.items.find(i=>i.id===id);
 
@@ -509,7 +529,7 @@ $('b-bg').onclick=()=>$('b-file').click();$('b-file').onchange=async e=>{const f
 $('b-no').onclick=async()=>{await idb('readwrite',s=>s.delete('pausebg'));bg()};
 for(const[a,k]of[['b-t','t'],['b-s','s']])$(a).oninput=e=>{S.brk[k]=e.target.value;extras();save()};
 $('b-m').onchange=e=>{S.brk.m=Math.max(0,Math.min(180,+e.target.value||0));S.brk.end=S.brk.m?Date.now()+S.brk.m*6e4:0;clock();save()};
-$('b-mute').onchange=e=>{S.brk.mute=e.target.checked;wire('a1');save()};
+$('b-mute').onchange=e=>{S.brk.mute=e.target.checked;wire('a1');wire('scr');save()};
 for(const[a,k]of[['x-emo','emo'],['x-ban','ban']])$(a).onchange=e=>{S.x[k]=e.target.checked;save()};
 $('x-dt').oninput=e=>{S.x.dt=e.target.value;save()};$('x-tk').oninput=e=>{S.x.tk=e.target.value;extras();save()};
 const flip=id=>()=>{const i=item(id);W(i).off=!P(i).off;place(i);layers();extras();save()};$('x-tko').onclick=flip('ticker');$('x-tmo').onclick=flip('timer');
@@ -558,6 +578,7 @@ $('mu-on').onchange=e=>{S.mu.on=e.target.checked;save();if(want){stop();wait=100
 
 /* starten */
 S.items.forEach(make);$('mu-on').checked=S.mu.on;musicList();layers();gameList();deaths();goals();drawLog();$('e-t').value=S.endT;style();drawKeys();extras();drawPoll();bg();$('b-t').value=S.brk.t;$('b-s').value=S.brk.s;$('b-m').value=S.brk.m;$('b-mute').checked=S.brk.mute;$('x-emo').checked=S.x.emo;$('x-ban').checked=S.x.ban;$('x-dt').value=S.x.dt;$('x-tk').value=S.x.tk;$('mirror').checked=S.mirror;nodes.cam.classList.toggle('mirror',S.mirror);fit();
+try{const h=/^#bot=(.+)$/.exec(location.hash);if(h){history.replaceState(null,'',location.pathname);if(TOK.test(h[1]))localStorage.setItem(TKEY,h[1])}}catch{}
 try{const t=localStorage.getItem(TKEY);if(t){$('token').value=t;$('remember').checked=true;start()}}catch{}
 devices().then(ok=>{if(ok)for(const k of['game','cam','a1','a2'])if(S.dev[k])(k[0]==='a'?audio:video)(k)});
 </script>
