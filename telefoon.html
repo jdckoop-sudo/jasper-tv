@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#06043a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src https://cdn.discordapp.com; connect-src 'self' wss://broker.emqx.io:8084 wss://broker.hivemq.com:8884">
+<title>Jasper.tv telefoon</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#06043a;color:#f0eeff;font:17px/1.4 "Avenir Next",Avenir,system-ui,sans-serif;touch-action:manipulation}
+main{max-width:520px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) 14px calc(28px + env(safe-area-inset-bottom))}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:10px;border-bottom:2px solid;border-image:linear-gradient(90deg,#ff62d2,#8d5bff,#4fe3ff) 1}
+h1{font-size:23px;margin:0}h2{font-size:17px;margin:22px 0 8px}
+#st{font-size:14px;text-align:right}#st::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#e2612f;margin-right:7px}#st.ok::before{background:#83c85c}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+button,select,input{font:inherit;color:inherit;background:#1b1768;border:1px solid #4640b0;border-radius:6px;min-height:52px;padding:8px 12px;width:100%}
+input,select{background:#07052e}
+button{user-select:none;-webkit-user-select:none}button:active{background:#29239a}
+button[aria-pressed=true]{border-color:#ff62d2;color:#ff62d2;background:#07052e}
+.big{background:#ff62d2;border-color:#ff62d2;color:#12052f;font-weight:600;font-size:23px;min-height:96px}.big:active{background:#ff8bdf}
+.score{display:flex;align-items:baseline;gap:14px;margin:0 0 10px}.score b{font-size:58px;line-height:1;color:#4fe3ff;font-weight:600;font-variant-numeric:tabular-nums}.score span{color:#b0abe6}
+.t{display:grid;grid-template-columns:minmax(0,1fr) 58px 88px;gap:8px;align-items:center;margin-bottom:8px}.t b{color:#4fe3ff;font-size:26px;margin-right:9px;font-variant-numeric:tabular-nums}
+.ok2 span{text-decoration:line-through;color:#b0abe6}
+label{display:block;font-size:14px;color:#b0abe6}label input{margin-top:4px}input[type=range]{padding:0;border:0;background:none;accent-color:#ff62d2;min-height:40px}
+.gap{margin-top:8px}#uit{padding:40px 0;text-align:center}[hidden]{display:none!important}
+:focus-visible{outline:2px solid #4fe3ff;outline-offset:2px}
+#nieuw{border:1px solid #ff62d2;border-radius:6px;padding:12px;margin-top:12px}#nieuw p{margin:0 0 10px}
+#chat{height:240px;overflow-y:auto;overscroll-behavior:contain;background:#07052e;border:1px solid #4640b0;border-radius:6px;padding:10px 12px}#chat p{margin:0 0 8px;overflow-wrap:anywhere}#chat b{color:#ff62d2;margin-right:7px}#chat img{height:1.4em;vertical-align:-.35em}#chat .leeg{color:#b0abe6}
+</style>
+</head>
+<body><main>
+<header><h1>Jasper.tv</h1><span id="st" role="status">Verbinden…</span></header>
+<div id="uit"><p id="uitt">Ik zoek je MacBook. Houd Jasper.tv daar open.</p></div>
+<div id="ui" hidden>
+<div id="nieuw" hidden><p><b>Er is een nieuwe versie van Jasper.tv.</b> De stream valt heel even weg als je ververst. Je teller blijft staan.</p><button id="vv">MacBook en telefoon verversen</button></div>
+<h2>Teller</h2>
+<div id="boss"><p class="score"><b id="n"></b><span id="bn"></span></p><button class="big" data-a="death">+1 death</button>
+<div class="g gap"><button data-a="undo">−1</button><button data-a="beat" id="beat">Verslagen</button><button data-a="prev">Vorige boss</button><button data-a="next">Volgende boss</button></div>
+<select id="bs" class="gap" aria-label="Boss kiezen"></select></div>
+<div id="tel"></div>
+<h2>Chat</h2>
+<div id="chat" tabindex="0" role="log" aria-label="Berichten uit Discord"><p class="leeg">Nog geen berichten.</p></div>
+<h2>Scherm</h2>
+<div class="g"><button data-a="game">Game</button><button data-a="cam">Camera groot</button><button data-a="pause">Pauze</button><button data-a="end">Einde</button></div>
+<div class="g gap"><button data-a="camoff" id="camoff"></button><button data-a="mute" id="mute"></button></div>
+<h2>Doelen</h2><div id="goals"></div>
+<form class="g" id="gf" style="grid-template-columns:minmax(0,1fr) 80px 70px"><input id="gt" maxlength="60" placeholder="Nieuw doel" aria-label="Nieuw doel"><input id="gn" type="number" inputmode="numeric" min="1" placeholder="Aantal" aria-label="Aantal, mag leeg"><button aria-label="Doel toevoegen">+</button></form>
+<h2>Instellingen</h2>
+<div class="g"><label>Spel<select id="game"></select></label><label>Thema<select id="theme"></select></label></div>
+<label class="gap">Geluid 1 (game)<input type="range" id="a1" min="0" max="1.5" step=".05"></label>
+<label>Geluid 2<input type="range" id="a2" min="0" max="1.5" step=".05"></label>
+<div class="g"><button id="ticker"></button><button id="timer"></button></div>
+<button id="fin" class="gap">Stream afsluiten</button>
+</div>
+</main>
+<script src="koppeling.js?v=20261224172309"></script>
+<script>
+"use strict";
+const $=i=>document.getElementById(i),el=(t,x)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;return e};
+const key=(/^#k=([\w-]{22})$/.exec(location.hash)||[])[1];let L,last=0,S=null,up=0;
+const doe=(d)=>{navigator.vibrate?.(15);L?.send(d)};
+const stat=()=>{const ok=Date.now()-last<14000;$('st').className=ok?'ok':'';$('st').textContent=ok?'Verbonden':up?'MacBook niet gevonden':'Geen internet';$('ui').hidden=!S;$('uit').hidden=!!S};
+function start(){L?.close();up=0;L=Koppeling.open(key,'tel',m=>{if(m.s){last=Date.now();S=m.s;teken();stat()}if(Array.isArray(m.chat))m.chat.forEach(praat);if(m.weg)$('chat').querySelector(`[data-id="${CSS.escape(m.weg)}"]`)?.remove()},n=>{const was=up;up=n;if(n>was)L.send({hoi:1,chat:1});stat()})}
+const opts=(s,l,v)=>{if(document.activeElement===s)return;s.replaceChildren(...l.map(([k,t])=>{const o=el('option',t);o.value=k;return o}));s.value=v};
+function rij(n,t,plus,min,cls){const d=el('div');d.className='t '+(cls||'');const s=el('div');if(n!=='')s.append(el('b',n));s.append(el('span',t));const m=el('button','−'),p=el('button',plus);m.setAttribute('aria-label',t+' eraf');p.setAttribute('aria-label',t+' erbij');m.onclick=()=>doe(min(-1));p.onclick=()=>doe(min(1));d.append(s,m,p);return d}
+function praat(c){const b=$('chat');if(!c||b.querySelector(`[data-id="${CSS.escape(c.id)}"]`))return;b.querySelector('.leeg')?.remove();const onder=b.scrollHeight-b.scrollTop-b.clientHeight<60,p=el('p');p.dataset.id=c.id;p.append(el('b',c.n));let k=0;const t=String(c.t);for(const x of t.matchAll(/<(a?):(\w+):(\d+)>/g)){p.append(t.slice(k,x.index));const g=el('img');g.alt=':'+x[2]+':';g.src=`https://cdn.discordapp.com/emojis/${x[3]}.${x[1]?'gif':'webp'}?size=48`;p.append(g);k=x.index+x[0].length}p.append(t.slice(k));b.append(p);while(b.children.length>60)b.firstChild.remove();if(onder)b.scrollTop=b.scrollHeight}
+$('vv').onclick=()=>{doe({ververs:1});$('vv').textContent='Bezig…';setTimeout(()=>location.reload(),2500)};
+function teken(){$('nieuw').hidden=!S.nieuw;const lg=$('chat').querySelector('.leeg');if(lg)lg.textContent=S.dc?'Nog geen berichten.':'De Discord-chat is niet verbonden op je MacBook.';const b=S.mode==='boss';$('boss').hidden=!b;$('tel').hidden=b;
+ if(b){const c=S.rows[S.cur];$('n').textContent=c[1];$('bn').textContent=c[0]+', '+S.rows.reduce((a,x)=>a+x[1],0)+' totaal';$('beat').textContent=c[2]?'Toch niet verslagen':'Verslagen';opts($('bs'),S.rows.map((x,k)=>[k,(x[2]?'✓ ':'')+x[0]+(x[1]?` (${x[1]})`:'')]),S.cur)}
+ else $('tel').replaceChildren(...S.rows.map((x,k)=>rij(x[1],x[0],'+1',d=>({tel:[k,d]}))));
+ document.querySelectorAll('[data-a]').forEach(x=>{const m={game:'game',cam:'cam',pause:'break',end:'end'}[x.dataset.a];if(m)x.setAttribute('aria-pressed',S.scene===m)});
+ $('camoff').textContent=S.camOff?'Camera aanzetten':'Camera uitzetten';$('camoff').setAttribute('aria-pressed',S.camOff);$('mute').textContent=S.muted?'Geluid aanzetten':'Geluid uitzetten';$('mute').setAttribute('aria-pressed',S.muted);
+ $('goals').replaceChildren(...S.goals.map((g,k)=>rij('',g.t+(g.n>1?` (${g.v}/${g.n})`:''),g.n>1?'+1':'✓',d=>({goal:[k,d]}),g.v>=g.n?'ok2':'')));
+ opts($('game'),S.games,S.game);opts($('theme'),S.themes,S.theme);
+ for(const k of['a1','a2'])if(document.activeElement!==$(k))$(k).value=S.vol[k];
+ $('ticker').textContent=S.ticker?'Lichtkrant uit':'Lichtkrant aan';$('timer').textContent=S.timer?'Speeltijd uit':'Speeltijd aan'}
+document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>doe({a:b.dataset.a}));
+$('bs').onchange=e=>{doe({boss:+e.target.value});e.target.blur()};$('game').onchange=e=>{doe({game:e.target.value});e.target.blur()};$('theme').onchange=e=>{doe({theme:e.target.value});e.target.blur()};
+let vt;for(const k of['a1','a2']){$(k).oninput=e=>{clearTimeout(vt);vt=setTimeout(()=>doe({vol:[k,+e.target.value]}),120)};$(k).onchange=e=>e.target.blur()}
+$('ticker').onclick=()=>doe({flip:'ticker'});$('timer').onclick=()=>doe({flip:'timer'});
+$('gf').onsubmit=e=>{e.preventDefault();const t=$('gt').value.trim();if(!t)return;doe({doel:[t,+$('gn').value||1]});$('gt').value=$('gn').value='';document.activeElement.blur()};
+let ft;$('fin').onclick=e=>{const b=e.target;if(ft){clearTimeout(ft);ft=0;b.textContent='Stream afsluiten';doe({fin:1})}else{b.textContent='Zeker? Tik nog een keer';ft=setTimeout(()=>{ft=0;b.textContent='Stream afsluiten'},3000)}};
+let lock;async function wakker(){try{if(!document.hidden)lock=await navigator.wakeLock?.request('screen')}catch{}}
+if(Koppeling.valid(key)){start();setInterval(()=>{if(!document.hidden){L.send({hoi:1});stat()}},5000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){start();wakker()}});addEventListener('click',wakker,{once:true})}
+else{$('st').textContent='Niet gekoppeld';$('uitt').textContent='Scan de QR-code in Jasper.tv op je MacBook. Die vind je daar bij Telefoon.'}
+addEventListener('hashchange',()=>location.reload());
+</script>
+</body>
+</html>
