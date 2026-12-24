@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Feedback Jasper.tv</title>
+<style>
+body{margin:0;background:#06043a;color:#f0eeff;font:17px/1.6 "Avenir Next",Avenir,system-ui,sans-serif}
+main{max-width:660px;margin:0 auto;padding:48px 20px 80px}
+h1{font-size:40px;line-height:1.1;margin:0 0 12px;padding-bottom:16px;border-bottom:2px solid;border-image:linear-gradient(90deg,#ff62d2,#8d5bff,#4fe3ff) 1}
+h2{font-size:23px;margin:36px 0 8px}a{color:#4fe3ff}
+fieldset{border:0;border-bottom:1px solid #2b2780;margin:0;padding:10px 0;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+legend{float:left;flex:1 1 260px;padding:0}
+.o{display:flex;gap:6px}.o label{cursor:pointer}.o input{position:absolute;opacity:0}
+.o span{display:block;padding:4px 13px;border:1px solid #4640b0;border-radius:4px;background:#0c0a42;font-size:15px}
+.o input:checked+span{background:#ff62d2;border-color:#ff62d2;color:#12052f;font-weight:600}
+.o input:focus-visible+span,:focus-visible{outline:2px solid #4fe3ff;outline-offset:2px}
+textarea{box-sizing:border-box;width:100%;min-height:110px;padding:10px;background:#07052e;color:inherit;border:1px solid #4640b0;border-radius:4px;font:inherit;resize:vertical}
+button{font:600 17px/1.4 inherit;font-family:inherit;padding:11px 18px;border-radius:4px;border:1px solid #ff62d2;background:#ff62d2;color:#12052f;cursor:pointer}
+button.b{background:none;color:#f0eeff;border-color:#4640b0;font-weight:400}
+.r{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}small{color:#b0abe6;font-size:15px}#st{min-height:1.6em}
+</style>
+</head>
+<body><main>
+<h1>Hoe bevalt Jasper.tv?</h1>
+<p>Vink aan wat werkt en schrijf op wat beter kan. Onderaan kopieer je alles in één keer, zodat je het in een privébericht op Discord naar Jelle kunt sturen.</p>
+<form id="f">
+<h2>Wat werkt?</h2><div id="q"></div>
+<h2><label for="bad">Wat ging er mis?</label></h2>
+<textarea id="bad" maxlength="600" placeholder="Wat deed je, en wat gebeurde er toen?"></textarea>
+<h2><label for="idea">Wat wil je erbij of anders?</label></h2>
+<textarea id="idea" maxlength="600"></textarea>
+<div class="r"><button type="submit">Kopieer mijn feedback</button><button type="button" class="b" id="clr">Leegmaken</button></div>
+<p id="st" role="status"></p>
+<textarea id="out" readonly hidden aria-label="Je feedback"></textarea>
+<p><small>Plak dit niet in #jasper-tv terwijl je streamt, want dan komt het in beeld. De tekst krijgt ook je browser- en macOS-gegevens mee, zodat we een fout sneller vinden. Er wordt niets automatisch verstuurd.</small></p>
+</form>
+<p><a href="./">Terug naar Jasper.tv</a></p>
+</main>
+<script>
+const Q=['Ik zie mijn game','Ik zie mijn webcam','Ik hoor de game','Kijkers horen de game','Het beeld loopt soepel','De chat komt in beeld','Emotes komen in beeld','Spotify is te horen','Het nummer staat in beeld','De sneltoetsen werken'],A=['Ja','Nee','Niet getest'],K='jaspertv.feedback',$=i=>document.getElementById(i);
+$('q').innerHTML=Q.map((q,i)=>`<fieldset><legend>${q}</legend><div class="o">${A.map(a=>`<label><input type="radio" name="q${i}" value="${a}"><span>${a}</span></label>`).join('')}</div></fieldset>`).join('');
+const get=()=>({a:Q.map((_,i)=>$('f').elements['q'+i].value),bad:$('bad').value,idea:$('idea').value});
+const put=d=>{Q.forEach((_,i)=>{$('f').elements['q'+i].value=d.a?.[i]||''});$('bad').value=d.bad||'';$('idea').value=d.idea||''};
+try{put(JSON.parse(localStorage.getItem(K))||{})}catch{}
+$('f').oninput=()=>{try{localStorage.setItem(K,JSON.stringify(get()))}catch{}};
+$('f').onsubmit=async e=>{e.preventDefault();const d=get();
+ if(!d.a.some(Boolean)&&!d.bad.trim()&&!d.idea.trim()){$('st').textContent='Vul eerst iets in.';return}
+ const t=['**Feedback Jasper.tv**',...A.map(a=>[a,Q.filter((_,i)=>d.a[i]===a)]).filter(x=>x[1].length).map(([a,l])=>`**${a}:** ${l.join(', ')}`),d.bad.trim()&&`**Ging mis:** ${d.bad.trim()}`,d.idea.trim()&&`**Wens:** ${d.idea.trim()}`,'`'+navigator.userAgent+'`'].filter(Boolean).join('\n');
+ $('out').value=t;try{await navigator.clipboard.writeText(t);$('out').hidden=true;$('st').textContent='Gekopieerd. Plak het nu in een privébericht aan Jelle op Discord.'}catch{$('out').hidden=false;$('out').select();$('st').textContent='Kopieer de tekst hieronder zelf.'}};
+$('clr').onclick=()=>{put({});$('out').hidden=true;$('st').textContent='';try{localStorage.removeItem(K)}catch{}};
+</script></body>
+</html>
