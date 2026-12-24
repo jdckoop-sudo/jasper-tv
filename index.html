@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data: https://cdn.discordapp.com; media-src blob: mediastream:; connect-src wss://gateway.discord.gg wss://*.discord.gg">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data: https://cdn.discordapp.com https://i.scdn.co; media-src blob: mediastream:; connect-src wss://gateway.discord.gg wss://*.discord.gg">
 <title>Jasper.tv</title>
 <style>
 :root{--field:#07052e;--panel:#0c0a42;--line:#2b2780;--text:#f0eeff;--dim:#b0abe6;--gold:#ff62d2;--ember:#4fe3ff;
@@ -74,7 +74,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:0;font-size:1
 .lay.off button:first-child{color:var(--dim);text-decoration:line-through}
 details{margin-top:10px}summary{cursor:pointer;color:var(--gold)}
 @media (prefers-reduced-motion:reduce){.dc b.hit{animation:none}.msg{transition:none}}
-.deaths,.msg,.ticker,.timer,.poll{background:rgb(var(--blkc,9 7 48)/var(--blk,.85))!important}
+.deaths,.music,.msg,.ticker,.timer,.poll{background:rgb(var(--blkc,9 7 48)/var(--blk,.85))!important}
 #stage{font-family:var(--serif)}.msgs{font-family:var(--cf,var(--ui))}
 .pause{background:center/cover;display:grid;place-content:center;text-align:center;text-shadow:0 3px 14px #000}
 .pause.off,.poll.off{display:none}
@@ -99,6 +99,11 @@ details{margin-top:10px}summary{cursor:pointer;color:var(--gold)}
 .rc .rows{flex:1;min-height:0;columns:var(--cols,1);column-gap:80px;font-size:var(--rf,34px);background:rgb(var(--blkc,9 7 48)/var(--blk,.85));padding:24px 36px}
 .rc .rw{display:grid;grid-template-columns:1fr 4.2em 4.2em;break-inside:avoid;padding:.22em 0;border-bottom:1px solid #ffffff26;font-variant-numeric:lining-nums tabular-nums}.rc .rw>:nth-child(n+2){text-align:right}.rc .hd{color:var(--gold);font-size:.75em}
 .log{margin-top:8px}.log p{display:flex;justify-content:space-between;gap:10px;margin:4px 0;font-size:13px}
+.music{border-left:3px solid var(--gold);overflow:hidden}.music.none{display:none!important}.mu{height:100%;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4cqw;align-items:center;padding:10cqh 4cqw 10cqh 10cqh}
+.mu img{height:80cqh;width:80cqh;object-fit:cover}.mu div>*{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mu b{font-size:min(27cqh,6.2cqw);line-height:1.2;font-weight:600}.mu span{font-size:min(21cqh,5cqw);line-height:1.3;color:var(--gold)}.mu i{height:4cqh;margin-top:8cqh;background:linear-gradient(90deg,var(--ember) var(--p,0%),#ffffff2e 0)}
+.tc{display:none;height:100%}.deaths.tel .dc{display:none}.deaths.tel .tc{display:flex;align-items:center;justify-content:space-around;gap:2cqw;padding:0 3cqw;text-align:center}
+.tc b{display:block;font-size:56cqh;line-height:1;font-weight:400;color:var(--ember);font-variant-numeric:lining-nums tabular-nums}.tc span{display:block;font-size:min(17cqh,5cqw);line-height:1.2}
+.trow{display:grid;grid-template-columns:1fr 74px auto auto;gap:6px;align-items:center;margin-top:8px}.trow input{margin:0!important}
 </style>
 </head>
 <body>
@@ -132,20 +137,24 @@ details{margin-top:10px}summary{cursor:pointer;color:var(--gold)}
 <p class="note">Kies hier niet de microfoon waarmee je in Discord praat, anders hoort iedereen je dubbel.</p>
 </section>
 
-<section><h2>Deaths</h2>
+<section><h2>Spel en teller</h2>
+<label>Welk spel speel je?<select id="game"></select></label>
+<details><summary>Ander spel toevoegen</summary><label>Naam<input type="text" id="g-n" maxlength="40"></label><label>Wat wil je tellen?<select id="g-k"><option value="d">Alleen deaths</option><option value="b">Deaths per boss</option><option value="t">Eigen tellers</option></select></label>
+<label id="g-tl" hidden>Namen, met komma's (1 tot 3)<input type="text" id="g-t" placeholder="Gewonnen, Verloren" maxlength="80"></label><div class="row"><button id="g-add">Spel toevoegen</button></div><p class="note" id="g-st" role="status"></p></details>
+<div id="telui"></div><div id="bossui">
 <label>Huidige boss<select id="boss"></select></label>
 <div class="row"><button id="minus">−1</button><button id="plus" class="go">+1 death</button></div>
 <div class="row"><button id="prev">Vorige</button><button id="next">Volgende</button><button id="beat">Verslagen</button></div>
 <label>Aantal bij deze boss aanpassen<input type="number" id="count" min="0" max="99999"></label>
 <div class="row"><input id="newboss" type="text" placeholder="Eigen boss" aria-label="Naam van eigen boss" maxlength="60" style="margin:0"><button id="addboss" class="fit">Toevoegen</button></div>
-<p class="note">Al deaths van eerder? Zet ze bij "Onderweg", dan tellen ze mee in het totaal.</p>
+<p class="note">Al deaths van eerder? Zet ze bij "Onderweg", dan tellen ze mee in het totaal.</p></div>
 </section>
 
-<section><h2>Deathoverzicht</h2>
+<section><h2>Overzicht</h2>
 <p class="note" style="margin-top:0">Klaar met streamen? Dan komt het overzicht in beeld en wordt deze stream bewaard. De totalen lopen gewoon door.</p>
 <div class="row"><button id="finish">Stream afsluiten</button><button id="copy">Overzicht kopiëren</button></div>
 <label>Titel van het eindscherm<input type="text" id="e-t" maxlength="80"></label>
-<p class="status" id="lstat" role="status">Nog geen streams bewaard.</p><div id="log"></div></section>
+<p class="status" id="lstat" role="status">Nog geen overzichten bewaard.</p><div id="log"></div></section>
 
 <section><h2>Discord-chat</h2>
 <label>Botcode (token)<input type="password" id="token" autocomplete="off" spellcheck="false"></label>
@@ -182,6 +191,13 @@ details{margin-top:10px}summary{cursor:pointer;color:var(--gold)}
 <details><summary>Poll in de chat</summary><label>Vraag<input id="p-q" type="text" maxlength="100"></label><label>Antwoorden, elk op een eigen regel (2 tot 5)<textarea id="p-o" rows="3"></textarea></label>
 <div class="row"><button id="p-go">Poll starten</button></div><p class="note">Kijkers stemmen door alleen het nummer te typen in het Discord-kanaal.</p></details></section>
 
+<section><h2>Spotify</h2>
+<label class="ck" style="margin-top:0"><input type="checkbox" id="mu-on">Laten zien welk nummer speelt</label>
+<label>Van wie<select id="mu-who"></select></label>
+<p class="status" id="mstat" role="status">Staat uit.</p>
+<details><summary>Zo werkt het</summary><ol class="note" style="padding-left:18px"><li>Koppel Spotify in Discord bij Instellingen, Koppelingen, en laat het zien als status. Sta in Discord niet op onzichtbaar.</li><li>Zet bij de bot ook "Presence Intent" en "Server Members Intent" aan.</li><li>Verbind hierboven de Discord-chat en kies jezelf bij "Van wie".</li></ol>
+<p class="note"><b>Muziek laten horen:</b> speel Spotify af in Chrome, via open.spotify.com. Discord neemt dan het geluid van Chrome mee. Heb je een virtuele geluidskabel zoals BlackHole? Kies die dan bij Geluid 2.</p></details></section>
+
 <section><h2>Plaatjes en tekst</h2>
 <div class="row" style="margin-top:0"><button id="addimg">Plaatje kiezen</button><button id="addtxt">Tekst erbij</button></div>
 <input type="file" id="file" accept="image/*" multiple hidden>
@@ -215,15 +231,18 @@ const layout=()=>[
  {id:'recap',type:'recap',x:0,y:0,w:1920,h:1080,off:true},
  {id:'cam',type:'cam',x:1460,y:40,w:420,h:260},
  {id:'deaths',type:'deaths',x:40,y:40,w:520,h:150},
+ {id:'music',type:'music',x:40,y:205,w:520,h:110},
  {id:'chat',type:'chat',x:40,y:560,w:520,h:450},
  {id:'timer',type:'timer',x:1600,y:320,w:280,h:80,off:true},
  {id:'poll',type:'poll',x:1340,y:600,w:540,h:400},
  {id:'ticker',type:'ticker',x:0,y:1020,w:1920,h:60,off:true}];
-const overs=()=>({cam:{cam:{x:0,y:0,w:1920,h:1080,z:5},game:{x:1400,y:770,w:480,h:270,z:25}},break:{game:{off:true},cam:{off:true},deaths:{off:true},pause:{off:false}},end:{game:{off:true},cam:{off:true},deaths:{off:true},chat:{off:true},recap:{off:false}}});
+const overs=()=>({cam:{cam:{x:0,y:0,w:1920,h:1080,z:5},game:{x:1400,y:770,w:480,h:270,z:25}},break:{game:{off:true},cam:{off:true},deaths:{off:true},pause:{off:false}},end:{game:{off:true},cam:{off:true},deaths:{off:true},chat:{off:true},music:{off:true},recap:{off:false}}});
 const THEMES={golf:['Neongolven','#ff62d2','#4fe3ff','sans'],as:['As en goud','#d3aa5c','#e2612f','serif'],bloed:['Bloedrood','#d9574a','#f0e4d8','serif'],maan:['Maanlicht','#8fb8e8','#e8f1ff','serif'],moeras:['Gifmoeras','#9dbf5a','#d6e85c','serif'],neon:['Neon','#ff5fc4','#59e3ff','sans'],kaal:['Rustig wit','#ffffff','#ffffff','sans']};
 const FONTS={serif:'"Hoefler Text",Palatino,"Palatino Linotype",Georgia,serif',sans:'"Avenir Next",Avenir,system-ui,sans-serif',mono:'"American Typewriter","Courier New",monospace',hand:'"Bradley Hand","Segoe Print","Comic Sans MS",cursive'};
-const fresh=()=>({items:layout(),bosses:BOSSES.map(n=>({n,d:0,done:false})),cur:1,dev:{},lab:{},vol:{a1:1,a2:1},mono:{},mirror:false,ttl:30,cfs:28,chan:'',over:overs(),scene:'game',camOff:false,muted:false,brk:{t:'Even pauze',s:'Zo terug',m:5,mute:true,end:0},v:2,style:{th:'golf',c1:'#ff62d2',c2:'#4fe3ff',f:'sans',b:.75,w:true},x:{emo:true,ban:true,dt:'JASPER IS DOOD',tk:'Welkom bij Jasper.tv! Praat mee in #jasper-tv op Discord'},tm:{ms:0,at:0},poll:null,keys:{},log:[],ses:null,endT:'Dat was de stream'});
-function merge(o){const f=fresh(),n={...f,...o};for(const k of['keys','dev','lab','vol','mono','brk','style','x','tm'])n[k]={...f[k],...(o[k]||{})};n.over={...f.over,...(o.over||{})};
+const T=(n,b='')=>({n,d:0,done:false,b});
+const presets=()=>({ds3:{n:'Dark Souls III',mode:'boss',bosses:BOSSES.map(n=>T(n)),cur:1},gta:{n:'GTA',mode:'tel',bosses:[T('Deaths','*')],cur:0},rl:{n:'Rocket League',mode:'tel',bosses:[T('Gewonnen','GEWONNEN'),T('Verloren','VERLOREN'),T('Doelpunten','DOELPUNT')],cur:0}});
+const fresh=()=>({items:layout(),bosses:BOSSES.map(n=>({n,d:0,done:false})),cur:1,dev:{},lab:{},vol:{a1:1,a2:1},mono:{},mirror:false,ttl:30,cfs:28,chan:'',over:overs(),scene:'game',camOff:false,muted:false,brk:{t:'Even pauze',s:'Zo terug',m:5,mute:true,end:0},v:2,style:{th:'golf',c1:'#ff62d2',c2:'#4fe3ff',f:'sans',b:.75,w:true},x:{emo:true,ban:true,dt:'JASPER IS DOOD',tk:'Welkom bij Jasper.tv! Praat mee in #jasper-tv op Discord'},tm:{ms:0,at:0},poll:null,keys:{},game:'ds3',mode:'boss',gname:'Dark Souls III',games:presets(),mu:{on:false,who:''},log:[],ses:null,endT:'Dat was de stream'});
+function merge(o){const f=fresh(),n={...f,...o};for(const k of['mu','keys','dev','lab','vol','mono','brk','style','x','tm'])n[k]={...f[k],...(o[k]||{})};n.games={...f.games,...(o.games||{})};n.over={};for(const k in f.over)n.over[k]={...f.over[k],...((o.over||{})[k]||{})};
  if(!(o.v>=2)){n.v=2;if(n.style.th==='as')n.style=f.style}
  layout().forEach((d,k)=>{if(!n.items.some(i=>i.id===d.id))n.items.splice(k,0,d)});if(!o.over?.end)n.items.forEach(i=>{if(i.type==='image'||i.type==='text')n.over.end[i.id]={off:true}});return n}
 let S=fresh();
@@ -245,7 +264,7 @@ const idb=async(mode,f)=>{const d=await db;if(!d)return;return new Promise(r=>{c
 const stage=$('stage'),nodes={};let scale=1,sel=null;
 function fit(){const m=$('main');scale=Math.min(m.clientWidth/1920,m.clientHeight/1080);stage.style.transform=`translate(${(m.clientWidth-1920*scale)/2}px,${(m.clientHeight-1080*scale)/2}px) scale(${scale})`}
 new ResizeObserver(fit).observe($('main'));
-const NAMES={game:'Game',cam:'Webcam',deaths:'Deathcounter',chat:'Discord-chat',image:'Plaatje',pause:'Pauzescherm',recap:'Deathoverzicht',ticker:'Lichtkrant',timer:'Speeltijd',poll:'Poll'};
+const NAMES={game:'Game',cam:'Webcam',deaths:'Teller',chat:'Discord-chat',image:'Plaatje',pause:'Pauzescherm',recap:'Overzicht',music:'Spotify-nummer',ticker:'Lichtkrant',timer:'Speeltijd',poll:'Poll'};
 const label=i=>i.type==='text'?'Tekst: '+i.text.split('\n')[0]:i.name||NAMES[i.type];
 const P=i=>S.scene==='game'?i:{...i,...((S.over[S.scene]||{})[i.id]||{})};
 const W=i=>S.scene==='game'?i:((S.over[S.scene]??={})[i.id]??={});
@@ -253,12 +272,12 @@ function place(it){const n=nodes[it.id],i=P(it),k=S.items.indexOf(it);n.style.cs
 function make(i){
  const n=nodes[i.id]=el('div','item '+i.type);
  if(i.type==='game'||i.type==='cam'){const v=el('video');v.muted=true;v.playsInline=true;v.autoplay=true;n.append(v,el('div','tag',i.type==='game'?'Kies je capture card bij Beeld':'Webcam'))}
- if(i.type==='deaths'){const d=el('div','dc'),r=el('div');r.append(el('div','nm'),el('div','tot'));d.append(el('b'),r);n.append(d)}
+ if(i.type==='deaths'){const d=el('div','dc'),r=el('div');r.append(el('div','nm'),el('div','tot'));d.append(el('b'),r);n.append(d,el('div','tc'))}
  if(i.type==='chat'){n.append(el('div','msgs'))}
  if(i.type==='image'){const g=el('img');g.alt='';n.append(g);idb('readonly',s=>s.get(i.id)).then(b=>{if(b)g.src=URL.createObjectURL(b)})}
  if(i.type==='text')n.append(el('span','',i.text));
  if(i.type==='pause')n.append(el('div','pt'),el('div','ps'),el('div','pc'));
- if(i.type==='recap')n.append(el('div','rc'));if(i.type==='ticker')n.append(el('span'));if(i.type==='timer')n.append(el('div'));if(i.type==='poll')n.append(el('div'));
+ if(i.type==='recap')n.append(el('div','rc'));if(i.type==='music'){const m=el('div','mu'),t=el('div'),g=el('img');g.alt='';t.append(el('b'),el('span'),el('i'));m.append(g,t);n.append(m);n.classList.add('none')}if(i.type==='ticker')n.append(el('span'));if(i.type==='timer')n.append(el('div'));if(i.type==='poll')n.append(el('div'));
  const h=el('div','handle');n.append(h);
  n.onpointerdown=e=>{if(document.body.classList.contains('live')||e.button)return;e.preventDefault();document.activeElement.blur();select(i.id);
   const rs=e.target===h,sx=e.clientX,sy=e.clientY,o={...P(i)},q=W(i);n.setPointerCapture(e.pointerId);
@@ -296,50 +315,67 @@ let rT;$('reset').onclick=e=>{const b=e.target;if(!rT){b.textContent='Zeker? Kli
  clearTimeout(rT);rT=0;b.textContent='Indeling herstellen';if(S.scene==='game')layout().forEach(d=>{const i=S.items.find(x=>x.id===d.id);delete i.op;Object.assign(i,{off:false},d)});else{const v=S.over[S.scene];layout().forEach(d=>delete v[d.id]);Object.assign(v,overs()[S.scene])}S.items.forEach(place);layers();save()};
 
 /* deaths */
-function deaths(hit){const c=S.bosses[S.cur],n=nodes.deaths,b=n.querySelector('b'),t=S.bosses.reduce((a,x)=>a+x.d,0);
+function deaths(hit){const tm=S.mode==='tel';nodes.deaths.classList.toggle('tel',tm);$('bossui').hidden=tm;$('telui').hidden=!tm;if(tm)return tels(hit);
+ const c=S.bosses[S.cur],n=nodes.deaths,b=n.querySelector('b'),t=S.bosses.reduce((a,x)=>a+x.d,0);
  b.textContent=c.d;n.querySelector('.nm').textContent=c.n;n.querySelector('.tot').textContent=`${t} ${t===1?'death':'deaths'} totaal`;
  if(hit){if(S.x.ban&&S.x.dt)banner(S.x.dt,'var(--ember)');b.classList.remove('hit');void b.offsetWidth;b.classList.add('hit')}
  const s=$('boss');s.replaceChildren(...S.bosses.map((x,k)=>{const o=el('option','',(x.done?'✓ ':'')+x.n+(x.d?` (${x.d})`:''));o.value=k;return o}));s.value=S.cur;
  if(document.activeElement!==$('count'))$('count').value=c.d;drawRecap();$('beat').textContent=c.done?'Toch niet':'Verslagen';save()}
-const add=d=>{const c=S.bosses[S.cur];c.d=Math.max(0,c.d+d);deaths(d>0)};
-const step=d=>{S.cur=(S.cur+d+S.bosses.length)%S.bosses.length;deaths()};
-const beat=()=>{const c=S.bosses[S.cur];if(S.cur===0)return;c.done=!c.done;if(c.done){if(S.x.ban)banner(c.n+' verslagen','var(--gold)');for(let k=1;k<=S.bosses.length;k++){const j=(S.cur+k)%S.bosses.length;if(j&&!S.bosses[j].done){S.cur=j;break}}}deaths()};
+function tels(hit){const box=nodes.deaths.querySelector('.tc');box.replaceChildren(...S.bosses.map((c,k)=>{const d=el('div'),b=el('b',hit&&k===S.cur?'hit':'',c.d);d.append(b,el('span','',c.n));return d}));
+ const foc=document.activeElement?.dataset?.tel;if(foc==null)$('telui').replaceChildren(...S.bosses.map((c,k)=>{const d=el('div','trow'),i=el('input'),m=el('button','','−1'),p=el('button','','+1');i.type='number';i.min=0;i.value=c.d;i.dataset.tel=k;i.setAttribute('aria-label',c.n);m.setAttribute('aria-label',c.n+' eraf');p.setAttribute('aria-label',c.n+' erbij');
+  i.oninput=()=>{const o=c.d;c.d=Math.max(0,Math.min(99999,Math.floor(+i.value)||0));S.ses.base[k]=(S.ses.base[k]||0)+c.d-o;tels()};i.onblur=()=>setTimeout(tels);m.onclick=()=>tel(k,-1);p.onclick=()=>tel(k,1);d.append(el('span','',c.n),i,m,p);return d}));
+ if(hit){const c=S.bosses[S.cur],t=c.b==='*'?S.x.dt:c.b;if(S.x.ban&&t)banner(t,'var(--ember)')}drawRecap();save()}
+function tel(k,d){const c=S.bosses[k];if(!c)return;S.cur=k;c.d=Math.max(0,c.d+d);tels(d>0)}
+const add=d=>{if(S.mode==='tel')return tel(d>0?0:S.cur,d);const c=S.bosses[S.cur];c.d=Math.max(0,c.d+d);deaths(d>0)};
+const step=d=>{if(S.mode==='tel')return;S.cur=(S.cur+d+S.bosses.length)%S.bosses.length;deaths()};
+const beat=()=>{if(S.mode==='tel')return;const c=S.bosses[S.cur];if(S.cur===0)return;c.done=!c.done;if(c.done){if(S.x.ban)banner(c.n+' verslagen','var(--gold)');for(let k=1;k<=S.bosses.length;k++){const j=(S.cur+k)%S.bosses.length;if(j&&!S.bosses[j].done){S.cur=j;break}}}deaths()};
 $('plus').onclick=()=>add(1);$('minus').onclick=()=>add(-1);$('next').onclick=()=>step(1);$('prev').onclick=()=>step(-1);$('beat').onclick=beat;
 $('boss').onchange=e=>{S.cur=+e.target.value;deaths()};
 $('count').oninput=e=>{const b=S.bosses[S.cur],o=b.d;b.d=Math.max(0,Math.min(99999,Math.floor(+e.target.value)||0));S.ses.base[S.cur]=(S.ses.base[S.cur]||0)+b.d-o;deaths()};
 $('addboss').onclick=()=>{const v=$('newboss').value.trim();if(!v)return;S.bosses.push({n:v,d:0,done:false});S.cur=S.bosses.length-1;$('newboss').value='';deaths()};
 $('newboss').onkeydown=e=>{if(e.key==='Enter')$('addboss').click()};
 
+/* spellen: het actieve spel staat in S, de rest in S.games */
+const park=()=>{S.games[S.game]={n:S.gname,mode:S.mode,bosses:S.bosses,cur:S.cur,ses:S.ses}};
+function gameList(){$('game').replaceChildren(...Object.entries(S.games).map(([k,v])=>{const o=el('option','',v.n);o.value=k;return o}));$('game').value=S.game}
+function setGame(k){park();const v=S.games[k];if(!v)return;Object.assign(S,{game:k,gname:v.n,mode:v.mode,bosses:v.bosses,cur:v.cur||0,ses:v.ses||{base:v.bosses.map(b=>b.d)}});gameList();deaths();drawRecap();drawKeys();save()}
+$('game').onchange=e=>setGame(e.target.value);
+$('g-k').onchange=e=>{$('g-tl').hidden=e.target.value!=='t'};
+$('g-add').onclick=()=>{const n=$('g-n').value.trim(),k=$('g-k').value,t=$('g-t').value.split(',').map(x=>x.trim()).filter(Boolean).slice(0,3);if(!n||(k==='t'&&!t.length)){$('g-st').textContent='Vul eerst een naam'+(k==='t'?' en minstens één teller':'')+' in.';return}
+ const id=uid();S.games[id]={n,mode:k==='b'?'boss':'tel',cur:0,bosses:k==='b'?[T('Onderweg')]:k==='d'?[T('Deaths','*')]:t.map(x=>T(x))};$('g-n').value=$('g-t').value='';$('g-st').textContent=n+' is toegevoegd en staat aan.';setGame(id)};
+
 /* overzicht per stream */
-const session=()=>({t:Date.now(),rows:S.bosses.map((b,k)=>({n:b.n,s:Math.max(0,b.d-(S.ses.base[k]||0)),t:b.d,done:b.done})).filter(x=>x.t||x.s||x.done)});
+const session=(v=S)=>({t:Date.now(),g:v.gname||v.n,mode:v.mode,rows:v.bosses.map((b,k)=>({n:b.n,s:Math.max(0,b.d-(v.ses?.base[k]??b.d)),t:b.d,done:b.done})).filter(x=>v.mode==='tel'||x.t||x.s||x.done)});
+const brief=L=>L.mode==='tel'?L.rows.map(x=>`${x.n} ${x.s}`).join(', '):`${sum(L,'s')} deaths`;
 const sum=(r,k)=>r.rows.reduce((a,x)=>a+x[k],0),day=t=>new Date(t).toLocaleDateString('nl-NL',{day:'numeric',month:'long',year:'numeric'});
-const report=()=>{const n=session();return sum(n,'s')||!S.log.length?n:S.log[S.log.length-1]};
+const report=()=>{const n=session(),l=S.log.filter(x=>(x.g||'Dark Souls III')===S.gname);return sum(n,'s')||!l.length?n:l[l.length-1]};
 const boss=x=>(x.done?'✓ ':'')+x.n;
 function drawRecap(){const R=report(),b=nodes.recap.firstChild,row=(a,c,d,k='')=>{const e=el('div','rw '+k);e.append(el('span','',a),el('span','',c),el('span','',d));return e},big=el('div','big'),rows=el('div','rows'),N=R.rows.length;
- for(const[v,t]of[[sum(R,'s'),'deaths deze stream'],[sum(R,'t'),'deaths totaal'],[R.rows.filter(x=>x.done).length,'bosses verslagen']]){const d=el('div');d.append(el('b','',v),t);big.append(d)}
- const two=N>9;rows.style.setProperty('--cols',two?2:1);rows.style.setProperty('--rf',Math.max(12,Math.min(36,Math.floor(590/(Math.ceil((N+1)/(two?2:1))*1.95))))+'px');rows.append(row('Boss','Stream','Totaal','hd'),...R.rows.map(x=>row(boss(x),x.s,x.t)));
+ for(const[v,t]of R.mode==='tel'?R.rows.map(x=>[x.s,x.n.toLowerCase()+' deze stream']):[[sum(R,'s'),'deaths deze stream'],[sum(R,'t'),'deaths totaal'],[R.rows.filter(x=>x.done).length,'bosses verslagen']]){const d=el('div');d.append(el('b','',v),t);big.append(d)}
+ const two=N>9;rows.style.setProperty('--cols',two?2:1);rows.style.setProperty('--rf',Math.max(12,Math.min(36,Math.floor(590/(Math.ceil((N+1)/(two?2:1))*1.95))))+'px');rows.append(row(R.mode==='tel'?R.g:'Boss','Stream','Totaal','hd'),...R.rows.map(x=>row(boss(x),x.s,x.t)));
  b.replaceChildren(el('h3','',S.endT),big,rows)}
-function drawLog(){$('log').replaceChildren(...S.log.map((L,k)=>[L,k]).reverse().map(([L,k])=>{const d=el('details','log'),x=el('button','','Verwijderen');d.append(el('summary','',`${day(L.t)}: ${sum(L,'s')} deaths`),...L.rows.filter(r=>r.s).map(r=>{const p=el('p');p.append(el('span','',boss(r)),el('span','',r.s));return p}),x);x.onclick=()=>{if(x.dataset.ok){S.log.splice(k,1);drawLog();drawRecap();save()}else{x.dataset.ok=1;x.textContent='Zeker? Klik nog een keer'}};return d}));if(S.log.length)say('lstat',S.log.length+(S.log.length===1?' stream':' streams')+' bewaard op deze computer.','ok');else say('lstat','Nog geen streams bewaard.')}
-$('finish').onclick=()=>{const n=session();if(!sum(n,'s')&&!S.log.length)return say('lstat','Nog geen deaths in deze stream.');if(sum(n,'s')){S.log.push(n);S.ses={base:S.bosses.map(b=>b.d)}}drawRecap();drawLog();scene('end');flush()};
-$('copy').onclick=async()=>{const R=report(),t=[`**Jasper.tv, ${day(R.t)}**`,`Deze stream: ${sum(R,'s')} deaths. Totaal: ${sum(R,'t')}.`,...R.rows.map(x=>`${boss(x)}: ${x.s} deze stream, ${x.t} totaal`)].join('\n');try{await navigator.clipboard.writeText(t);say('lstat','Gekopieerd. Plak het in Discord.','ok')}catch{say('lstat','Kopiëren lukt niet in dit venster.','bad')}};
+function drawLog(){$('log').replaceChildren(...S.log.map((L,k)=>[L,k]).reverse().map(([L,k])=>{const d=el('details','log'),x=el('button','','Verwijderen');d.append(el('summary','',`${day(L.t)}, ${L.g||'Dark Souls III'}: ${brief(L)}`),...L.rows.filter(r=>r.s).map(r=>{const p=el('p');p.append(el('span','',boss(r)),el('span','',r.s));return p}),x);x.onclick=()=>{if(x.dataset.ok){S.log.splice(k,1);drawLog();drawRecap();save()}else{x.dataset.ok=1;x.textContent='Zeker? Klik nog een keer'}};return d}));if(S.log.length)say('lstat',S.log.length+(S.log.length===1?' overzicht':' overzichten')+' bewaard op deze computer.','ok');else say('lstat','Nog geen overzichten bewaard.')}
+$('finish').onclick=()=>{park();let any=0;for(const v of Object.values(S.games)){const n=session(v);if(sum(n,'s')){S.log.push(n);v.ses={base:v.bosses.map(b=>b.d)};any=1}}S.ses=S.games[S.game].ses||S.ses;if(!any&&!S.log.length)return say('lstat','Er is in deze stream nog niets geteld.');drawRecap();drawLog();scene('end');flush()};
+$('copy').onclick=async()=>{const R=report(),t=[`**Jasper.tv, ${R.g||'Dark Souls III'}, ${day(R.t)}**`,...(R.mode==='tel'?[]:[`Deze stream: ${sum(R,'s')} deaths. Totaal: ${sum(R,'t')}.`]),...R.rows.map(x=>`${boss(x)}: ${x.s} deze stream, ${x.t} totaal`)].join('\n');try{await navigator.clipboard.writeText(t);say('lstat','Gekopieerd. Plak het in Discord.','ok')}catch{say('lstat','Kopiëren lukt niet in dit venster.','bad')}};
 $('e-t').oninput=e=>{S.endT=e.target.value;drawRecap();save()};
 
 /* livebeeld en toetsen */
 function live(){document.body.classList.toggle('live');document.activeElement?.blur();select(null);fit()}
 $('live').onclick=live;
 let idleT;addEventListener('pointermove',()=>{document.body.classList.remove('idle');clearTimeout(idleT);idleT=setTimeout(()=>document.body.classList.add('idle'),2000)});
-const ACT={death:['Death erbij',()=>add(1),['ArrowUp','+','=']],undo:['Death eraf',()=>add(-1),['ArrowDown','-']],next:['Volgende boss',()=>step(1),['ArrowRight']],prev:['Vorige boss',()=>step(-1),['ArrowLeft']],beat:['Boss verslagen',beat,['v']],game:['Scherm: game',()=>scene('game'),['1']],cam:['Scherm: camera groot',()=>scene('cam'),['2']],pause:['Scherm: pauze',()=>scene('break'),['3']],end:['Scherm: einde',()=>scene('end'),['4']],camoff:['Camera aan of uit',()=>camToggle(),['c']],mute:['Geluid aan of uit',()=>muteToggle(),['m']],live:['Paneel tonen of verbergen',live,['h']]};
+const ACT={death:['Death erbij',()=>add(1),['ArrowUp','+','=']],t2:['Teller 2 erbij',()=>S.mode==='tel'&&tel(1,1),['k']],t3:['Teller 3 erbij',()=>S.mode==='tel'&&tel(2,1),['l']],undo:['Death eraf',()=>add(-1),['ArrowDown','-']],next:['Volgende boss',()=>step(1),['ArrowRight']],prev:['Vorige boss',()=>step(-1),['ArrowLeft']],beat:['Boss verslagen',beat,['v']],game:['Scherm: game',()=>scene('game'),['1']],cam:['Scherm: camera groot',()=>scene('cam'),['2']],pause:['Scherm: pauze',()=>scene('break'),['3']],end:['Scherm: einde',()=>scene('end'),['4']],camoff:['Camera aan of uit',()=>camToggle(),['c']],mute:['Geluid aan of uit',()=>muteToggle(),['m']],live:['Paneel tonen of verbergen',live,['h']]};
+const aName=a=>{if(S.mode==='tel'){const k={death:0,t2:1,t3:2}[a];if(k!=null)return S.bosses[k]?S.bosses[k].n+' erbij':'';if(a==='undo')return'Laatste eraf';if(['next','prev','beat'].includes(a))return''}else if(a==='t2'||a==='t3')return'';return ACT[a][0]};
 const keysOf=a=>S.keys[a]||ACT[a][2],norm=e=>e.key.length===1?e.key.toLowerCase():e.key;
 const nice=k=>({ArrowUp:'↑',ArrowDown:'↓',ArrowLeft:'←',ArrowRight:'→',' ':'Spatie'}[k]||(k.length===1?k.toUpperCase():k));
 const keyText=a=>keysOf(a).filter(k=>k!=='=' || S.keys[a]).map(nice).join(' of ')||'Geen';
 let rec=null;
-function drawKeys(){$('keys').replaceChildren(...Object.keys(ACT).map(a=>{const d=el('div','key'),b=el('button',rec===a?'rec':'',rec===a?'Druk een toets':keyText(a));b.setAttribute('aria-label',ACT[a][0]+': '+keyText(a)+', veranderen');b.onclick=()=>{rec=rec===a?null:a;drawKeys();if(rec)say('kstat','Druk op de toets voor "'+ACT[a][0]+'". Escape annuleert.')};d.append(el('span','',ACT[a][0]),b);return d}));$('hk').textContent=keyText('live');$('live').textContent=`Livebeeld tonen (${keyText('live')})`}
+function drawKeys(){$('keys').replaceChildren(...Object.keys(ACT).filter(aName).map(a=>{const d=el('div','key'),b=el('button',rec===a?'rec':'',rec===a?'Druk een toets':keyText(a));b.setAttribute('aria-label',aName(a)+': '+keyText(a)+', veranderen');b.onclick=()=>{rec=rec===a?null:a;drawKeys();if(rec)say('kstat','Druk op de toets voor "'+aName(a)+'". Escape annuleert.')};d.append(el('span','',aName(a)),b);return d}));$('hk').textContent=keyText('live');$('live').textContent=`Livebeeld tonen (${keyText('live')})`}
 $('kreset').onclick=()=>{S.keys={};rec=null;drawKeys();extras();say('kstat','Standaardtoetsen staan weer aan.','ok');save()};
 function setKey(e){e.preventDefault();e.stopPropagation();const k=norm(e);if(k==='Escape'){rec=null;drawKeys();return say('kstat','Niets veranderd.')}
  if(['Shift','Control','Alt','Meta','CapsLock','Dead'].includes(k))return;
  if(['Tab','Enter'].includes(k)||e.metaKey||e.ctrlKey)return say('kstat','Deze toets kan niet. Kies een andere.','bad');
- let from='';for(const a in ACT)if(a!==rec&&keysOf(a).includes(k)){S.keys[a]=keysOf(a).filter(x=>x!==k);from=ACT[a][0]}
- S.keys[rec]=[k];say('kstat',`${nice(k)} is nu "${ACT[rec][0]}".`+(from?` Dat was "${from}".`:''),'ok');rec=null;document.activeElement?.blur();drawKeys();extras();save()}
+ let from='';for(const a in ACT)if(a!==rec&&keysOf(a).includes(k)){S.keys[a]=keysOf(a).filter(x=>x!==k);from=aName(a)||ACT[a][0]}
+ S.keys[rec]=[k];say('kstat',`${nice(k)} is nu "${aName(rec)}".`+(from?` Dat was "${from}".`:''),'ok');rec=null;document.activeElement?.blur();drawKeys();extras();save()}
 addEventListener('keydown',e=>{const t=e.target;if(rec)return setKey(e);
  if(e.repeat||e.metaKey||e.ctrlKey||e.altKey||/^(TEXTAREA|SELECT)$/.test(t.tagName)||(t.tagName==='INPUT'&&t.type!=='checkbox'))return;
  const k=norm(e),a=Object.keys(ACT).find(a=>keysOf(a).includes(k));if(a){e.preventDefault();ACT[a][1]()}});
@@ -400,20 +436,21 @@ function start(){const token=$('token').value.trim().replace(/^Bot\s+/i,'');if(!
  const w=ws=new WebSocket('wss://gateway.discord.gg/?v=10&encoding=json'),send=(op,d)=>{if(w.readyState===1)w.send(JSON.stringify({op,d}))};
  const beatNow=()=>{if(!acked)return w.close(4000);acked=false;send(1,seqn)};
  w.onmessage=e=>{if(w!==ws)return;const p=JSON.parse(e.data);if(p.s!=null)seqn=p.s;
-  if(p.op===10){acked=true;clearInterval(hb);hb=setInterval(beatNow,p.d.heartbeat_interval*.9);send(2,{token,intents:1|512|32768,properties:{os:'browser',browser:'jasper.tv',device:'jasper.tv'}})}
+  if(p.op===10){acked=true;clearInterval(hb);hb=setInterval(beatNow,p.d.heartbeat_interval*.9);send(2,{token,intents:1|512|32768|(S.mu.on?2|256:0),properties:{os:'browser',browser:'jasper.tv',device:'jasper.tv'}})}
   else if(p.op===11)acked=true;else if(p.op===1)send(1,seqn);else if(p.op===7||p.op===9)w.close(4000);
-  else if(p.op===0){const d=p.d;if(p.t==='READY'){wait=1000;chans.clear();setTimeout(()=>{if(w===ws&&!chans.size)chatState()},4000)}
-   else if(p.t==='GUILD_CREATE'){for(const c of d.channels||[])if(c.type===0)chans.set(c.id,c.name);chanList()}
+  else if(p.op===0){const d=p.d;if(p.t==='READY'){wait=1000;chans.clear();who.clear();playing.clear();setTimeout(()=>{if(w===ws&&!chans.size)chatState()},4000)}
+   else if(p.t==='PRESENCE_UPDATE')presence(d);
+   else if(p.t==='GUILD_CREATE'){for(const m of d.members||[])if(!m.user.bot)who.set(m.user.id,m.nick||m.user.global_name||m.user.username);for(const x of d.presences||[])presence(x,true);musicList();for(const c of d.channels||[])if(c.type===0)chans.set(c.id,c.name);chanList()}
    else if((p.t==='CHANNEL_CREATE'||p.t==='CHANNEL_UPDATE')&&d.type===0){chans.set(d.id,d.name);chanList()}
    else if(p.t==='CHANNEL_DELETE'){chans.delete(d.id);chanList()}
    else if(p.t==='MESSAGE_CREATE'&&d.channel_id===S.chan&&!d.author.bot){if(!vote(d))show(d)}
    else if(p.t==='MESSAGE_DELETE')[...box().children].find(x=>x.dataset.id===d.id)?.remove()}};
- w.onclose=e=>{if(w!==ws)return;clearInterval(hb);const f={4004:'Deze botcode klopt niet. Maak een nieuwe aan en plak die hier.',4014:'Zet bij de bot "Message Content Intent" aan en verbind opnieuw.'}[e.code];
+ w.onclose=e=>{if(w!==ws)return;clearInterval(hb);const f={4004:'Deze botcode klopt niet. Maak een nieuwe aan en plak die hier.',4014:S.mu.on?'Zet bij de bot alle drie de intents aan (Presence, Server Members en Message Content), of zet Spotify hieronder uit.':'Zet bij de bot "Message Content Intent" aan en verbind opnieuw.'}[e.code];
   if(f){ws=null;want=false;$('connect').textContent='Verbinden';return say('dstat',f,'bad')}
   if(want){say('dstat','Verbinding weg, ik probeer het opnieuw…','bad');reT=setTimeout(start,wait);wait=Math.min(60000,wait*2)}}}
 const keep=()=>{try{$('remember').checked?localStorage.setItem(TKEY,$('token').value.trim()):localStorage.removeItem(TKEY)}catch{}};
 $('remember').onchange=keep;
-$('connect').onclick=()=>{if(want){stop();say('dstat','Niet verbonden.')}else{keep();wait=1000;start()}};
+$('connect').onclick=()=>{if(want){stop();say('dstat','Niet verbonden.');music()}else{keep();wait=1000;start()}};
 
 /* schermen */
 function scene(k){if(k==='break'&&S.scene!=='break'&&S.brk.m>0)S.brk.end=Date.now()+S.brk.m*6e4;S.scene=k;select(sel);layers();extras();['a1','a2'].forEach(wire);save()}
@@ -485,10 +522,23 @@ $('exp').onclick=async()=>{const img={};for(const id of['pausebg',...S.items.fil
 $('imp').onclick=()=>$('impf').click();
 $('impf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const o=JSON.parse(await f.text());if(o.app!=='jasper.tv'||!Array.isArray(o.state.items)||!o.state.bosses?.length)throw 0;
  await idb('readwrite',s=>s.delete('pausebg'));for(const[id,d]of Object.entries(o.img||{})){const[h,b]=d.split(',');const u=Uint8Array.from(atob(b),c=>c.charCodeAt(0));await idb('readwrite',s=>s.put(new Blob([u],{type:h.slice(5).split(';')[0]}),id))}
- const mine=S.log.length||S.bosses.some(b=>b.d)?{bosses:S.bosses,cur:S.cur,log:S.log,ses:S.ses,tm:S.tm}:{};S=merge({...o.state,dev:S.dev,lab:S.lab,chan:S.chan,...mine});flush();location.reload()}catch{say('istat','Dit is geen indeling van Jasper.tv.','bad')}};
+ const mine=S.log.length||[S,...Object.values(S.games)].some(v=>v.bosses.some(b=>b.d))?(park(),{bosses:S.bosses,cur:S.cur,log:S.log,ses:S.ses,tm:S.tm,game:S.game,gname:S.gname,mode:S.mode,games:S.games}):{};S=merge({...o.state,dev:S.dev,lab:S.lab,chan:S.chan,...mine});flush();location.reload()}catch{say('istat','Dit is geen indeling van Jasper.tv.','bad')}};
+
+/* spotify via de discord-status */
+const who=new Map(),playing=new Map();
+function presence(p,q){const a=(p.activities||[]).find(x=>x.type===2&&x.name==='Spotify');a?playing.set(p.user.id,a):playing.delete(p.user.id);if(!q&&p.user.id===S.mu.who)music()}
+function musicList(){const s=$('mu-who'),o=(v,t)=>{const x=el('option','',t);x.value=v;return x};s.replaceChildren(o('',who.size?'Kies jezelf':'Verbind eerst de chat'),...[...who].sort((a,b)=>a[1].localeCompare(b[1])).map(([i,n])=>o(i,n)));if(S.mu.who&&!who.has(S.mu.who))s.append(o(S.mu.who,'Eerder gekozen'));s.value=S.mu.who;music()}
+function music(){const a=S.mu.on&&ws?playing.get(S.mu.who):null,n=nodes.music;n.classList.toggle('none',!a);
+ if(!S.mu.on)return say('mstat','Staat uit.');if(!ws||!who.size)return say('mstat','Wacht op de verbinding met Discord.');if(!S.mu.who)return say('mstat','Kies jezelf bij "Van wie".');if(!a)return say('mstat','Er speelt nu niets op Spotify, of Discord laat het niet zien.');
+ n.querySelector('b').textContent=a.details||'';n.querySelector('span').textContent=(a.state||'').replace(/; /g,', ');const c=/^spotify:([0-9a-f]+)$/i.exec(a.assets?.large_image||''),g=n.querySelector('img');g.hidden=!c;if(c&&g.dataset.c!==c[1]){g.dataset.c=c[1];g.src='https://i.scdn.co/image/'+c[1]}
+ say('mstat','Speelt nu: '+(a.details||''),'ok');bar()}
+function bar(){const a=S.mu.on&&playing.get(S.mu.who),t=a&&a.timestamps;if(t&&t.end>t.start)nodes.music.querySelector('i').style.setProperty('--p',Math.max(0,Math.min(100,100*(Date.now()-t.start)/(t.end-t.start)))+'%')}
+setInterval(bar,1000);
+$('mu-who').onchange=e=>{S.mu.who=e.target.value;music();save()};
+$('mu-on').onchange=e=>{S.mu.on=e.target.checked;save();if(want){stop();wait=1000;start()}music()};
 
 /* starten */
-S.items.forEach(make);layers();deaths();drawLog();$('e-t').value=S.endT;style();drawKeys();extras();drawPoll();bg();$('b-t').value=S.brk.t;$('b-s').value=S.brk.s;$('b-m').value=S.brk.m;$('b-mute').checked=S.brk.mute;$('x-emo').checked=S.x.emo;$('x-ban').checked=S.x.ban;$('x-dt').value=S.x.dt;$('x-tk').value=S.x.tk;$('mirror').checked=S.mirror;nodes.cam.classList.toggle('mirror',S.mirror);fit();
+S.items.forEach(make);$('mu-on').checked=S.mu.on;musicList();layers();gameList();deaths();drawLog();$('e-t').value=S.endT;style();drawKeys();extras();drawPoll();bg();$('b-t').value=S.brk.t;$('b-s').value=S.brk.s;$('b-m').value=S.brk.m;$('b-mute').checked=S.brk.mute;$('x-emo').checked=S.x.emo;$('x-ban').checked=S.x.ban;$('x-dt').value=S.x.dt;$('x-tk').value=S.x.tk;$('mirror').checked=S.mirror;nodes.cam.classList.toggle('mirror',S.mirror);fit();
 try{const t=localStorage.getItem(TKEY);if(t){$('token').value=t;$('remember').checked=true;start()}}catch{}
 devices().then(ok=>{if(ok)for(const k of['game','cam','a1','a2'])if(S.dev[k])(k[0]==='a'?audio:video)(k)});
 </script>
