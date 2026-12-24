@@ -496,10 +496,10 @@ body.live #ontwerp{display:none}
 </section>
 </aside>
 
-<script src="achtergronden.js?v=20261224215827"></script><script src="ontwikkelaar.js?v=20261224215827"></script><script src="clips.js?v=20261224215827"></script><script src="verzoek.js?v=20261224215827"></script><script src="themabalk.js?v=20261224215827"></script><script src="qrcode.js?v=20261224215827"></script><script src="koppeling.js?v=20261224215827"></script>
+<script src="achtergronden.js?v=20261224221237"></script><script src="achtergronden2.js?v=20261224221237"></script><script src="ontwikkelaar.js?v=20261224221237"></script><script src="clips.js?v=20261224221237"></script><script src="verzoek.js?v=20261224221237"></script><script src="themabalk.js?v=20261224221237"></script><script src="qrcode.js?v=20261224221237"></script><script src="koppeling.js?v=20261224221237"></script>
 <script>
 "use strict";
-const VERSIE="20261224215827";
+const VERSIE="20261224221237";
 /* in de kijkpagina tekent deze pagina alleen na: niets opslaan, niets bedienen */
 const KIJK=location.hash==='#kijk'&&window.parent!==window;
 const localStorage=KIJK?{getItem:()=>null,setItem(){},removeItem(){}}:(()=>{try{return window.localStorage}catch{return{getItem:()=>null,setItem(){},removeItem(){}}}})();
@@ -1204,7 +1204,7 @@ function kunst(c,q,w){const x=c.getContext('2d'),k=THEMES[q.th]||THEMES.golf,oud
 function gebruikt(id){const g=[];if(S.gebruik.alles===id)g.push('standaard');for(const k in SCHERM)if(k!=='game'&&S.gebruik[k]===id)g.push(SCHERM[k].toLowerCase());for(const v of Object.values(S.games))if(v.th===id)g.push(v.n);return g}
 const DUUR=ms=>{const m=Math.round(ms/6e4);return m<60?m+' min':Math.floor(m/60)+' uur'+(m%60?' en '+m%60+' min':'')},DAG=t=>{const d=Math.floor((new Date().setHours(0,0,0,0)-new Date(t).setHours(0,0,0,0))/864e5);return d<1?'vandaag':d<2?'gisteren':d<7?d+' dagen geleden':new Date(t).toLocaleDateString('nl-NL',{day:'numeric',month:'long',year:'numeric'})};
 function bibOpen(){oId=S.style.id;bibTab('bib');$('ontwerp').hidden=false;ontwerpUi(true)}
-function bibTab(t){const b=t==='bib';$('o-bib').hidden=!b;$('o-ths').hidden=b;$('bt-bib').setAttribute('aria-selected',b);$('bt-th').setAttribute('aria-selected',!b);if(!b)ontwerpUi(true);$('ontwerp').scrollTop=0}
+function bibTab(t){const b=t==='bib';$('o-bib').hidden=!b;$('o-ths').hidden=b;$('bt-bib').setAttribute('aria-selected',b);$('bt-th').setAttribute('aria-selected',!b);if(!$('ontwerp').hidden)ontwerpUi(true);$('ontwerp').scrollTop=0}
 $('bt-bib').onclick=()=>bibTab('bib');$('bt-th').onclick=()=>bibTab('th');
 /* voorbeeld van een spel of scherm: thema met de blokken op hun plek */
 function bibBeeld(c,q,sc,lay){kunst(c,q,480);const x=c.getContext('2d'),teken=()=>{x.save();x.scale(.25,.25);x.textBaseline='middle';x.textAlign='center';for(const i of lagen()){const p=lay?{...i,...(lay[i.id]||(['image','text'].includes(i.type)?{off:true}:{}))}:{...i,...((S.over[sc]||{})[i.id]||{})};if(p.off||i.type==='aftel'||i.type==='poll')continue;if(i.type==='pause'||i.type==='recap'){x.fillStyle=q.c1;x.font='600 130px system-ui';x.fillText(i.type==='pause'?(q.pt||S.brk.t):(q.et||S.endT),960,480,1500);continue}if(i.type==='text'){x.fillStyle=i.color;x.textAlign='left';x.font=p.h+'px system-ui';x.fillText(i.text.split('\n')[0],p.x,p.y+p.h/2);x.textAlign='center';continue}const vol=i.type==='game'&&p.w>=1800;if(vol)continue;x.fillStyle=i.type==='cam'?'#6f7da0e6':'#070530c9';x.fillRect(p.x,p.y,p.w,p.h);x.fillStyle=q.c1;x.fillRect(p.x,p.y,p.w,7);x.fillStyle='#fffd';x.font='52px system-ui';x.fillText(label(i),p.x+p.w/2,p.y+p.h/2,p.w-20)}x.restore()};teken();achPak(achKey(q,sc)).then(u=>{if(!u)return;const g=new Image();g.onload=()=>{const m=Math.max(c.width/g.width,c.height/g.height);x.drawImage(g,(c.width-g.width*m)/2,(c.height-g.height*m)/2,g.width*m,g.height*m);teken()};g.src=u})}
