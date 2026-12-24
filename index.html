@@ -107,15 +107,20 @@ details{margin-top:10px}summary{cursor:pointer;color:var(--gold)}
 .goals{border-top:3px solid var(--gold);overflow:hidden}.goals.none{display:none!important}.gl{height:100%;padding:0 5cqw;display:flex;flex-direction:column;justify-content:space-evenly;font-size:min(7.5cqw,calc(100cqh/(var(--n,1) + 1.4)/1.35));line-height:1.25}
 .gl div{display:grid;grid-template-columns:1.3em minmax(0,1fr) auto;gap:.2em}.gl span:nth-child(2){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gl h3{margin:0;font-size:1em;font-weight:600;color:var(--gold)}.gl .ok{opacity:.65}.gl .ok span:nth-child(2){text-decoration:line-through}.gl .ok span:first-child{color:var(--ember)}
 .grow{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:5px;align-items:center;margin-top:8px}.grow button{padding:5px 9px}.grow span{overflow-wrap:anywhere}.grow.ok span{text-decoration:line-through;color:var(--dim)}
+#sleep{position:fixed;inset:0;z-index:99;background:#06043a;display:grid;place-content:center;padding:24px;text-align:center}#sleep[hidden],#toast[hidden]{display:none}#sleep>div{max-width:520px}
+#toast{position:fixed;z-index:98;left:50%;bottom:28px;transform:translateX(-50%);max-width:min(620px,90vw);background:#0c0a42;border:1px solid var(--gold);border-radius:4px;padding:12px 18px;font-size:16px;text-align:center}
 </style>
 </head>
 <body>
+<div id="sleep" hidden><div><h1>Jasper.tv draait in het grote venster</h1><p>Laat dit tabblad gewoon open. Sluit je het grote venster, dan gaat het hier verder.</p><button id="wakeup">Hier verder gaan</button></div></div><div id="toast" role="status" hidden></div>
 <main id="main"><div id="stage" aria-label="Streambeeld"><canvas id="waves" width="1280" height="720"></canvas><div id="fx"></div></div></main>
 <aside>
 <h1>Jasper.tv</h1>
 <p class="note" style="margin:0 0 12px"><a href="uitleg.html" target="_blank" rel="noopener" style="color:var(--ember)">Uitleg openen</a> &nbsp; <a href="feedback.html" target="_blank" rel="noopener" style="color:var(--ember)">Feedback geven</a></p>
-<button class="go" id="live">Livebeeld tonen (H)</button>
+<button class="go" id="big" style="margin-bottom:8px">Groot venster</button>
+<button id="live" style="width:100%">Livebeeld tonen (H)</button>
 <p class="note">Verbergt dit paneel. Druk weer op <kbd id="hk">H</kbd> om terug te gaan.</p>
+<p class="note" id="bnote">Gebruik <b>Groot venster</b> in plaats van de volledige-schermknop van je Mac. Dan blijft de stream staan als je van app wisselt.</p>
 
 <div class="scenes" role="group" aria-label="Scherm kiezen"><button data-sc="game">1 Game</button><button data-sc="cam">2 Camera</button><button data-sc="break">3 Pauze</button><button data-sc="end">4 Einde</button></div>
 <div class="row"><button class="tog" id="camoff">Camera uit (C)</button><button class="tog" id="mute">Geluid uit (M)</button></div>
@@ -266,7 +271,7 @@ if(!S.ses)S.ses={base:S.bosses.map(b=>b.d)};
 const SEED={Onderweg:5,'Iudex Gundyr':8};
 if(!S.seed){S.seed=1;const v=S.game==='ds3'?S:S.games.ds3;if(!S.log.length&&v.bosses.every(b=>!b.d)){v.bosses.forEach(b=>{b.d=SEED[b.n]||0});v.ses={base:v.bosses.map(b=>b.d)}}}
 let saveT;
-const flush=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+let asleep=false;const flush=()=>{if(asleep)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 const save=()=>{clearTimeout(saveT);saveT=setTimeout(flush,150)};
 addEventListener('pagehide',flush);
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
@@ -385,24 +390,38 @@ $('finish').onclick=()=>{park();let any=0;for(const v of Object.values(S.games))
 $('copy').onclick=async()=>{const R=report(),t=[`**Jasper.tv, ${R.g||'Dark Souls III'}, ${day(R.t)}**`,...(R.mode==='tel'?[]:[`Deze stream: ${sum(R,'s')} deaths. Totaal: ${sum(R,'t')}.`]),...R.rows.map(x=>`${boss(x)}: ${x.s} deze stream, ${x.t} totaal`)].join('\n');try{await navigator.clipboard.writeText(t);say('lstat','Gekopieerd. Plak het in Discord.','ok')}catch{say('lstat','Kopiëren lukt niet in dit venster.','bad')}};
 $('e-t').oninput=e=>{S.endT=e.target.value;drawRecap();save()};
 
+/* groot venster: een los venster zo groot als het scherm, dus geen volledig scherm van het systeem */
+let isBig=false;try{if(location.hash==='#groot'){history.replaceState(null,'',location.pathname);sessionStorage.setItem('jaspertv.groot','1')}isBig=sessionStorage.getItem('jaspertv.groot')==='1'&&!!window.name.startsWith('jaspertv')}catch{}
+const bus='BroadcastChannel'in window?new BroadcastChannel('jaspertv'):{postMessage(){}};let bigWin=null,bigT;
+function toast(t,ms=7000){const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);if(ms)toast.t=setTimeout(()=>{e.hidden=true},ms)}
+function bigWindow(){const a=screen,x=a.availLeft||0,y=a.availTop||0;if(isBig){moveTo(x,y);resizeTo(a.availWidth,a.availHeight);return}
+ flush();bigWin=open(location.pathname+'#groot','jaspertv-groot',`popup=yes,left=${x},top=${y},width=${a.availWidth},height=${a.availHeight}`);if(!bigWin)return toast('Chrome blokkeert het venster. Klik rechts in de adresbalk en sta pop-ups toe voor deze site.');
+ clearInterval(bigT);bigT=setInterval(()=>{if(bigWin.closed){clearInterval(bigT);if(asleep)location.reload()}},700)}
+function goSleep(){if(asleep)return;flush();asleep=true;for(const k in streams)streams[k]?.getTracks().forEach(t=>{t.onended=null;t.stop()});for(const k in au)au[k].s.getTracks().forEach(t=>{t.onended=null;t.stop()});ac?.close();stop();lock?.release();$('sleep').hidden=false}
+bus.onmessage=e=>{if(e.data==='wie'&&isBig)bus.postMessage('over');if(e.data==='over'&&!isBig)goSleep();if(e.data==='terug'&&isBig){flush();close()}};
+$('big').onclick=bigWindow;$('wakeup').onclick=()=>{bus.postMessage('terug');setTimeout(()=>location.reload(),500)};
+/* scherm wakker houden tijdens het livebeeld */
+let lock=null;async function awake(){if(asleep||document.hidden||!navigator.wakeLock)return;if(document.body.classList.contains('live')){if(!lock||lock.released)try{lock=await navigator.wakeLock.request('screen')}catch{}}else{lock?.release();lock=null}}
+let hidAt=0;document.addEventListener('visibilitychange',()=>{if(asleep)return;if(document.hidden)hidAt=Date.now();else{awake();const t=Math.round((Date.now()-hidAt)/1000);if(hidAt&&t>=3&&document.body.classList.contains('live'))toast(`Dit venster was ${t} seconden helemaal bedekt. Kijkers zagen toen misschien stilstaand beeld. Laat altijd een randje zichtbaar.`);hidAt=0}});
+
 /* livebeeld en toetsen */
-function live(){document.body.classList.toggle('live');document.activeElement?.blur();select(null);fit()}
+function live(){document.body.classList.toggle('live');document.activeElement?.blur();select(null);fit();awake()}
 $('live').onclick=live;
 let idleT;addEventListener('pointermove',()=>{document.body.classList.remove('idle');clearTimeout(idleT);idleT=setTimeout(()=>document.body.classList.add('idle'),2000)});
-const ACT={death:['Death erbij',()=>add(1),['ArrowUp','+','=']],t2:['Teller 2 erbij',()=>S.mode==='tel'&&tel(1,1),['k']],t3:['Teller 3 erbij',()=>S.mode==='tel'&&tel(2,1),['l']],goal:['Eerste open doel erbij',()=>goal(S.goals.findIndex(g=>!reached(g)),1),['g']],undo:['Death eraf',()=>add(-1),['ArrowDown','-']],next:['Volgende boss',()=>step(1),['ArrowRight']],prev:['Vorige boss',()=>step(-1),['ArrowLeft']],beat:['Boss verslagen',beat,['v']],game:['Scherm: game',()=>scene('game'),['1']],cam:['Scherm: camera groot',()=>scene('cam'),['2']],pause:['Scherm: pauze',()=>scene('break'),['3']],end:['Scherm: einde',()=>scene('end'),['4']],camoff:['Camera aan of uit',()=>camToggle(),['c']],mute:['Geluid aan of uit',()=>muteToggle(),['m']],live:['Paneel tonen of verbergen',live,['h']]};
+const ACT={death:['Death erbij',()=>add(1),['ArrowUp','+','=']],t2:['Teller 2 erbij',()=>S.mode==='tel'&&tel(1,1),['k']],t3:['Teller 3 erbij',()=>S.mode==='tel'&&tel(2,1),['l']],goal:['Eerste open doel erbij',()=>goal(S.goals.findIndex(g=>!reached(g)),1),['g']],undo:['Death eraf',()=>add(-1),['ArrowDown','-']],next:['Volgende boss',()=>step(1),['ArrowRight']],prev:['Vorige boss',()=>step(-1),['ArrowLeft']],beat:['Boss verslagen',beat,['v']],game:['Scherm: game',()=>scene('game'),['1']],cam:['Scherm: camera groot',()=>scene('cam'),['2']],pause:['Scherm: pauze',()=>scene('break'),['3']],end:['Scherm: einde',()=>scene('end'),['4']],camoff:['Camera aan of uit',()=>camToggle(),['c']],mute:['Geluid aan of uit',()=>muteToggle(),['m']],big:['Groot venster',()=>bigWindow(),['f']],live:['Paneel tonen of verbergen',live,['h']]};
 const aName=a=>{if(S.mode==='tel'){const k={death:0,t2:1,t3:2}[a];if(k!=null)return S.bosses[k]?S.bosses[k].n+' erbij':'';if(a==='undo')return'Laatste eraf';if(['next','prev','beat'].includes(a))return''}else if(a==='t2'||a==='t3')return'';return ACT[a][0]};
 const keysOf=a=>S.keys[a]||ACT[a][2],norm=e=>e.key.length===1?e.key.toLowerCase():e.key;
 const nice=k=>({ArrowUp:'↑',ArrowDown:'↓',ArrowLeft:'←',ArrowRight:'→',' ':'Spatie'}[k]||(k.length===1?k.toUpperCase():k));
 const keyText=a=>keysOf(a).filter(k=>k!=='=' || S.keys[a]).map(nice).join(' of ')||'Geen';
 let rec=null;
-function drawKeys(){$('keys').replaceChildren(...Object.keys(ACT).filter(aName).map(a=>{const d=el('div','key'),b=el('button',rec===a?'rec':'',rec===a?'Druk een toets':keyText(a));b.setAttribute('aria-label',aName(a)+': '+keyText(a)+', veranderen');b.onclick=()=>{rec=rec===a?null:a;drawKeys();if(rec)say('kstat','Druk op de toets voor "'+aName(a)+'". Escape annuleert.')};d.append(el('span','',aName(a)),b);return d}));$('hk').textContent=keyText('live');$('live').textContent=`Livebeeld tonen (${keyText('live')})`}
+function drawKeys(){$('keys').replaceChildren(...Object.keys(ACT).filter(aName).map(a=>{const d=el('div','key'),b=el('button',rec===a?'rec':'',rec===a?'Druk een toets':keyText(a));b.setAttribute('aria-label',aName(a)+': '+keyText(a)+', veranderen');b.onclick=()=>{rec=rec===a?null:a;drawKeys();if(rec)say('kstat','Druk op de toets voor "'+aName(a)+'". Escape annuleert.')};d.append(el('span','',aName(a)),b);return d}));$('hk').textContent=keyText('live');$('big').textContent=`${isBig?'Venster weer groot maken':'Groot venster'} (${keyText('big')})`;$('live').textContent=`Livebeeld tonen (${keyText('live')})`}
 $('kreset').onclick=()=>{S.keys={};rec=null;drawKeys();extras();say('kstat','Standaardtoetsen staan weer aan.','ok');save()};
 function setKey(e){e.preventDefault();e.stopPropagation();const k=norm(e);if(k==='Escape'){rec=null;drawKeys();return say('kstat','Niets veranderd.')}
  if(['Shift','Control','Alt','Meta','CapsLock','Dead'].includes(k))return;
  if(['Tab','Enter'].includes(k)||e.metaKey||e.ctrlKey)return say('kstat','Deze toets kan niet. Kies een andere.','bad');
  let from='';for(const a in ACT)if(a!==rec&&keysOf(a).includes(k)){S.keys[a]=keysOf(a).filter(x=>x!==k);from=aName(a)||ACT[a][0]}
  S.keys[rec]=[k];say('kstat',`${nice(k)} is nu "${aName(rec)}".`+(from?` Dat was "${from}".`:''),'ok');rec=null;document.activeElement?.blur();drawKeys();extras();save()}
-addEventListener('keydown',e=>{const t=e.target;if(rec)return setKey(e);
+addEventListener('keydown',e=>{if(asleep)return;const t=e.target;if(rec)return setKey(e);
  if(e.repeat||e.metaKey||e.ctrlKey||e.altKey||/^(TEXTAREA|SELECT)$/.test(t.tagName)||(t.tagName==='INPUT'&&t.type!=='checkbox'))return;
  const k=norm(e),a=Object.keys(ACT).find(a=>keysOf(a).includes(k));if(a){e.preventDefault();ACT[a][1]()}});
 document.querySelectorAll('aside select').forEach(s=>s.addEventListener('change',()=>s.blur()));
@@ -436,7 +455,7 @@ async function audio(k){const my=seq[k]=(seq[k]||0)+1;if(au[k]){au[k].s.getTrack
 /* mono: links en rechts optellen, zodat één ingang van een geluidskaart aan beide kanten klinkt */
 function wire(k){const a=au[k];if(!a)return;a.g.channelCountMode='explicit';a.g.channelInterpretation='speakers';a.g.channelCount=S.mono[k]?1:2;a.g.gain.value=S.muted||(k==='scr'&&!S.scrOn)||(k!=='a2'&&S.scene==='break'&&S.brk.mute)?0:S.vol[k]*(S.mono[k]?2:1)}
 const buf=new Float32Array(1024);setInterval(()=>{for(const k in au){au[k].an.getFloatTimeDomainData(buf);let p=0;for(const x of buf)p=Math.max(p,Math.abs(x));$('m-'+k).style.transform=`scaleX(${Math.min(1,p)})`}},100);
-for(const e of['pointerdown','keydown'])addEventListener(e,()=>{if(ac&&ac.state!=='running')ac.resume().then(()=>say('astat','Geluid loopt. Beweegt het balkje?','ok'))});
+for(const e of['pointerdown','keydown'])addEventListener(e,()=>{if(!asleep&&ac&&ac.state!=='running')ac.resume().then(()=>say('astat','Geluid loopt. Beweegt het balkje?','ok'))});
 for(const k of['game','cam'])$('s-'+k).onchange=e=>{if(e.target.value===SCR)return share();pick(k,e.target);video(k)};
 /* scherm, venster of tabblad delen; Chrome toont zelf het keuzevenster */
 async function share(){let s;if(!md?.getDisplayMedia)return say('vstat','Deze browser kan geen scherm delen. Gebruik Chrome op een computer.','bad');
@@ -583,7 +602,10 @@ $('mu-on').onchange=e=>{S.mu.on=e.target.checked;save();if(want){stop();wait=100
 S.items.forEach(make);$('mu-on').checked=S.mu.on;musicList();layers();gameList();deaths();goals();drawLog();$('e-t').value=S.endT;style();drawKeys();extras();drawPoll();bg();$('b-t').value=S.brk.t;$('b-s').value=S.brk.s;$('b-m').value=S.brk.m;$('b-mute').checked=S.brk.mute;$('x-emo').checked=S.x.emo;$('x-ban').checked=S.x.ban;$('x-dt').value=S.x.dt;$('x-tk').value=S.x.tk;$('mirror').checked=S.mirror;nodes.cam.classList.toggle('mirror',S.mirror);fit();
 try{const h=/^#bot=(.+)$/.exec(location.hash);if(h){history.replaceState(null,'',location.pathname);if(TOK.test(h[1]))localStorage.setItem(TKEY,h[1])}}catch{}
 try{const t=localStorage.getItem(TKEY);if(t){$('token').value=t;$('remember').checked=true;start()}}catch{}
-devices().then(ok=>{if(ok)for(const k of['game','cam','a1','a2'])if(S.dev[k])(k[0]==='a'?audio:video)(k)});
+if(isBig){document.title='Jasper.tv live';$('bnote').hidden=true;bus.postMessage('over');if(!document.body.classList.contains('live'))live();
+ try{const t=window.opener?.document.getElementById('token')?.value;if(t&&!$('token').value){$('token').value=t;start()}}catch{}}else bus.postMessage('wie');
+setInterval(()=>{if(asleep||!ac)return;const w=$('toast');if(ac.state==='suspended'){toast('Klik één keer in dit venster om het geluid te starten.',0);w.dataset.w=1}else if(w.dataset.w){delete w.dataset.w;w.hidden=true}},1000);
+devices().then(ok=>{if(asleep)return;if(ok)for(const k of['game','cam','a1','a2'])if(S.dev[k])(k[0]==='a'?audio:video)(k)});
 </script>
 </body>
 </html>
