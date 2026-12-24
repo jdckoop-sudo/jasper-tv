@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data: https://cdn.discordapp.com; media-src blob: mediastream:; connect-src wss://gateway.discord.gg wss://*.discord.gg">
+<title>Jasper.tv</title>
+<style>
+:root{--field:#07052e;--panel:#0c0a42;--line:#2b2780;--text:#f0eeff;--dim:#b0abe6;--gold:#ff62d2;--ember:#4fe3ff;
+--serif:"Avenir Next",Avenir,system-ui,-apple-system,"Segoe UI",sans-serif;--ui:system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#000;color:var(--text);font:14px/1.45 var(--ui);overflow:hidden}
+body{display:grid;grid-template-columns:minmax(0,1fr) 350px}
+body.live{grid-template-columns:1fr}
+body.live aside,body.live .handle,body.live .tag{display:none!important}
+body.live.idle{cursor:none}
+main{position:relative;overflow:hidden;background:#000}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:var(--bg,#06043a)}
+.item{position:absolute;touch-action:none;container-type:size}
+body:not(.live) .item{cursor:move}
+body:not(.live) .item:hover{outline:3px solid #ff62d277}
+body:not(.live) .item.sel{outline:4px solid var(--gold)}
+.item.off{display:none}
+.handle{position:absolute;right:-4px;bottom:-4px;width:40px;height:40px;background:var(--gold);clip-path:polygon(100% 0,100% 100%,0 100%);cursor:nwse-resize;display:none;z-index:5}
+.sel>.handle{display:block}
+.tag{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:var(--dim);font-size:32px;pointer-events:none;border:3px dashed #7a6cf0;background:#0006}
+.item.on>.tag{display:none}
+#stage .tag{background:#06043a80}
+video{width:100%;height:100%;display:block;pointer-events:none}
+.game video{object-fit:contain}
+.cam video{object-fit:cover}.cam.on{border:3px solid var(--gold);background:#000}
+.cam.mirror video{transform:scaleX(-1)}
+.image img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}
+.text{container-type:normal;font-family:inherit!important;white-space:pre;font-family:var(--serif);line-height:1.1;text-shadow:0 2px 8px #000,0 0 3px #000}
+.deaths{background:linear-gradient(#0c0a08d9,#0c0a08ee);border-top:3px solid var(--gold);text-shadow:0 2px 6px #000}
+.dc{height:100%;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:5cqw;padding:0 5cqw;font-family:var(--serif)}
+.dc b{font-size:62cqh;line-height:1;font-weight:400;color:var(--ember);font-variant-numeric:lining-nums tabular-nums}
+.dc b.hit{animation:hit .7s ease-out}
+@keyframes hit{0%{transform:scale(1.35);color:#fff}100%{transform:none}}
+.dc .nm{font-size:min(19cqh,7.5cqw);line-height:1.1;overflow-wrap:anywhere}
+.dc .tot{font-size:min(15cqh,6cqw);color:var(--gold);margin-top:3cqh}
+.chat{overflow:visible}
+.msgs{height:100%;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;font-size:var(--fs,28px)}
+.msg{display:grid;grid-template-columns:1.9em 1fr;gap:.5em;background:#0c0a08d9;padding:.4em .55em;line-height:1.3;transition:opacity .6s;flex:none}
+.msg.gone{opacity:0}
+.msg>img{width:1.9em;height:1.9em;border-radius:50%}
+.msg b{color:var(--gold);font-weight:600;display:block;font-size:.8em}
+.msg span{overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+.msg span img{height:1.35em;vertical-align:-.3em}
+aside{background:var(--panel);border-left:1px solid var(--line);overflow-y:auto;padding:16px 16px 40px}
+h1{font:600 30px/1 var(--serif);margin:0 0 14px;padding-bottom:12px;border-bottom:2px solid;border-image:linear-gradient(90deg,#ff62d2,#8d5bff,#4fe3ff) 1}
+#waves{position:absolute;inset:0;width:1920px;height:1080px;pointer-events:none}
+h2{font:600 18px/1.2 var(--serif);margin:0 0 10px}
+section{border-top:1px solid var(--line);padding:16px 0}
+label{display:block;margin:10px 0 0;color:var(--dim);font-size:13px}
+label.ck{display:flex;gap:8px;align-items:center;color:var(--text)}
+select,input:not([type]),input[type=text],input[type=password],input[type=number],textarea{width:100%;margin-top:4px;padding:8px;background:var(--field);color:var(--text);border:1px solid var(--line);border-radius:4px;font:inherit}
+input[type=range]{width:100%;accent-color:var(--gold)}input[type=checkbox]{accent-color:var(--gold);width:16px;height:16px}
+button{font:inherit;color:var(--text);background:#1b1768;border:1px solid #4640b0;border-radius:4px;padding:8px 11px;cursor:pointer}
+button:hover{background:#29239a}
+button.go{background:var(--gold);border-color:var(--gold);color:#12052f;font-weight:600;width:100%}
+button.go:hover{background:#ff8bdf}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.row{display:flex;gap:8px;margin-top:10px;align-items:center}.row>*{flex:1;min-width:0}.row>.fit{flex:none}
+.note{color:var(--dim);font-size:13px;margin:8px 0 0}
+.status{margin:10px 0 0;font-size:13px;padding:7px 9px;background:var(--field);border-left:3px solid var(--dim)}
+.status.ok{border-color:#83a85c}.status.bad{border-color:var(--ember)}
+.meter{height:6px;background:var(--field);margin-top:8px}.meter i{display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:0 0;background:#83a85c}
+kbd{font:600 12px var(--ui);background:var(--field);border:1px solid #4640b0;border-radius:3px;padding:1px 6px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:0;font-size:13px}dd{margin:0}
+.lay{display:grid;grid-template-columns:1fr auto auto auto;gap:4px;margin-top:6px}
+.lay button{padding:5px 8px}.lay button:first-child{text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lay.off button:first-child{color:var(--dim);text-decoration:line-through}
+details{margin-top:10px}summary{cursor:pointer;color:var(--gold)}
+@media (prefers-reduced-motion:reduce){.dc b.hit{animation:none}.msg{transition:none}}
+.deaths,.msg,.ticker,.timer,.poll{background:rgb(var(--blkc,9 7 48)/var(--blk,.85))!important}
+#stage{font-family:var(--serif)}.msgs{font-family:var(--cf,var(--ui))}
+.pause{background:center/cover;display:grid;place-content:center;text-align:center;text-shadow:0 3px 14px #000}
+.pause.off,.poll.off{display:none}
+.pause .pt{font-size:7cqw;line-height:1.05;white-space:pre-wrap;color:var(--gold)}.pause .ps{font-size:2.3cqw;margin-top:1.5cqw}.pause .pc{font-size:6cqw;margin-top:2cqw;font-variant-numeric:lining-nums tabular-nums}
+.ticker{overflow:hidden;border-top:2px solid var(--gold);display:flex;align-items:center;white-space:nowrap}
+.ticker span{font-size:55cqh;padding-left:100cqw;animation:tick var(--dur,20s) linear infinite}@keyframes tick{to{transform:translateX(-100%)}}
+.timer{display:grid;place-content:center}.timer>div{font-size:min(60cqh,22cqw);font-variant-numeric:lining-nums tabular-nums}
+.poll{border-top:3px solid var(--gold);overflow:hidden}.poll>div:first-child{padding:4cqw;font-size:min(5.4cqw,7.5cqh);display:flex;flex-direction:column;gap:.45em}
+.poll h3{font-size:1.2em;font-weight:400;margin:0;color:var(--gold);line-height:1.15}.poll p{margin:0;display:flex;justify-content:space-between;gap:1em}
+.poll i{display:block;height:2cqw;background:var(--ember);width:0;transition:width .4s}
+#fx{position:absolute;inset:0;z-index:9000;pointer-events:none;overflow:hidden}
+.emo{position:absolute;bottom:-160px;font-size:96px;line-height:1;animation:fly var(--t) ease-out forwards}.emo img{height:110px;display:block}
+@keyframes fly{0%{transform:translate(0,0) rotate(0);opacity:0}10%{opacity:1}75%{opacity:1}100%{transform:translate(var(--dx),-1050px) rotate(var(--ro));opacity:0}}
+.ban{position:absolute;left:0;right:0;top:400px;padding:50px 60px;text-align:center;font-size:130px;line-height:1.1;background:linear-gradient(90deg,transparent,#000d 20%,#000d 80%,transparent);color:var(--c);animation:ban 3s ease forwards}
+@keyframes ban{0%{opacity:0;letter-spacing:0}15%{opacity:1}75%{opacity:1}100%{opacity:0;letter-spacing:.06em}}
+.scenes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}.scenes button[aria-pressed=true],.tog[aria-pressed=true]{border-color:var(--gold);color:var(--gold);background:var(--field)}
+.grid9{display:grid;grid-template-columns:repeat(3,36px);gap:4px;margin-top:8px}.grid9 button{height:28px;padding:0}
+@media (prefers-reduced-motion:reduce){.emo{animation:none;bottom:200px}.ticker span{animation-duration:60s}}
+.key{display:grid;grid-template-columns:1fr minmax(92px,auto);gap:8px;align-items:center;margin-top:6px}.key button{padding:5px 9px;font-weight:600}.key button.rec{border-color:var(--ember);color:var(--ember)}
+</style>
+</head>
+<body>
+<main id="main"><div id="stage" aria-label="Streambeeld"><canvas id="waves" width="1280" height="720"></canvas><div id="fx"></div></div></main>
+<aside>
+<h1>Jasper.tv</h1>
+<p class="note" style="margin:0 0 12px"><a href="uitleg.html" target="_blank" rel="noopener" style="color:var(--ember)">Uitleg openen</a></p>
+<button class="go" id="live">Livebeeld tonen (H)</button>
+<p class="note">Verbergt dit paneel. Druk weer op <kbd id="hk">H</kbd> om terug te gaan.</p>
+
+<div class="scenes" role="group" aria-label="Scherm kiezen"><button data-sc="game">1 Game</button><button data-sc="cam">2 Camera</button><button data-sc="break">3 Pauze</button></div>
+<div class="row"><button class="tog" id="camoff">Camera uit (C)</button><button class="tog" id="mute">Geluid uit (M)</button></div>
+<p class="note">Elk scherm heeft een eigen indeling. Wat je versleept, geldt voor het gekozen scherm.</p>
+
+<section style="margin-top:16px"><h2>Beeld</h2>
+<button id="perm">Camera en geluid toestaan</button>
+<label>Game (capture card)<select id="s-game"></select></label>
+<label>Webcam<select id="s-cam"></select></label>
+<label class="ck"><input type="checkbox" id="mirror">Webcam spiegelen</label>
+<p class="status" id="vstat" role="status">Nog geen beeld gekozen.</p>
+</section>
+
+<section><h2>Geluid</h2>
+<label>Geluid 1 (game)<select id="s-a1"></select></label>
+<input type="range" id="v-a1" min="0" max="1.5" step=".01" aria-label="Volume geluid 1"><div class="meter"><i id="m-a1"></i></div>
+<label class="ck"><input type="checkbox" id="mono-a1">Komt maar uit één kant: maak mono</label>
+<label>Geluid 2 (extra, mag leeg)<select id="s-a2"></select></label>
+<input type="range" id="v-a2" min="0" max="1.5" step=".01" aria-label="Volume geluid 2"><div class="meter"><i id="m-a2"></i></div>
+<label class="ck"><input type="checkbox" id="mono-a2">Komt maar uit één kant: maak mono</label>
+<p class="status" id="astat" role="status">Nog geen geluid gekozen.</p>
+<p class="note">Kies hier niet de microfoon waarmee je in Discord praat, anders hoort iedereen je dubbel.</p>
+</section>
+
+<section><h2>Deaths</h2>
+<label>Huidige boss<select id="boss"></select></label>
+<div class="row"><button id="minus">−1</button><button id="plus" class="go">+1 death</button></div>
+<div class="row"><button id="prev">Vorige</button><button id="next">Volgende</button><button id="beat">Verslagen</button></div>
+<label>Aantal bij deze boss aanpassen<input type="number" id="count" min="0" max="99999"></label>
+<div class="row"><input id="newboss" type="text" placeholder="Eigen boss" aria-label="Naam van eigen boss" maxlength="60" style="margin:0"><button id="addboss" class="fit">Toevoegen</button></div>
+<p class="note">Al deaths van eerder? Zet ze bij "Onderweg", dan tellen ze mee in het totaal.</p>
+</section>
+
+<section><h2>Discord-chat</h2>
+<label>Botcode (token)<input type="password" id="token" autocomplete="off" spellcheck="false"></label>
+<label class="ck"><input type="checkbox" id="remember">Onthouden op deze computer</label>
+<div class="row"><button id="connect">Verbinden</button><button id="testmsg">Testbericht</button></div>
+<label>Kanaal<select id="chan"><option value="">Verbind eerst</option></select></label>
+<div class="row"><label style="margin:0">Zichtbaar (sec.)<input type="number" id="ttl" min="0" max="3600"></label><label style="margin:0">Lettergrootte<input type="number" id="cfs" min="14" max="80"></label></div>
+<p class="note">0 seconden laat berichten staan.</p>
+<details><summary>Hoe kom ik aan een botcode?</summary><ol class="note" style="padding-left:18px"><li>Ga naar discord.com/developers/applications en maak een New Application.</li><li>Zet bij Bot "Message Content Intent" aan.</li><li>Kies bij OAuth2 onder Scopes "bot" en bij rechten "View Channels". Open de link die verschijnt en voeg de bot toe aan de server.</li><li>Klik bij Bot op Reset Token en plak de code hierboven. Deel hem met niemand.</li></ol></details>
+<p class="status" id="dstat" role="status">Niet verbonden.</p>
+</section>
+
+<section><h2>Pauzescherm</h2>
+<label>Titel<textarea id="b-t" rows="2"></textarea></label><label>Regel eronder<input id="b-s" type="text"></label>
+<label>Aftellen in minuten (0 = uit)<input type="number" id="b-m" min="0" max="180"></label>
+<div class="row"><button id="b-bg">Achtergrond kiezen</button><button id="b-no">Achtergrond weg</button></div>
+<input type="file" id="b-file" accept="image/*" hidden>
+<label class="ck"><input type="checkbox" id="b-mute">Geluid 1 uit tijdens de pauze</label></section>
+
+<section><h2>Stijl</h2>
+<label>Thema<select id="theme"></select></label>
+<div class="row"><label style="margin:0">Accent<input type="color" id="c1"></label><label style="margin:0">Cijfer<input type="color" id="c2"></label></div>
+<label>Lettertype<select id="font"><option value="serif">Klassiek</option><option value="sans">Strak</option><option value="mono">Typemachine</option><option value="hand">Handgeschreven</option></select></label>
+<label class="ck"><input type="checkbox" id="wv">Bewegende golven op de achtergrond</label>
+<label>Donkerte van de blokken<input type="range" id="blk" min="0" max="1" step=".05"></label></section>
+
+<section><h2>Extra's</h2>
+<label class="ck"><input type="checkbox" id="x-emo">Emotes uit de chat laten opstijgen</label>
+<label class="ck"><input type="checkbox" id="x-ban">Melding bij death en verslagen boss</label>
+<label>Tekst bij een death<input id="x-dt" type="text" maxlength="60"></label>
+<label>Lichtkrant<input id="x-tk" type="text" maxlength="300"></label>
+<div class="row"><button id="x-tko" class="tog">Lichtkrant</button><button id="x-tmo" class="tog">Speeltijd</button></div>
+<div class="row"><button id="x-tmr">Klok starten</button><button id="x-tmz">Op nul zetten</button></div>
+<details><summary>Poll in de chat</summary><label>Vraag<input id="p-q" type="text" maxlength="100"></label><label>Antwoorden, elk op een eigen regel (2 tot 5)<textarea id="p-o" rows="3"></textarea></label>
+<div class="row"><button id="p-go">Poll starten</button></div><p class="note">Kijkers stemmen door alleen het nummer te typen in het Discord-kanaal.</p></details></section>
+
+<section><h2>Plaatjes en tekst</h2>
+<div class="row" style="margin-top:0"><button id="addimg">Plaatje kiezen</button><button id="addtxt">Tekst erbij</button></div>
+<input type="file" id="file" accept="image/*" multiple hidden>
+<p class="note">Je kunt plaatjes ook op het scherm slepen of plakken. Ze komen op het scherm dat nu open staat.</p>
+<div id="textedit" hidden><label>Tekst<textarea id="tval" rows="2"></textarea></label><label>Kleur<input type="color" id="tcol"></label></div>
+</section>
+
+<section><h2>Op het scherm</h2>
+<p class="note" style="margin-top:0">Sleep om te verplaatsen, trek aan de gouden hoek voor de grootte.</p>
+<div id="selbox" hidden><b id="selname"></b><div class="grid9" id="grid9" role="group" aria-label="Snel plaatsen"></div><label>Zichtbaarheid<input type="range" id="op" min=".1" max="1" step=".05"></label></div>
+<div id="layers"></div>
+<div class="row"><button id="reset">Indeling herstellen</button></div>
+</section>
+
+<section><h2>Bewaren en doorsturen</h2><div class="row" style="margin-top:0"><button id="exp">Opslaan als bestand</button><button id="imp">Bestand openen</button></div><input type="file" id="impf" accept=".json" hidden>
+<p class="status" id="istat" role="status">Alles wordt op deze computer bewaard.</p><p class="note">Zo kan iemand anders de indeling maken. De botcode zit er niet in.</p></section>
+
+<section><h2>Sneltoetsen</h2>
+<p class="note" style="margin-top:0">Klik op een toets om hem te veranderen.</p><div id="keys"></div><p class="status" id="kstat" role="status">Escape annuleert.</p><div class="row"><button id="kreset">Standaardtoetsen terugzetten</button></div>
+<p class="note">Ze werken alleen als dit venster actief is. Klik er één keer op.</p>
+</section>
+</aside>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id), KEY='jaspertv.state', TKEY='jaspertv.token';
+const BOSSES=['Onderweg','Iudex Gundyr','Vordt of the Boreal Valley','Curse-Rotted Greatwood','Crystal Sage','Abyss Watchers','Deacons of the Deep','High Lord Wolnir','Old Demon King','Pontiff Sulyvahn','Aldrich, Devourer of Gods','Yhorm the Giant','Dancer of the Boreal Valley','Dragonslayer Armour','Oceiros, the Consumed King','Champion Gundyr','Ancient Wyvern','Nameless King','Lothric, Younger Prince','Soul of Cinder',"Champion's Gravetender",'Sister Friede','Demon Prince','Halflight, Spear of the Church','Darkeater Midir','Slave Knight Gael'];
+const layout=()=>[
+ {id:'game',type:'game',x:0,y:0,w:1920,h:1080},
+ {id:'pause',type:'pause',x:0,y:0,w:1920,h:1080,off:true},
+ {id:'cam',type:'cam',x:1460,y:40,w:420,h:260},
+ {id:'deaths',type:'deaths',x:40,y:40,w:520,h:150},
+ {id:'chat',type:'chat',x:40,y:560,w:520,h:450},
+ {id:'timer',type:'timer',x:1600,y:320,w:280,h:80,off:true},
+ {id:'poll',type:'poll',x:1340,y:600,w:540,h:400},
+ {id:'ticker',type:'ticker',x:0,y:1020,w:1920,h:60,off:true}];
+const overs=()=>({cam:{cam:{x:0,y:0,w:1920,h:1080,z:5},game:{x:1400,y:770,w:480,h:270,z:25}},break:{game:{off:true},cam:{off:true},deaths:{off:true},pause:{off:false}}});
+const THEMES={golf:['Neongolven','#ff62d2','#4fe3ff','sans'],as:['As en goud','#d3aa5c','#e2612f','serif'],bloed:['Bloedrood','#d9574a','#f0e4d8','serif'],maan:['Maanlicht','#8fb8e8','#e8f1ff','serif'],moeras:['Gifmoeras','#9dbf5a','#d6e85c','serif'],neon:['Neon','#ff5fc4','#59e3ff','sans'],kaal:['Rustig wit','#ffffff','#ffffff','sans']};
+const FONTS={serif:'"Hoefler Text",Palatino,"Palatino Linotype",Georgia,serif',sans:'"Avenir Next",Avenir,system-ui,sans-serif',mono:'"American Typewriter","Courier New",monospace',hand:'"Bradley Hand","Segoe Print","Comic Sans MS",cursive'};
+const fresh=()=>({items:layout(),bosses:BOSSES.map(n=>({n,d:0,done:false})),cur:1,dev:{},lab:{},vol:{a1:1,a2:1},mono:{},mirror:false,ttl:30,cfs:28,chan:'',over:overs(),scene:'game',camOff:false,muted:false,brk:{t:'Even pauze',s:'Zo terug',m:5,mute:true,end:0},v:2,style:{th:'golf',c1:'#ff62d2',c2:'#4fe3ff',f:'sans',b:.75,w:true},x:{emo:true,ban:true,dt:'JASPER IS DOOD',tk:'Welkom bij Jasper.tv! Praat mee in #jasper-tv op Discord'},tm:{ms:0,at:0},poll:null,keys:{}});
+function merge(o){const f=fresh(),n={...f,...o};for(const k of['keys','dev','lab','vol','mono','brk','style','x','tm'])n[k]={...f[k],...(o[k]||{})};n.over={...f.over,...(o.over||{})};
+ if(!(o.v>=2)){n.v=2;if(n.style.th==='as')n.style=f.style}
+ layout().forEach((d,k)=>{if(!n.items.some(i=>i.id===d.id))n.items.splice(k,0,d)});return n}
+let S=fresh();
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&Array.isArray(o.items)&&Array.isArray(o.bosses)&&o.bosses.length)S=merge(o);}catch{}
+if(!S.bosses[S.cur])S.cur=0;
+let saveT;
+const flush=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const save=()=>{clearTimeout(saveT);saveT=setTimeout(flush,150)};
+addEventListener('pagehide',flush);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const say=(id,t,k='')=>{$(id).textContent=t;$(id).className='status '+k};
+
+/* plaatjes in IndexedDB */
+const db=new Promise(r=>{try{const q=indexedDB.open('jaspertv',1);q.onupgradeneeded=()=>q.result.createObjectStore('img');q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch{r(null)}});
+const idb=async(mode,f)=>{const d=await db;if(!d)return;return new Promise(r=>{const t=d.transaction('img',mode),q=f(t.objectStore('img'));t.oncomplete=()=>r(q.result);t.onerror=t.onabort=()=>r()})};
+
+/* scherm */
+const stage=$('stage'),nodes={};let scale=1,sel=null;
+function fit(){const m=$('main');scale=Math.min(m.clientWidth/1920,m.clientHeight/1080);stage.style.transform=`translate(${(m.clientWidth-1920*scale)/2}px,${(m.clientHeight-1080*scale)/2}px) scale(${scale})`}
+new ResizeObserver(fit).observe($('main'));
+const NAMES={game:'Game',cam:'Webcam',deaths:'Deathcounter',chat:'Discord-chat',image:'Plaatje',pause:'Pauzescherm',ticker:'Lichtkrant',timer:'Speeltijd',poll:'Poll'};
+const label=i=>i.type==='text'?'Tekst: '+i.text.split('\n')[0]:i.name||NAMES[i.type];
+const P=i=>S.scene==='game'?i:{...i,...((S.over[S.scene]||{})[i.id]||{})};
+const W=i=>S.scene==='game'?i:((S.over[S.scene]??={})[i.id]??={});
+function place(it){const n=nodes[it.id],i=P(it),k=S.items.indexOf(it);n.style.cssText=`opacity:${i.op??1};${i.type==='chat'?`--fs:${S.cfs}px;`:''}`+`left:${i.x}px;top:${i.y}px;z-index:${i.z??k*10};`+(i.type==='text'?`font-size:${i.h}px;color:${i.color}`:`width:${i.w}px;height:${i.h}px`);n.classList.toggle('off',!!i.off||(i.type==='poll'&&!S.poll)||(i.type==='cam'&&S.camOff&&document.body.classList.contains('live')));n.classList.toggle('sel',sel===i.id)}
+function make(i){
+ const n=nodes[i.id]=el('div','item '+i.type);
+ if(i.type==='game'||i.type==='cam'){const v=el('video');v.muted=true;v.playsInline=true;v.autoplay=true;n.append(v,el('div','tag',i.type==='game'?'Kies je capture card bij Beeld':'Webcam'))}
+ if(i.type==='deaths'){const d=el('div','dc'),r=el('div');r.append(el('div','nm'),el('div','tot'));d.append(el('b'),r);n.append(d)}
+ if(i.type==='chat'){n.append(el('div','msgs'))}
+ if(i.type==='image'){const g=el('img');g.alt='';n.append(g);idb('readonly',s=>s.get(i.id)).then(b=>{if(b)g.src=URL.createObjectURL(b)})}
+ if(i.type==='text')n.append(el('span','',i.text));
+ if(i.type==='pause')n.append(el('div','pt'),el('div','ps'),el('div','pc'));
+ if(i.type==='ticker')n.append(el('span'));if(i.type==='timer')n.append(el('div'));if(i.type==='poll')n.append(el('div'));
+ const h=el('div','handle');n.append(h);
+ n.onpointerdown=e=>{if(document.body.classList.contains('live')||e.button)return;e.preventDefault();document.activeElement.blur();select(i.id);
+  const rs=e.target===h,sx=e.clientX,sy=e.clientY,o={...P(i)},q=W(i);n.setPointerCapture(e.pointerId);
+  n.onpointermove=m=>{const dx=(m.clientX-sx)/scale,dy=(m.clientY-sy)/scale;
+   if(!rs){const w=n.offsetWidth,hh=n.offsetHeight;q.x=Math.round(Math.max(60-w,Math.min(1860,o.x+dx)));q.y=Math.round(Math.max(60-hh,Math.min(1020,o.y+dy)))}
+   else if(i.type==='text')q.h=Math.round(Math.max(16,Math.min(500,o.h+dy)));
+   else{q.w=Math.round(Math.max(80,o.w+dx));q.h=Math.round((i.type==='image'||i.type==='game')?q.w*o.h/o.w:Math.max(60,o.h+dy))}
+   place(i)};
+  n.onpointerup=n.onpointercancel=()=>{n.onpointermove=null;save()}};
+ stage.append(n);place(i);
+}
+function select(id){sel=id;S.items.forEach(place);const i=S.items.find(x=>x.id===id),t=i&&i.type==='text';$('textedit').hidden=!t;if(t){$('tval').value=i.text;$('tcol').value=i.color}$('selbox').hidden=!i;if(i){$('selname').textContent=label(i);$('op').value=P(i).op??1}}
+$('main').addEventListener('pointerdown',e=>{if(e.target===stage||e.target===$('main'))select(null)});
+function layers(){const L=$('layers');L.replaceChildren();[...S.items].reverse().forEach(i=>{const r=el('div','lay'+(P(i).off?' off':'')),b=(t,a,f)=>{const x=el('button','',t);if(a){x.title=a;x.setAttribute('aria-label',a+': '+label(i))}x.onclick=()=>{f();S.items.forEach(place);layers();save()};r.append(x)};
+ b(label(i),'',()=>select(i.id));
+ b(P(i).off?'Toon':'Verberg','',()=>{W(i).off=!P(i).off;extras()});
+ b('↑','Naar voren',()=>{const k=S.items.indexOf(i);if(k<S.items.length-1){S.items.splice(k,1);S.items.splice(k+1,0,i)}});
+ if(i.type==='image'||i.type==='text')b('✕','Verwijderen',()=>{S.items=S.items.filter(x=>x!==i);nodes[i.id].remove();delete nodes[i.id];if(sel===i.id)select(null);if(i.type==='image')idb('readwrite',s=>s.delete(i.id))});
+ else b('↓','Naar achteren',()=>{const k=S.items.indexOf(i);if(k>0){S.items.splice(k,1);S.items.splice(k-1,0,i)}});
+ L.append(r)})}
+const only=i=>{if(S.scene==='game')for(const k of['cam','break'])(S.over[k]??={})[i.id]={off:true};else{i.off=true;W(i).off=false}};
+const uid=()=>'i'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+async function addImage(f){if(!f||!f.type.startsWith('image/'))return;const u=URL.createObjectURL(f),g=new Image();g.src=u;try{await g.decode()}catch{return}const w0=g.naturalWidth||400,h0=g.naturalHeight||400,k=Math.min(1,600/w0,500/h0);URL.revokeObjectURL(u);
+ const i={id:uid(),type:'image',name:f.name||'Plaatje',x:660,y:300,w:Math.round(w0*k),h:Math.round(h0*k)};await idb('readwrite',s=>s.put(f,i.id));only(i);S.items.push(i);make(i);select(i.id);layers();save()}
+$('addimg').onclick=()=>$('file').click();
+$('file').onchange=async e=>{for(const f of [...e.target.files])await addImage(f);e.target.value=''};
+addEventListener('dragover',e=>e.preventDefault());
+addEventListener('drop',async e=>{e.preventDefault();for(const f of [...e.dataTransfer.files])await addImage(f)});
+addEventListener('paste',async e=>{for(const f of [...e.clipboardData.files])await addImage(f)});
+$('addtxt').onclick=()=>{const i={id:uid(),type:'text',text:'Nieuwe tekst',color:'#ffffff',x:700,y:480,h:64};only(i);S.items.push(i);make(i);select(i.id);layers();save();$('tval').focus();$('tval').select()};
+const curText=()=>S.items.find(x=>x.id===sel&&x.type==='text');
+$('tval').oninput=e=>{const i=curText();if(!i)return;i.text=e.target.value||' ';nodes[i.id].querySelector('span').textContent=i.text;layers();save()};
+$('tcol').oninput=e=>{const i=curText();if(!i)return;i.color=e.target.value;place(i);save()};
+let rT;$('reset').onclick=e=>{const b=e.target;if(!rT){b.textContent='Zeker? Klik nog een keer';rT=setTimeout(()=>{rT=0;b.textContent='Indeling herstellen'},3000);return}
+ clearTimeout(rT);rT=0;b.textContent='Indeling herstellen';if(S.scene==='game')layout().forEach(d=>{const i=S.items.find(x=>x.id===d.id);delete i.op;Object.assign(i,{off:false},d)});else{const v=S.over[S.scene];layout().forEach(d=>delete v[d.id]);Object.assign(v,overs()[S.scene])}S.items.forEach(place);layers();save()};
+
+/* deaths */
+function deaths(hit){const c=S.bosses[S.cur],n=nodes.deaths,b=n.querySelector('b'),t=S.bosses.reduce((a,x)=>a+x.d,0);
+ b.textContent=c.d;n.querySelector('.nm').textContent=c.n;n.querySelector('.tot').textContent=`${t} ${t===1?'death':'deaths'} totaal`;
+ if(hit){if(S.x.ban&&S.x.dt)banner(S.x.dt,'var(--ember)');b.classList.remove('hit');void b.offsetWidth;b.classList.add('hit')}
+ const s=$('boss');s.replaceChildren(...S.bosses.map((x,k)=>{const o=el('option','',(x.done?'✓ ':'')+x.n+(x.d?` (${x.d})`:''));o.value=k;return o}));s.value=S.cur;
+ if(document.activeElement!==$('count'))$('count').value=c.d;$('beat').textContent=c.done?'Toch niet':'Verslagen';save()}
+const add=d=>{const c=S.bosses[S.cur];c.d=Math.max(0,c.d+d);deaths(d>0)};
+const step=d=>{S.cur=(S.cur+d+S.bosses.length)%S.bosses.length;deaths()};
+const beat=()=>{const c=S.bosses[S.cur];if(S.cur===0)return;c.done=!c.done;if(c.done){if(S.x.ban)banner(c.n+' verslagen','var(--gold)');for(let k=1;k<=S.bosses.length;k++){const j=(S.cur+k)%S.bosses.length;if(j&&!S.bosses[j].done){S.cur=j;break}}}deaths()};
+$('plus').onclick=()=>add(1);$('minus').onclick=()=>add(-1);$('next').onclick=()=>step(1);$('prev').onclick=()=>step(-1);$('beat').onclick=beat;
+$('boss').onchange=e=>{S.cur=+e.target.value;deaths()};
+$('count').oninput=e=>{S.bosses[S.cur].d=Math.max(0,Math.min(99999,Math.floor(+e.target.value)||0));deaths()};
+$('addboss').onclick=()=>{const v=$('newboss').value.trim();if(!v)return;S.bosses.push({n:v,d:0,done:false});S.cur=S.bosses.length-1;$('newboss').value='';deaths()};
+$('newboss').onkeydown=e=>{if(e.key==='Enter')$('addboss').click()};
+
+/* livebeeld en toetsen */
+function live(){document.body.classList.toggle('live');document.activeElement?.blur();select(null);fit()}
+$('live').onclick=live;
+let idleT;addEventListener('pointermove',()=>{document.body.classList.remove('idle');clearTimeout(idleT);idleT=setTimeout(()=>document.body.classList.add('idle'),2000)});
+const ACT={death:['Death erbij',()=>add(1),['ArrowUp','+','=']],undo:['Death eraf',()=>add(-1),['ArrowDown','-']],next:['Volgende boss',()=>step(1),['ArrowRight']],prev:['Vorige boss',()=>step(-1),['ArrowLeft']],beat:['Boss verslagen',beat,['v']],game:['Scherm: game',()=>scene('game'),['1']],cam:['Scherm: camera groot',()=>scene('cam'),['2']],pause:['Scherm: pauze',()=>scene('break'),['3']],camoff:['Camera aan of uit',()=>camToggle(),['c']],mute:['Geluid aan of uit',()=>muteToggle(),['m']],live:['Paneel tonen of verbergen',live,['h']]};
+const keysOf=a=>S.keys[a]||ACT[a][2],norm=e=>e.key.length===1?e.key.toLowerCase():e.key;
+const nice=k=>({ArrowUp:'↑',ArrowDown:'↓',ArrowLeft:'←',ArrowRight:'→',' ':'Spatie'}[k]||(k.length===1?k.toUpperCase():k));
+const keyText=a=>keysOf(a).filter(k=>k!=='=' || S.keys[a]).map(nice).join(' of ')||'Geen';
+let rec=null;
+function drawKeys(){$('keys').replaceChildren(...Object.keys(ACT).map(a=>{const d=el('div','key'),b=el('button',rec===a?'rec':'',rec===a?'Druk een toets':keyText(a));b.setAttribute('aria-label',ACT[a][0]+': '+keyText(a)+', veranderen');b.onclick=()=>{rec=rec===a?null:a;drawKeys();if(rec)say('kstat','Druk op de toets voor "'+ACT[a][0]+'". Escape annuleert.')};d.append(el('span','',ACT[a][0]),b);return d}));$('hk').textContent=keyText('live');$('live').textContent=`Livebeeld tonen (${keyText('live')})`}
+$('kreset').onclick=()=>{S.keys={};rec=null;drawKeys();extras();say('kstat','Standaardtoetsen staan weer aan.','ok');save()};
+function setKey(e){e.preventDefault();e.stopPropagation();const k=norm(e);if(k==='Escape'){rec=null;drawKeys();return say('kstat','Niets veranderd.')}
+ if(['Shift','Control','Alt','Meta','CapsLock','Dead'].includes(k))return;
+ if(['Tab','Enter'].includes(k)||e.metaKey||e.ctrlKey)return say('kstat','Deze toets kan niet. Kies een andere.','bad');
+ let from='';for(const a in ACT)if(a!==rec&&keysOf(a).includes(k)){S.keys[a]=keysOf(a).filter(x=>x!==k);from=ACT[a][0]}
+ S.keys[rec]=[k];say('kstat',`${nice(k)} is nu "${ACT[rec][0]}".`+(from?` Dat was "${from}".`:''),'ok');rec=null;document.activeElement?.blur();drawKeys();extras();save()}
+addEventListener('keydown',e=>{const t=e.target;if(rec)return setKey(e);
+ if(e.repeat||e.metaKey||e.ctrlKey||e.altKey||/^(TEXTAREA|SELECT)$/.test(t.tagName)||(t.tagName==='INPUT'&&t.type!=='checkbox'))return;
+ const k=norm(e),a=Object.keys(ACT).find(a=>keysOf(a).includes(k));if(a){e.preventDefault();ACT[a][1]()}});
+document.querySelectorAll('aside select').forEach(s=>s.addEventListener('change',()=>s.blur()));
+
+/* beeld en geluid */
+const pick=(k,s)=>{S.dev[k]=s.value;S.lab[k]=s.value?s.selectedOptions[0].text:'';save()};
+const streams={},md=navigator.mediaDevices,why=e=>({NotAllowedError:'Chrome of macOS geeft geen toestemming. Kijk bij Systeeminstellingen > Privacy en beveiliging.',NotReadableError:'Het apparaat is al in gebruik. Zet het uit in Discord en probeer opnieuw.',NotFoundError:'Apparaat niet gevonden. Zit de kabel er goed in?',OverconstrainedError:'Dit apparaat is niet meer aangesloten.'}[e.name]||'Lukt niet: '+(e.message||e.name));
+async function devices(){if(!md)return say('vstat','Open deze pagina via https of als bestand in Chrome.','bad');
+ const d=await md.enumerateDevices();for(const[k,kind]of[['game','videoinput'],['cam','videoinput'],['a1','audioinput'],['a2','audioinput']]){const s=$('s-'+k),none=el('option','','Geen');none.value='';
+ const list=d.filter(x=>x.kind===kind&&x.deviceId);s.replaceChildren(none,...list.map((x,n)=>{const o=el('option','',x.label||'Apparaat '+(n+1));o.value=x.deviceId;return o}));
+ if(S.dev[k]&&!list.some(x=>x.deviceId===S.dev[k])&&S.lab[k]){const x=list.find(x=>x.label===S.lab[k]);if(x){S.dev[k]=x.deviceId;save()}}
+ if(S.dev[k]&&!list.some(x=>x.deviceId===S.dev[k])&&list.length){const o=el('option','','Niet aangesloten');o.value=S.dev[k];s.append(o)}
+ s.value=S.dev[k]||''}
+ return d.some(x=>x.label)}
+$('perm').onclick=async()=>{if(!md)return devices();let err;for(const c of[{video:true},{audio:true}])try{(await md.getUserMedia(c)).getTracks().forEach(t=>t.stop())}catch(e){err=e}
+ await devices();err?say('vstat',why(err),'bad'):say('vstat','Toestemming gegeven. Kies nu je apparaten.','ok')};
+const seq={};
+async function video(k){const my=seq[k]=(seq[k]||0)+1;streams[k]?.getTracks().forEach(t=>t.stop());delete streams[k];const n=nodes[k],v=n.querySelector('video');v.srcObject=null;n.classList.remove('on');if(!S.dev[k]||(k==='cam'&&S.camOff))return;
+ try{const s=await md.getUserMedia({video:{deviceId:{exact:S.dev[k]},width:{ideal:k==='game'?1920:1280},height:{ideal:k==='game'?1080:720},frameRate:{ideal:k==='game'?60:30}}});
+ if(seq[k]!==my){s.getTracks().forEach(t=>t.stop());return}
+ streams[k]=s;v.srcObject=s;v.play().catch(()=>{});n.classList.add('on');const t=s.getVideoTracks()[0],q=t.getSettings();t.onended=()=>{n.classList.remove('on');say('vstat',NAMES[k]+' is weggevallen. Kies het apparaat opnieuw.','bad')};
+ say('vstat',`${NAMES[k]}: ${q.width}×${q.height}, ${Math.round(q.frameRate||0)} beelden per seconde`,'ok')}catch(e){if(seq[k]===my)say('vstat',NAMES[k]+': '+why(e),'bad')}}
+let ac;const au={};
+async function audio(k){const my=seq[k]=(seq[k]||0)+1;if(au[k]){au[k].s.getTracks().forEach(t=>t.stop());au[k].src.disconnect();au[k].g.disconnect();delete au[k];$('m-'+k).style.transform='scaleX(0)'}if(!S.dev[k])return;
+ try{const s=await md.getUserMedia({audio:{deviceId:{exact:S.dev[k]},echoCancellation:false,noiseSuppression:false,autoGainControl:false,channelCount:{ideal:2}}});
+ if(seq[k]!==my){s.getTracks().forEach(t=>t.stop());return}
+ ac??=new AudioContext({latencyHint:'interactive'});const src=ac.createMediaStreamSource(s),g=ac.createGain(),an=ac.createAnalyser();an.fftSize=1024;au[k]={s,src,g,an};wire(k);src.connect(g);g.connect(ac.destination);src.connect(an);ac.resume();
+ s.getAudioTracks()[0].onended=()=>say('astat','Geluid is weggevallen. Kies het apparaat opnieuw.','bad');
+ say('astat',ac.state==='running'?'Geluid loopt. Beweegt het balkje?':'Klik één keer op de pagina om het geluid te starten.','ok')}catch(e){if(seq[k]===my)say('astat',why(e),'bad')}}
+/* mono: links en rechts optellen, zodat één ingang van een geluidskaart aan beide kanten klinkt */
+function wire(k){const a=au[k];if(!a)return;a.g.channelCountMode='explicit';a.g.channelInterpretation='speakers';a.g.channelCount=S.mono[k]?1:2;a.g.gain.value=S.muted||(k==='a1'&&S.scene==='break'&&S.brk.mute)?0:S.vol[k]*(S.mono[k]?2:1)}
+const buf=new Float32Array(1024);setInterval(()=>{for(const k in au){au[k].an.getFloatTimeDomainData(buf);let p=0;for(const x of buf)p=Math.max(p,Math.abs(x));$('m-'+k).style.transform=`scaleX(${Math.min(1,p)})`}},100);
+for(const e of['pointerdown','keydown'])addEventListener(e,()=>{if(ac&&ac.state!=='running')ac.resume().then(()=>say('astat','Geluid loopt. Beweegt het balkje?','ok'))});
+for(const k of['game','cam'])$('s-'+k).onchange=e=>{pick(k,e.target);video(k)};
+for(const k of['a1','a2']){$('s-'+k).onchange=e=>{pick(k,e.target);audio(k)};$('v-'+k).value=S.vol[k];$('v-'+k).oninput=e=>{S.vol[k]=+e.target.value;wire(k);save()};$('mono-'+k).checked=!!S.mono[k];$('mono-'+k).onchange=e=>{S.mono[k]=e.target.checked;wire(k);save()}}
+$('mirror').onchange=e=>{S.mirror=e.target.checked;nodes.cam.classList.toggle('mirror',S.mirror);save()};
+md?.addEventListener('devicechange',devices);
+
+/* chat */
+const box=()=>nodes.chat.querySelector('.msgs'),chans=new Map();
+function rich(span,text,m){text=text.replace(/<@!?(\d+)>/g,(_,id)=>{const u=(m.mentions||[]).find(x=>x.id===id);return'@'+(u?u.global_name||u.username:'iemand')}).replace(/<#(\d+)>/g,(_,id)=>'#'+(chans.get(id)||'kanaal')).replace(/<@&\d+>/g,'@rol');
+ let p=0;for(const x of text.matchAll(/<a?:(\w+):(\d+)>/g)){const gif=x[0][1]==='a';span.append(text.slice(p,x.index));const g=el('img');g.alt=':'+x[1]+':';g.src=`https://cdn.discordapp.com/emojis/${x[2]}.${gif?'gif':'webp'}?size=64`;span.append(g);p=x.index+x[0].length}span.append(text.slice(p))}
+function show(m){const a=m.author,n=el('div','msg');n.dataset.id=m.id;let av;
+ if(a.id==='0')av=el('span');else{av=el('img');av.alt='';av.src=a.avatar?`https://cdn.discordapp.com/avatars/${a.id}/${a.avatar}.webp?size=64`:`https://cdn.discordapp.com/embed/avatars/${Number((BigInt(a.id)>>22n)%6n)}.png`}
+ const r=el('div'),s=el('span');r.append(el('b','',(m.member&&m.member.nick)||a.global_name||a.username),s);let t=(m.content||'').slice(0,400);if(m.attachments?.length||m.sticker_items?.length)t+=(t?' ':'')+'[plaatje]';if(!t)return;rich(s,t,m);emotes(m.content||'');
+ n.append(av,r);box().append(n);while(box().children.length>12)box().firstChild.remove();if(S.ttl>0)setTimeout(()=>{n.classList.add('gone');setTimeout(()=>n.remove(),700)},S.ttl*1000)}
+$('testmsg').onclick=()=>show({id:'t',author:{id:'0',username:'Testbericht'},content:'Zo ziet een bericht uit Discord eruit 🔥💀'});
+$('ttl').value=S.ttl;$('ttl').onchange=e=>{S.ttl=Math.max(0,+e.target.value||0);save()};
+$('cfs').value=S.cfs;$('cfs').onchange=e=>{S.cfs=Math.max(14,Math.min(80,+e.target.value||28));e.target.value=S.cfs;place(S.items.find(i=>i.id==='chat'));save()};
+$('chan').onchange=e=>{S.chan=e.target.value;save();chatState()};
+function chanList(){const s=$('chan');s.replaceChildren(...[...chans].map(([id,n])=>{const o=el('option','','#'+n);o.value=id;return o}));if(!chans.has(S.chan))S.chan=[...chans].find(([,n])=>/^jasper-?tv$/.test(n))?.[0]||'';s.value=S.chan;save();chatState()}
+const chatState=()=>S.chan?say('dstat','Verbonden met #'+chans.get(S.chan)+'.','ok'):say('dstat',chans.size?'Verbonden. Kies nog een kanaal.':'Verbonden, maar de bot zit nog niet in een server.','bad');
+let ws,hb,seqn=null,acked,want=false,wait=1000,reT;
+function stop(){want=false;clearTimeout(reT);clearInterval(hb);const w=ws;ws=null;w?.close(1000);$('connect').textContent='Verbinden'}
+function start(){const token=$('token').value.trim().replace(/^Bot\s+/i,'');if(!token)return say('dstat','Vul eerst de botcode in.','bad');
+ want=true;$('connect').textContent='Verbreken';say('dstat','Bezig met verbinden…');clearTimeout(reT);clearInterval(hb);seqn=null;
+ const w=ws=new WebSocket('wss://gateway.discord.gg/?v=10&encoding=json'),send=(op,d)=>{if(w.readyState===1)w.send(JSON.stringify({op,d}))};
+ const beatNow=()=>{if(!acked)return w.close(4000);acked=false;send(1,seqn)};
+ w.onmessage=e=>{if(w!==ws)return;const p=JSON.parse(e.data);if(p.s!=null)seqn=p.s;
+  if(p.op===10){acked=true;clearInterval(hb);hb=setInterval(beatNow,p.d.heartbeat_interval*.9);send(2,{token,intents:1|512|32768,properties:{os:'browser',browser:'jasper.tv',device:'jasper.tv'}})}
+  else if(p.op===11)acked=true;else if(p.op===1)send(1,seqn);else if(p.op===7||p.op===9)w.close(4000);
+  else if(p.op===0){const d=p.d;if(p.t==='READY'){wait=1000;chans.clear();setTimeout(()=>{if(w===ws&&!chans.size)chatState()},4000)}
+   else if(p.t==='GUILD_CREATE'){for(const c of d.channels||[])if(c.type===0)chans.set(c.id,c.name);chanList()}
+   else if((p.t==='CHANNEL_CREATE'||p.t==='CHANNEL_UPDATE')&&d.type===0){chans.set(d.id,d.name);chanList()}
+   else if(p.t==='CHANNEL_DELETE'){chans.delete(d.id);chanList()}
+   else if(p.t==='MESSAGE_CREATE'&&d.channel_id===S.chan&&!d.author.bot){if(!vote(d))show(d)}
+   else if(p.t==='MESSAGE_DELETE')[...box().children].find(x=>x.dataset.id===d.id)?.remove()}};
+ w.onclose=e=>{if(w!==ws)return;clearInterval(hb);const f={4004:'Deze botcode klopt niet. Maak een nieuwe aan en plak die hier.',4014:'Zet bij de bot "Message Content Intent" aan en verbind opnieuw.'}[e.code];
+  if(f){ws=null;want=false;$('connect').textContent='Verbinden';return say('dstat',f,'bad')}
+  if(want){say('dstat','Verbinding weg, ik probeer het opnieuw…','bad');reT=setTimeout(start,wait);wait=Math.min(60000,wait*2)}}}
+const keep=()=>{try{$('remember').checked?localStorage.setItem(TKEY,$('token').value.trim()):localStorage.removeItem(TKEY)}catch{}};
+$('remember').onchange=keep;
+$('connect').onclick=()=>{if(want){stop();say('dstat','Niet verbonden.')}else{keep();wait=1000;start()}};
+
+/* schermen */
+function scene(k){if(k==='break'&&S.scene!=='break'&&S.brk.m>0)S.brk.end=Date.now()+S.brk.m*6e4;S.scene=k;select(sel);layers();extras();['a1','a2'].forEach(wire);save()}
+document.querySelectorAll('[data-sc]').forEach(b=>b.onclick=()=>scene(b.dataset.sc));
+function camToggle(){S.camOff=!S.camOff;video('cam');extras();S.items.forEach(place);save()}
+function muteToggle(){S.muted=!S.muted;['a1','a2'].forEach(wire);extras();save()}
+$('camoff').onclick=camToggle;$('mute').onclick=muteToggle;
+const item=id=>S.items.find(i=>i.id===id);
+
+let bgUrl='';
+/* stijl */
+$('theme').append(...Object.entries(THEMES).map(([k,t])=>{const o=el('option','',t[0]);o.value=k;return o}));
+function style(){const q=S.style,z=stage.style;z.setProperty('--gold',q.c1);z.setProperty('--ember',q.c2);z.setProperty('--blk',q.b);z.setProperty('--serif',FONTS[q.f]||FONTS.serif);z.setProperty('--cf',q.f==='serif'?FONTS.sans:FONTS[q.f]);$('theme').value=q.th;$('c1').value=q.c1;$('c2').value=q.c2;$('font').value=q.f;$('blk').value=q.b;$('wv').checked=q.w;const g=q.th==='golf';z.setProperty('--blkc',g?'9 7 48':'12 10 8');z.setProperty('--bg',g?'linear-gradient(#030228,#08045a 55%,#07033f)':'#0b0a0a');waves(true);save()}
+$('wv').onchange=e=>{S.style.w=e.target.checked;style()};
+/* golven: alleen tekenen als er geen game of camera overheen ligt */
+const wc=$('waves').getContext('2d'),calm=matchMedia('(prefers-reduced-motion:reduce)');
+const covered=()=>S.scene==='game'?nodes.game.classList.contains('on'):S.scene==='cam'?nodes.cam.classList.contains('on'):!!bgUrl;
+function waves(force){$('waves').hidden=!S.style.w;if(!S.style.w||(!force&&(calm.matches||covered())))return;const t=performance.now()/1000,N=50,q=S.style;wc.clearRect(0,0,1280,720);
+ const g=wc.createLinearGradient(0,0,1280,0);g.addColorStop(0,q.c1);g.addColorStop(.5,q.th==='golf'?'#8d5bff':q.c1);g.addColorStop(1,q.c2);wc.strokeStyle=g;wc.lineJoin='round';
+ for(let j=0;j<N;j++){const d=j/37,y=x=>250+d**1.5*470+(26+80*d)*(Math.sin(x*.0062-d*4.2+t*.28)+.55*Math.sin(x*.0115+d*6.5-t*.2)+.35*Math.sin(x*.003+d*9+t*.13));
+  wc.globalAlpha=Math.min(.8,.16+.62*d);wc.lineWidth=.8+1.5*d;wc.beginPath();for(let x=-20;x<=1300;x+=20)wc.lineTo(x,y(x));wc.stroke();
+  for(let k=0;k<13;k++){const h=Math.abs(Math.sin(j*127.1+k*311.7)*43758.5)%1,x=(h*1320+t*(5+8*d)+k*101)%1320-20;wc.globalAlpha=Math.min(1,.35+.65*d)*(.55+.45*Math.sin(t*1.1+h*40));wc.fillStyle=h>.55?q.c2:h>.2?q.c1:'#fff';wc.beginPath();wc.arc(x,y(x),1.2+2.9*d*(.5+h/2),0,7);wc.fill()}}
+ wc.globalAlpha=1}
+setInterval(()=>waves(),40);
+$('theme').onchange=e=>{const t=THEMES[e.target.value];Object.assign(S.style,{th:e.target.value,c1:t[1],c2:t[2],f:t[3]});style()};
+for(const[a,b]of[['c1','c1'],['c2','c2'],['font','f'],['blk','b']])$(a).oninput=e=>{S.style[b]=b==='b'?+e.target.value:e.target.value;style()};
+
+/* gekozen blok */
+['Linksboven','Boven','Rechtsboven','Links','Midden','Rechts','Linksonder','Onder','Rechtsonder'].forEach((t,k)=>{const b=el('button','','↖↑↗←•→↙↓↘'[k]);b.title=t;b.setAttribute('aria-label',t);b.onclick=()=>{const i=item(sel);if(!i)return;const n=nodes[i.id],w=1920-n.offsetWidth,h=1080-n.offsetHeight,c=k%3,r=k/3|0,q=W(i);q.x=Math.round([Math.min(40,w),w/2,w-Math.min(40,w)][c]);q.y=Math.round([Math.min(40,h),h/2,h-Math.min(40,h)][r]);place(i);save()};$('grid9').append(b)});
+$('op').oninput=e=>{const i=item(sel);if(!i)return;W(i).op=+e.target.value;place(i);save()};
+
+/* pauze, lichtkrant, klok, poll */
+async function bg(){const b=await idb('readonly',s=>s.get('pausebg'));if(bgUrl)URL.revokeObjectURL(bgUrl);bgUrl=b?URL.createObjectURL(b):'';nodes.pause.dataset.bg=bgUrl;pauseBg()}
+function pauseBg(){nodes.pause.style.backgroundImage=bgUrl?`linear-gradient(#0006,#0006),url("${bgUrl}")`:''}
+const place0=place;place=function(i){place0(i);if(i.type==='pause')pauseBg();if(i.type==='ticker')nodes.ticker.style.setProperty('--dur',14+S.x.tk.length/7+'s')};
+$('b-bg').onclick=()=>$('b-file').click();$('b-file').onchange=async e=>{const f=e.target.files[0];if(f&&f.type.startsWith('image/'))await idb('readwrite',s=>s.put(f,'pausebg'));e.target.value='';bg()};
+$('b-no').onclick=async()=>{await idb('readwrite',s=>s.delete('pausebg'));bg()};
+for(const[a,k]of[['b-t','t'],['b-s','s']])$(a).oninput=e=>{S.brk[k]=e.target.value;extras();save()};
+$('b-m').onchange=e=>{S.brk.m=Math.max(0,Math.min(180,+e.target.value||0));S.brk.end=S.brk.m?Date.now()+S.brk.m*6e4:0;clock();save()};
+$('b-mute').onchange=e=>{S.brk.mute=e.target.checked;wire('a1');save()};
+for(const[a,k]of[['x-emo','emo'],['x-ban','ban']])$(a).onchange=e=>{S.x[k]=e.target.checked;save()};
+$('x-dt').oninput=e=>{S.x.dt=e.target.value;save()};$('x-tk').oninput=e=>{S.x.tk=e.target.value;extras();save()};
+const flip=id=>()=>{const i=item(id);W(i).off=!P(i).off;place(i);layers();extras();save()};$('x-tko').onclick=flip('ticker');$('x-tmo').onclick=flip('timer');
+const played=()=>S.tm.ms+(S.tm.at?Date.now()-S.tm.at:0);
+$('x-tmr').onclick=()=>{if(S.tm.at)S.tm={ms:played(),at:0};else S.tm.at=Date.now();extras();save()};
+$('x-tmz').onclick=()=>{S.tm={ms:0,at:S.tm.at?Date.now():0};clock();save()};
+const two=n=>String(n).padStart(2,'0'),hms=t=>{t=Math.max(0,Math.floor(t/1000));const h=t/3600|0;return(h?h+':':'')+two((t%3600)/60|0)+':'+two(t%60)};
+function clock(){nodes.timer.firstChild.textContent=hms(played());const l=S.brk.end-Date.now();nodes.pause.querySelector('.pc').textContent=S.brk.m>0&&l>0?hms(l+999):''}
+setInterval(clock,500);
+let votes=new Map();
+function drawPoll(){const b=nodes.poll.firstChild;b.replaceChildren();place(item('poll'));$('p-go').textContent=S.poll?'Poll weghalen':'Poll starten';if(!S.poll)return;b.append(el('h3','',S.poll.q));const c=S.poll.o.map((_,k)=>[...votes.values()].filter(v=>v===k).length);S.poll.o.forEach((o,k)=>{const d=el('div'),p=el('p'),i=el('i');p.append(el('span','',`${k+1}. ${o}`),el('span','',c[k]));i.style.width=(votes.size?100*c[k]/votes.size:0)+'%';d.append(p,i);b.append(d)})}
+$('p-go').onclick=()=>{if(S.poll)S.poll=null;else{const o=$('p-o').value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,5);if(!$('p-q').value.trim()||o.length<2){$('p-go').textContent='Vul een vraag en 2 antwoorden in';return}S.poll={q:$('p-q').value.trim(),o};votes=new Map()}drawPoll();save()};
+function vote(m){const v=/^\s*([1-5])\s*$/.exec(m.content||'');if(!S.poll||!v||+v[1]>S.poll.o.length)return false;votes.set(m.author.id,v[1]-1);drawPoll();return true}
+function extras(){const n=nodes.pause;n.querySelector('.pt').textContent=S.brk.t;n.querySelector('.ps').textContent=S.brk.s;const t=nodes.ticker.querySelector('span');t.textContent=S.x.tk;nodes.ticker.style.setProperty('--dur',Math.max(14,14+S.x.tk.length/7)+'s');
+ document.querySelectorAll('[data-sc]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.sc===S.scene);const a={game:'game',cam:'cam',break:'pause'}[b.dataset.sc];b.textContent=keyText(a)+' '+{game:'Game',cam:'Camera',break:'Pauze'}[b.dataset.sc]});$('camoff').setAttribute('aria-pressed',S.camOff);$('camoff').textContent=`Camera ${S.camOff?'aan':'uit'} (${keyText('camoff')})`;$('mute').setAttribute('aria-pressed',S.muted);$('mute').textContent=`Geluid ${S.muted?'aan':'uit'} (${keyText('mute')})`;
+ nodes.cam.querySelector('.tag').textContent=S.camOff?'Webcam staat uit':'Webcam';$('x-tko').setAttribute('aria-pressed',!P(item('ticker')).off);$('x-tmo').setAttribute('aria-pressed',!P(item('timer')).off);$('x-tmr').textContent=S.tm.at?'Klok pauzeren':'Klok starten';clock()}
+
+/* effecten */
+function banner(t,c){$('fx').querySelector('.ban')?.remove();const b=el('div','ban',t);b.style.setProperty('--c',c);$('fx').append(b);setTimeout(()=>b.remove(),3000)}
+let EMO;try{EMO=new RegExp('\\p{RGI_Emoji}','gv')}catch{EMO=/\p{Extended_Pictographic}/gu}
+function emotes(t){if(!S.x.emo)return;const l=[];const rest=t.replace(/<(a?):\w+:(\d+)>/g,(_,a,id)=>{l.push([a,id]);return' '});for(const m of rest.matchAll(EMO))l.push(m[0]);
+ l.slice(0,10).forEach((x,k)=>setTimeout(()=>{if($('fx').querySelectorAll('.emo').length>=40)return;const e=el('div','emo',typeof x==='string'?x:null),t=4+Math.random()*2.5;if(typeof x!=='string'){const g=el('img');g.alt='';g.src=`https://cdn.discordapp.com/emojis/${x[1]}.${x[0]?'gif':'webp'}?size=128`;e.append(g)}
+  e.style.cssText=`left:${100+Math.random()*1620}px;--t:${t}s;--dx:${Math.random()*300-150}px;--ro:${Math.random()*50-25}deg`;$('fx').append(e);setTimeout(()=>e.remove(),t*1000)},k*180))}
+
+/* bewaren en doorsturen */
+const toData=b=>new Promise(r=>{const f=new FileReader;f.onload=()=>r(f.result);f.readAsDataURL(b)});
+$('exp').onclick=async()=>{const img={};for(const id of['pausebg',...S.items.filter(i=>i.type==='image').map(i=>i.id)]){const b=await idb('readonly',s=>s.get(id));if(b)img[id]=await toData(b)}
+ const a=el('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'jasper.tv',state:{...S,dev:{},lab:{},chan:''},img})],{type:'application/json'}));a.download='jasper-tv-indeling.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);say('istat','Bestand opgeslagen bij je downloads.','ok')};
+$('imp').onclick=()=>$('impf').click();
+$('impf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const o=JSON.parse(await f.text());if(o.app!=='jasper.tv'||!Array.isArray(o.state.items)||!o.state.bosses?.length)throw 0;
+ await idb('readwrite',s=>s.delete('pausebg'));for(const[id,d]of Object.entries(o.img||{})){const[h,b]=d.split(',');const u=Uint8Array.from(atob(b),c=>c.charCodeAt(0));await idb('readwrite',s=>s.put(new Blob([u],{type:h.slice(5).split(';')[0]}),id))}
+ S=merge({...o.state,dev:S.dev,lab:S.lab,chan:S.chan});flush();location.reload()}catch{say('istat','Dit is geen indeling van Jasper.tv.','bad')}};
+
+/* starten */
+S.items.forEach(make);layers();deaths();style();drawKeys();extras();drawPoll();bg();$('b-t').value=S.brk.t;$('b-s').value=S.brk.s;$('b-m').value=S.brk.m;$('b-mute').checked=S.brk.mute;$('x-emo').checked=S.x.emo;$('x-ban').checked=S.x.ban;$('x-dt').value=S.x.dt;$('x-tk').value=S.x.tk;$('mirror').checked=S.mirror;nodes.cam.classList.toggle('mirror',S.mirror);fit();
+try{const t=localStorage.getItem(TKEY);if(t){$('token').value=t;$('remember').checked=true;start()}}catch{}
+devices().then(ok=>{if(ok)for(const k of['game','cam','a1','a2'])if(S.dev[k])(k[0]==='a'?audio:video)(k)});
+</script>
+</body>
+</html>
