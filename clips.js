@@ -61,7 +61,7 @@ const naarClips=()=>{if($('rtop')){if(popN!=='Clips')popSec('Clips')}else naar('
 
 const clipNaam=x=>`jasper-tv clip ${x.n.replace(/[^\p{L}\p{N} ._-]/gu,'').trim()||'stream'} ${new Date(x.t).toLocaleString('sv-SE').slice(0,16).replace(':','.')}.mp4`;
 async function clipNaarDc(x,b,knop){const h=lvHook();if(!h)return clipZeg('Er is nog geen Discord-kanaal ingesteld. Dat doe je bij Kijkers > Live-melding.','bad');knop.disabled=true;clipZeg('Clip wordt naar Discord gestuurd…');
- const f=new FormData();f.append('payload_json',JSON.stringify({username:'Jasper.tv',content:'🎬 Clip: '+x.n.slice(0,120),allowed_mentions:{parse:[]}}));f.append('files[0]',b,clipNaam(x));
+ const f=new FormData();f.append('payload_json',JSON.stringify({username:'Jasper.tv',content:'Clip: '+x.n.slice(0,120),allowed_mentions:{parse:[]}}));f.append('files[0]',b,clipNaam(x));
  try{const r=await fetch('https://discord.com/api/webhooks/'+h+'?wait=true',{method:'POST',body:f});if(!r.ok)throw Error(r.status===413?'de clip is te groot voor deze server':r.status===404?'de webhook bestaat niet meer':'Discord geeft fout '+r.status);const L=clipLijst(),y=L.find(q=>q.k===x.k);if(y){y.dc=1;clipBewaar(L)}clipZeg('De clip staat in Discord.','ok');clipTeken()}catch(e){clipZeg('Versturen lukt niet: '+(e.name==='TypeError'?'geen verbinding':e.message)+'.','bad');knop.disabled=false}}
 
 function clipTeken(){const v=$('cl-l');if(!v)return;const L=clipLijst();v.querySelectorAll('video').forEach(x=>x.src&&URL.revokeObjectURL(x.src));
