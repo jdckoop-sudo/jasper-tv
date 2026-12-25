@@ -517,10 +517,10 @@ body.live #ontwerp{display:none}
 </section>
 </aside>
 
-<script src="achtergronden.js?v=20261225021158"></script><script src="achtergronden2.js?v=20261225021158"></script><script src="ontwikkelaar.js?v=20261225021158"></script><script src="clips.js?v=20261225021158"></script><script src="verzoek.js?v=20261225021158"></script><script src="themabalk.js?v=20261225021158"></script><script src="geluidseditor.js?v=20261225021158"></script><script src="chatterbox.js?v=20261225021158"></script><script src="chatspel.js?v=20261225021158"></script><script src="chatkast.js?v=20261225021158"></script><script src="chatui.js?v=20261225021158"></script><script src="qrcode.js?v=20261225021158"></script><script src="koppeling.js?v=20261225021158"></script>
+<script src="achtergronden.js?v=20261225021452"></script><script src="achtergronden2.js?v=20261225021452"></script><script src="ontwikkelaar.js?v=20261225021452"></script><script src="clips.js?v=20261225021452"></script><script src="verzoek.js?v=20261225021452"></script><script src="themabalk.js?v=20261225021452"></script><script src="geluidseditor.js?v=20261225021452"></script><script src="chatterbox.js?v=20261225021452"></script><script src="chatspel.js?v=20261225021452"></script><script src="chatkast.js?v=20261225021452"></script><script src="chatui.js?v=20261225021452"></script><script src="qrcode.js?v=20261225021452"></script><script src="koppeling.js?v=20261225021452"></script>
 <script>
 "use strict";
-const VERSIE="20261225021158";
+const VERSIE="20261225021452";
 /* in de kijkpagina tekent deze pagina alleen na: niets opslaan, niets bedienen */
 const KIJK=location.hash==='#kijk'&&window.parent!==window;
 const localStorage=KIJK?{getItem:()=>null,setItem(){},removeItem(){}}:(()=>{try{return window.localStorage}catch{return{getItem:()=>null,setItem(){},removeItem(){}}}})();
@@ -1102,7 +1102,11 @@ md?.addEventListener('devicechange',devices);
 const box=()=>nodes.chat.querySelector('.msgs'),chans=new Map();
 const clean=(text,m)=>text.replace(/<@!?(\d+)>/g,(_,id)=>{const u=(m.mentions||[]).find(x=>x.id===id);return'@'+(u?u.global_name||u.username:'iemand')}).replace(/<#(\d+)>/g,(_,id)=>'#'+(chans.get(id)||'kanaal')).replace(/<@&\d+>/g,'@rol');
 function rich(span,text,m){emo(span,clean(text,m))}
-function emo(span,text){ let p=0;for(const x of text.matchAll(/<a?:(\w+):(\d+)>/g)){const gif=x[0][1]==='a';span.append(text.slice(p,x.index));const g=el('img');g.alt=':'+x[1]+':';g.src=`https://cdn.discordapp.com/emojis/${x[2]}.${gif?'gif':'webp'}?size=64`;span.append(g);p=x.index+x[0].length}span.append(text.slice(p))}
+/* Windows heeft geen vlag-emoji's en toont dan alleen letters; daarom tekenen we vlaggen zelf */
+const VLAG=/[\u{1F1E6}-\u{1F1FF}]{2}|\u{1F3F4}[\u{E0061}-\u{E007A}]+\u{E007F}/gu,vlagUrl=t=>'vlaggen/'+[...t].map(c=>c.codePointAt(0).toString(16)).join('-')+'.svg';
+function vlagImg(t){const g=el('img');g.alt=t;g.className='vlag';g.src=vlagUrl(t);g.onerror=()=>g.replaceWith(t);return g}
+function vlagTekst(n,t){let p=0;for(const x of t.matchAll(VLAG)){n.append(t.slice(p,x.index),vlagImg(x[0]));p=x.index+x[0].length}n.append(t.slice(p))}
+function emo(span,text){ let p=0;for(const x of text.matchAll(/<a?:(\w+):(\d+)>/g)){const gif=x[0][1]==='a';vlagTekst(span,text.slice(p,x.index));const g=el('img');g.alt=':'+x[1]+':';g.src=`https://cdn.discordapp.com/emojis/${x[2]}.${gif?'gif':'webp'}?size=64`;span.append(g);p=x.index+x[0].length}vlagTekst(span,text.slice(p))}
 /* alleen hele berichten tonen: wat niet past verdwijnt, en een te lang nieuwste bericht krijgt kleinere letters */
 function chatPas(){const b=box(),H=b.clientHeight,W=b.clientWidth;if(!H||!W)return;const L=[...b.children].filter(n=>n.classList.contains('msg')&&!n.classList.contains('gone')).reverse();b.classList.toggle('smal',W<13*S.cfs);let vol=0,om=false;
  L.forEach((n,i)=>{n.classList.remove('past');n.style.fontSize='';n.style.removeProperty('--rg');if(om)return n.classList.add('past');if(!i){let f=S.cfs;const min=Math.max(15,S.cfs*.6);while(n.offsetHeight>H&&f>min){f=Math.max(min,f-1);n.style.fontSize=f+'px'}if(n.offsetHeight>H){const t=n.querySelector('span'),lh=f*1.3;n.style.setProperty('--rg',Math.max(1,Math.floor((H-(n.offsetHeight-t.offsetHeight))/lh)))}}vol+=n.offsetHeight+(i?10:0);if(vol>H+1&&i){n.classList.add('past');om=true}})}
@@ -1362,7 +1366,7 @@ function extras(){pzMove();const n=nodes.pause;n.querySelector('.pt').textConten
 function banner(t,c,stil){if(!stil)tell({ban:[t,c]});$('fx').querySelector('.ban')?.remove();const b=el('div','ban',t);b.style.setProperty('--c',c);$('fx').append(b);setTimeout(()=>b.remove(),3000)}
 let EMO;try{EMO=new RegExp('\\p{RGI_Emoji}','gv')}catch{EMO=/\p{Extended_Pictographic}/gu}
 function emotes(t,knop){if(!S.x.emo&&!knop)return;const l=[];const rest=t.replace(/<(a?):\w+:(\d+)>/g,(_,a,id)=>{l.push([a,id]);return' '});for(const m of rest.matchAll(EMO))l.push(m[0]);
- l.slice(0,10).forEach((x,k)=>setTimeout(()=>{if($('fx').querySelectorAll('.emo').length>=40)return;const e=el('div','emo',typeof x==='string'?x:null),t=4+Math.random()*2.5;if(typeof x!=='string'){const g=el('img');g.alt='';g.src=`https://cdn.discordapp.com/emojis/${x[1]}.${x[0]?'gif':'webp'}?size=128`;e.append(g)}
+ l.slice(0,10).forEach((x,k)=>setTimeout(()=>{if($('fx').querySelectorAll('.emo').length>=40)return;const vl=typeof x==='string'&&x.search(VLAG)===0,e=el('div','emo',typeof x==='string'&&!vl?x:null),t=4+Math.random()*2.5;if(vl)e.append(vlagImg(x));if(typeof x!=='string'){const g=el('img');g.alt='';g.src=`https://cdn.discordapp.com/emojis/${x[1]}.${x[0]?'gif':'webp'}?size=128`;e.append(g)}
   e.style.cssText=`left:${100+Math.random()*1620}px;--t:${t}s;--dx:${Math.random()*300-150}px;--ro:${Math.random()*50-25}deg`;$('fx').append(e);setTimeout(()=>e.remove(),t*1000)},k*180))}
 
 /* bewaren en doorsturen */

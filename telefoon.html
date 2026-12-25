@@ -6,7 +6,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#06043a">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: https://cdn.discordapp.com; connect-src 'self' wss://broker.emqx.io:8084 wss://broker.hivemq.com:8884">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: https://cdn.discordapp.com; connect-src 'self' wss://broker.emqx.io:8084 wss://broker.hivemq.com:8884">
 <title>Jasper.tv telefoon</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -107,7 +107,7 @@ label{display:block;font-size:14px;color:#b0abe6}label input{margin-top:4px}inpu
 <div id="ctl" hidden role="dialog" aria-label="Controller"><div class="ck1"><b id="ctn"></b><button id="ctd">Sluiten</button></div><canvas id="cts" width="256" height="192" hidden></canvas><div id="ctk"><div id="ctp"></div><div id="ctb"></div></div><div id="ctm"></div></div>
 <div id="pad" hidden role="dialog" aria-label="Tekenen op de stream"><div class="bar kl" id="kl"></div><canvas id="vel" width="960" height="540"></canvas>
 <div class="bar"><button id="dik"></button><button id="gum">Gum</button><button id="terug">Terug</button><button id="wis">Wissen</button><select id="fade" aria-label="Hoe lang blijft het staan"><option value="0">Blijft</option><option value="5">5 sec.</option><option value="15">15 sec.</option><option value="30">30 sec.</option></select><button id="pd">Klaar</button></div></div>
-<script src="koppeling.js?v=20261225021158"></script>
+<script src="koppeling.js?v=20261225021452"></script>
 <script>
 "use strict";
 const $=i=>document.getElementById(i),el=(t,x)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;return e};
@@ -123,7 +123,8 @@ async function versie(){try{laatst=(await(await fetch('versie.json?'+Date.now(),
 setTimeout(versie,1500);setInterval(()=>{if(!document.hidden&&$('pad').hidden&&!vuil)versie()},120000);
 /* tik op een bericht: censureren of een time-out geven */
 function keuze(p,c){const was=p.nextElementSibling?.className==='kz';document.querySelector('.kz')?.remove();if(was)return;const d=el('div'),k=(t,f)=>{const b=el('button',t);b.onclick=()=>{d.remove();f()};return b};d.className='kz';d.append(k('Dit bericht censureren',()=>{doe({cens:c.id});p.remove()}));if(c.u)for(const[s,t]of[['stem','Niet voorlezen'],['alles','Niet op stream'],...(S?.cs?[['spel','Niet meespelen']]:[])]){const r=el('div');r.append(el('span',t),...[5,15,60,0].map(m=>k(m===0?'∞':m===60?'1 u':m+' m',()=>doe({to:[c.u,c.n,s,m]}))));d.append(r)}p.after(d);d.scrollIntoView({block:'nearest'})}
-function praat(c){const b=$('chat');if(!c||b.querySelector(`[data-id="${CSS.escape(c.id)}"]`))return;b.querySelector('.leeg')?.remove();const onder=b.scrollHeight-b.scrollTop-b.clientHeight<60,p=el('p');p.dataset.id=c.id;p.append(el('b',c.n));p.onclick=()=>keuze(p,c);let k=0;const t=String(c.t);for(const x of t.matchAll(/<(a?):(\w+):(\d+)>/g)){p.append(t.slice(k,x.index));const g=el('img');g.alt=':'+x[2]+':';g.src=`https://cdn.discordapp.com/emojis/${x[3]}.${x[1]?'gif':'webp'}?size=48`;p.append(g);k=x.index+x[0].length}p.append(t.slice(k));b.append(p);while(b.children.length>60)b.firstChild.remove();if(onder)b.scrollTop=b.scrollHeight}
+const vl=(n,t)=>{let p=0;for(const x of t.matchAll(/[\u{1F1E6}-\u{1F1FF}]{2}|\u{1F3F4}[\u{E0061}-\u{E007A}]+\u{E007F}/gu)){const g=el('img');g.alt=x[0];g.onerror=()=>g.replaceWith(x[0]);g.src='vlaggen/'+[...x[0]].map(c=>c.codePointAt(0).toString(16)).join('-')+'.svg';n.append(t.slice(p,x.index),g);p=x.index+x[0].length}n.append(t.slice(p))};
+function praat(c){const b=$('chat');if(!c||b.querySelector(`[data-id="${CSS.escape(c.id)}"]`))return;b.querySelector('.leeg')?.remove();const onder=b.scrollHeight-b.scrollTop-b.clientHeight<60,p=el('p');p.dataset.id=c.id;p.append(el('b',c.n));p.onclick=()=>keuze(p,c);let k=0;const t=String(c.t);for(const x of t.matchAll(/<(a?):(\w+):(\d+)>/g)){vl(p,t.slice(k,x.index));const g=el('img');g.alt=':'+x[2]+':';g.src=`https://cdn.discordapp.com/emojis/${x[3]}.${x[1]?'gif':'webp'}?size=48`;p.append(g);k=x.index+x[0].length}vl(p,t.slice(k));b.append(p);while(b.children.length>60)b.firstChild.remove();if(onder)b.scrollTop=b.scrollHeight}
 let lt;$('lv').onclick=e=>{const b=e.target;if(lt){clearTimeout(lt);lt=0;doe({live:1})}else{b.textContent='Zeker? Tik nog een keer';lt=setTimeout(()=>{lt=0;teken()},3000)}};
 $('dcb').onclick=()=>doe({dc:1});
 $('vv').onclick=()=>{doe({ververs:1});$('vv').textContent='Bezig…';setTimeout(()=>location.reload(),2500)};
