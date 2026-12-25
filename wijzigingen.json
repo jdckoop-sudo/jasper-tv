@@ -1,6 +1,7 @@
 {
 "uitleg":"Overzicht van wat wanneer is veranderd. Voeg bij elke nieuwe versie bovenaan een regel toe. s: nieuw, beter of fix. r (route): jasper = feedback van Jasper, jelle = via de Claude-chat van Jelle, claude = zelf gevonden bij het testen.",
 "wijzigingen":[
+{"d":"2026-12-25","t":"02:55","s":"beter","r":"jelle","w":"Spelcomputers bedient de chat alleen nog met de controller in Discord, niet meer met typen"},
 {"d":"2026-12-25","t":"02:45","s":"fix","r":"jelle","w":"Het chatspel is nu ook te zien in het kleine voorbeeld van het regiepaneel"},
 {"d":"2026-12-25","t":"02:40","s":"beter","r":"jelle","w":"De controller in Discord verdwijnt ook als je de browser sluit"},
 {"d":"2026-12-25","t":"02:35","s":"fix","r":"jelle","w":"Vlag-emoji's zijn weer vlaggen, ook op Windows"},
