@@ -1465,6 +1465,39 @@ Gevonden bij het testen ({0})|Found while testing ({0})
 Gevraagd in de Claude-chat ({0})|Requested in the Claude chat ({0})
 Iedereen met de link kan kijken; een nieuwe link maakt de oude ongeldig. {0}|Anyone with the link can watch; a new link disables the old one. {0}
 Speel mee!|Play along!
+Schaken|Chess
+De chat stemt op een zet, jij speelt de andere kleur. Na elk potje wissel je van kleur.|Chat votes for a move, you play the other colour. After every game you swap colours.
+Pion|Pawn
+Paard|Knight
+Loper|Bishop
+Toren|Rook
+Dame|Queen
+Koning|King
+Schaakmat|Checkmate
+Pat|Stalemate
+Schaak!|Check!
+Drie keer dezelfde stelling|Threefold repetition
+50 zetten zonder slag of pion|50 moves without capture or pawn
+Te weinig stukken voor mat|Not enough pieces to mate
+Chat is aan zet|Chat to move
+{0} is aan zet|{0} to move
+De streamer is aan zet|The streamer is to move
+Waarin verandert je pion?|What does your pawn become?
+Open Discord, kanaal #jasper-controller.|Open Discord, channel #jasper-controller.
+Kies een stuk en dan het veld.|Choose a piece, then the square.
+Of typ je zet in de chat, zoals e2e4.|Or type your move in chat, like e2e4.
+Typ je zet in de chat, zoals e2e4 of Pf3.|Type your move in chat, like e2e4 or Nf3.
+laatste zet|last move
+de chat speelt wit|chat plays white
+de chat speelt zwart|chat plays black
+Kies een stuk om te zetten|Choose a piece to move
+Waar moet hij heen?|Where should it go?
+Kies een veld|Choose a square
+slaat|takes
+wordt|becomes
+Deze zet is al voorbij. Kies hierboven opnieuw een stuk.|This move is already over. Choose a piece above again.
+Je stem: {0}. Wil je toch iets anders? Kies dan hierboven opnieuw.|Your vote: {0}. Want something else? Choose again above.
+Je kunt ook op het bord in je streamvenster of in het voorbeeld klikken. Klik een stuk aan en daarna het veld.|You can also click the board in your stream window or in the preview. Click a piece, then the square.
 Lichtkrant op je stream|News ticker on your stream
 Eén bericht komt langs, dan pauze|One message passes by, then a pause
 Bericht blijft even staan, dan pauze|Message stays for a while, then a pause
