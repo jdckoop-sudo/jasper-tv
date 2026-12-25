@@ -30,7 +30,7 @@ const CB={W:null,n:0,wacht:new Map(),rij:[],bezig:false,wie:new Map(),g:null,nu:
  fout(w){const p=CB.plat(w);if(!p)return false;return S.cb.woord.some(v=>{const q=CB.plat(v);return q&&(p===q||(q.length>3&&p.includes(q)))})},
  streep(t,door){if(!S.cb.woord.length)return t;t=t.replace(/<a?:\w+:\d+>|https?:\/\/\S+|[^\s<>]+/g,w=>{if(/^<|^https?:/.test(w))return w;const[,a,b,c]=/^([^\p{L}\d@$]*)(.*?)([.,!?;:)\]"']*)$/su.exec(w)||[,'',w,''];return CB.fout(b)?a+(door||'*'.repeat(Math.max(3,Math.min(8,[...b].length))))+c:w});for(const v of S.cb.woord)if(/\s/.test(v.trim()))t=t.replace(new RegExp(v.trim().replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/\s+/g,'\\s+'),'giu'),door||'***');return t},
  beeld:t=>S.cb.beeld?CB.streep(t):t,
- /* binnenkomend bericht: met bedenktijd ziet Jasper het eerst, en de stream pas daarna */
+ /* binnenkomend bericht: met bedenktijd ziet de streamer het eerst, en de stream pas daarna */
  weer:new Set(),binnen(d){const straf=CB.straf(d.author.id)?.s==='alles',w=S.cb.aan?S.cb.wacht:0,eerst=()=>{const c={id:d.id,u:d.author.id,n:d.member?.nick||d.author.global_name||d.author.username,t:clean([...(d.content||'')].slice(0,400).join(''),d)||'[afbeelding]'};toPhone(c);tell({chats:[c]})},door=()=>{if(CB.weer.has(d.id)||CB.straf(d.author.id)?.s==='alles')return;show(d);tell({msg:d});chatDoe(d.content)};
   if(straf){eerst();CB.merk(d.id,'geweerd');return tell({cbw:d.id})}vzIn(d);if(!w)return door();eerst();setTimeout(door,w*1000)},
  /* zonder nummer: het bericht dat nu klinkt, anders het volgende, anders het nieuwste in beeld */

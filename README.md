@@ -9,4 +9,4 @@ Zet nooit een Discord-botcode in deze repo.
 
 ## Bijhouden
 
-Elke zichtbare verandering krijgt een regel bovenaan `wijzigingen.json` (datum, tijd, soort, route en tekst). Verwerkte feedback van Jasper komt in hetzelfde bestand onder `feedback`. Het developerdashboard leest dit bestand; openen met zes snelle klikken op de geluidsknop. Zet er nooit codes, webhooks of privégegevens in, want de repo is openbaar.
+Elke zichtbare verandering krijgt een regel bovenaan `wijzigingen.json` (datum, tijd, soort, route en tekst). Verwerkte feedback van streamers komt in hetzelfde bestand onder `feedback`. Het developerdashboard leest dit bestand; openen met zes snelle klikken op de geluidsknop. Zet er nooit codes, webhooks of privégegevens in, want de repo is openbaar.

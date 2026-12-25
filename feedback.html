@@ -35,13 +35,13 @@ button.b{background:none;color:#f0eeff;border-color:#4640b0;font-weight:400}
 <div class="r"><button type="submit" id="send" hidden>Verstuur mijn feedback</button><button type="button" id="copy">Kopieer mijn feedback</button><button type="button" class="b" id="clr">Leegmaken</button></div>
 <p id="st" role="status"></p>
 <textarea id="out" readonly hidden aria-label="Je feedback"></textarea>
-<p><small>Je browser- en macOS-gegevens gaan mee, zodat we een fout sneller vinden. Er wordt pas iets verstuurd als je op de knop klikt. Plak je de tekst zelf in Discord, doe dat dan niet in #jasper-tv, want dan komt het in beeld.</small></p>
+<p><small>Je streamnaam en browsergegevens gaan mee, zodat we een fout sneller vinden. Er wordt pas iets verstuurd als je op de knop klikt. Plak je de tekst zelf in Discord, doe dat dan niet in #jasper-tv, want dan komt het in beeld.</small></p>
 </form>
 <p><a href="./">Terug naar Jasper.tv</a></p>
-<details><summary>Voor Jelle: versturen instellen</summary>
-<ol><li>Kies in Discord een kanaal voor de feedback, het liefst een dat alleen jullie zien.</li><li>Ga naar Kanaal bewerken, Integraties, Webhooks, maak een webhook en kopieer de URL.</li><li>Plak hem hier en stuur Jasper de link in een privébericht. Opent hij die één keer, dan heeft hij een verstuurknop.</li></ol>
+<details><summary>Voor de beheerder: versturen instellen</summary>
+<ol><li>Kies in Discord een kanaal voor de feedback, het liefst een dat alleen jullie zien.</li><li>Ga naar Kanaal bewerken, Integraties, Webhooks, maak een webhook en kopieer de URL.</li><li>Plak hem hier en stuur de streamer de link in een privébericht. Wie die één keer opent, krijgt een verstuurknop.</li></ol>
 <p><label for="hk">Webhook-URL</label><br><input id="hk" type="password" autocomplete="off" style="box-sizing:border-box;width:100%;padding:10px;background:#07052e;color:inherit;border:1px solid #4640b0;border-radius:4px;font:inherit"></p>
-<button type="button" class="b" id="hl">Bewaren en link voor Jasper kopiëren</button><p id="hs" role="status"></p></details>
+<button type="button" class="b" id="hl">Bewaren en link kopiëren</button><p id="hs" role="status"></p></details>
 </main>
 <script>
 const Q=['Ik zie mijn game','Ik zie mijn webcam','Ik hoor de game','Kijkers horen de game','Het beeld loopt soepel','De chat komt in beeld','Emotes komen in beeld','Spotify is te horen','Het nummer staat in beeld','De sneltoetsen werken'],A=['Ja','Nee','Niet getest'],K='jaspertv.feedback',$=i=>document.getElementById(i);
@@ -52,10 +52,11 @@ try{put(JSON.parse(localStorage.getItem(K))||{})}catch{}
 $('f').oninput=()=>{try{localStorage.setItem(K,JSON.stringify(get()))}catch{}};
 function tekst(){const d=get();
  if(!d.a.some(Boolean)&&!d.bad.trim()&&!d.idea.trim()){$('st').textContent='Vul eerst iets in.';return''}
- const t=['**Feedback Jasper.tv**',...A.map(a=>[a,Q.filter((_,i)=>d.a[i]===a)]).filter(x=>x[1].length).map(([a,l])=>`**${a}:** ${l.join(', ')}`),d.bad.trim()&&`**Ging mis:** ${d.bad.trim()}`,d.idea.trim()&&`**Wens:** ${d.idea.trim()}`,'`'+navigator.userAgent.replace(/^.*(Chrome\/\d+).*$/,'$1')+' '+(localStorage.getItem('jaspertv.staat')||'').replace(/[`"{}]/g,'').slice(0,220)+'`'].filter(Boolean).join('\n');
+ let wie='';try{wie=String(JSON.parse(localStorage.getItem('jaspertv.state')||'{}').naam||'').replace(/[*_`~|<>@]/g,'').slice(0,24)}catch{}
+ const t=['**Feedback Jasper.tv**'+(wie?' van '+wie:''),...A.map(a=>[a,Q.filter((_,i)=>d.a[i]===a)]).filter(x=>x[1].length).map(([a,l])=>`**${a}:** ${l.join(', ')}`),d.bad.trim()&&`**Ging mis:** ${d.bad.trim()}`,d.idea.trim()&&`**Wens:** ${d.idea.trim()}`,'`'+navigator.userAgent.replace(/^.*(Chrome\/\d+).*$/,'$1')+' '+(localStorage.getItem('jaspertv.staat')||'').replace(/[`"{}]/g,'').slice(0,220)+'`'].filter(Boolean).join('\n');
  return t}
-async function kopie(){const t=tekst();if(!t)return;$('out').value=t;try{await navigator.clipboard.writeText(t);$('out').hidden=true;$('st').textContent='Gekopieerd. Plak het nu in een privébericht aan Jelle op Discord.'}catch{$('out').hidden=false;$('out').select();$('st').textContent='Kopieer de tekst hieronder zelf.'}}
-/* versturen: de webhook staat niet in de code, maar komt uit de link die Jelle stuurt */
+async function kopie(){const t=tekst();if(!t)return;$('out').value=t;try{await navigator.clipboard.writeText(t);$('out').hidden=true;$('st').textContent='Gekopieerd. Plak het nu in een privébericht aan de beheerder op Discord.'}catch{$('out').hidden=false;$('out').select();$('st').textContent='Kopieer de tekst hieronder zelf.'}}
+/* versturen: de webhook staat niet in de code, maar komt uit de link van de beheerder */
 const H='jaspertv.webhook',R=/^(\d{15,22})\/([\w-]{50,100})$/;let hook='';
 try{const m=/^#hook=(.+)$/.exec(location.hash);if(m){history.replaceState(null,'',location.pathname);if(R.test(m[1]))localStorage.setItem(H,m[1])}hook=localStorage.getItem(H)||''}catch{}
 const toon=()=>{$('send').hidden=!R.test(hook);$('copy').className=$('send').hidden?'':'b'};toon();

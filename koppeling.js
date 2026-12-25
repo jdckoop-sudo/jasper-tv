@@ -1,4 +1,4 @@
-/* Koppeling tussen de MacBook en de telefoon.
+/* Koppeling tussen de computer en de telefoon.
    Berichten gaan versleuteld (AES-GCM) via openbare MQTT-doorgeefdiensten. De sleutel staat alleen in de QR-code. */
 "use strict";
 self.Koppeling=(()=>{

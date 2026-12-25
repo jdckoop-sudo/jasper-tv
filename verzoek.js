@@ -1,4 +1,4 @@
-/* Verzoeknummers: kijkers typen !nummer met een titel of link, Jasper keurt goed en speelt af.
+/* Verzoeknummers: kijkers typen !nummer met een titel of link, de streamer keurt goed en speelt af.
    Werkt zonder Spotify-account of API. De titel bij een link komt uit het voorbeeld dat Discord zelf bij de link maakt. */
 "use strict";
 const VZRE=/^\s*!(?:nummer|verzoek|sr|song)\s+([\s\S]{2,300})/i;
