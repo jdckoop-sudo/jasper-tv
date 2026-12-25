@@ -1474,6 +1474,8 @@ Nummer, artiest en plek op het scherm tonen|Show song, artist and place on scree
 Elk nieuw nummer groot aankondigen|Announce every new song in large text
 De radio staat aan.|The radio is on.
 Nu: {0}|Now: {0}
+Ook de vorige twee en de volgende twee nummers tonen|Also show the previous two and the next two songs
+Hiervoor|Before
 Live vanuit het Top 2000 Café|Live from the Top 2000 Café
 Klik om mee te luisteren|Click to listen along
 Verbinding met de zender kwijt, ik probeer het opnieuw…|Lost connection to the station, trying again…
