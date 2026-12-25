@@ -1,6 +1,14 @@
 {
 "uitleg":"Overzicht van wat wanneer is veranderd. Voeg bij elke nieuwe versie bovenaan een regel toe. s: nieuw, beter of fix. r (route): jasper = feedback van Jasper, jelle = via de Claude-chat van Jelle, claude = zelf gevonden bij het testen.",
 "wijzigingen":[
+{"d":"2026-12-25","t":"02:20","s":"nieuw","r":"jelle","w":"Telefoon als controller, met het aanraakscherm van de DS"},
+{"d":"2026-12-25","t":"02:20","s":"nieuw","r":"jelle","w":"Controller met knoppen naar Discord sturen"},
+{"d":"2026-12-25","t":"02:20","s":"nieuw","r":"jelle","w":"Zelf de kleur van je Game Boy of DS kiezen"},
+{"d":"2026-12-25","t":"02:00","s":"nieuw","r":"jelle","w":"Spelbibliotheek met eigen spellen voor Game Boy, Color, Advance, DS, NES, Super Nintendo en Sega"},
+{"d":"2026-12-25","t":"02:00","s":"nieuw","r":"jelle","w":"Spel afsluiten en later precies verdergaan, met automatisch opslaan elke 15 seconden"},
+{"d":"2026-12-25","t":"02:00","s":"nieuw","r":"jelle","w":"Per persoon aan of uit of een time-out voor meespelen"},
+{"d":"2026-12-25","t":"02:00","s":"nieuw","r":"jelle","w":"Knoppen oproepen in Discord met /spel"},
+{"d":"2026-12-25","t":"02:00","s":"beter","r":"jelle","w":"Lijst met blokken overzichtelijker: in beeld en verborgen naast elkaar"},
 {"d":"2026-12-25","t":"01:40","s":"nieuw","r":"jelle","w":"Chatspellen: zeeslag en boter-kaas-en-eieren tegen de chat"},
 {"d":"2026-12-25","t":"01:40","s":"nieuw","r":"jelle","w":"Game Boy op de stream: chat en Jasper spelen tegelijk, met zichtbare knoppen, eigen spelbestand en opslaan"},
 {"d":"2026-12-25","t":"01:40","s":"beter","r":"jasper","w":"Berichten op de lichtkrant staan dicht achter elkaar"},

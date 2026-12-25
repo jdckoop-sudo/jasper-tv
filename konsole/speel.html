@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><title>Spelcomputer</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' blob: data:; worker-src 'self' blob:; media-src blob:; font-src data:">
+<link rel="stylesheet" href="emulator.css"><style>html,body{margin:0;height:100%;overflow:hidden;background:#000}#spel{width:100vw;height:100vh}</style></head><body><div id="spel"></div>
+<script>
+"use strict";
+/* Dit venster staat onzichtbaar achter de stream. Het rekent één spel uit; chatspel.js leest het beeld, stuurt de knoppen en bewaart alles. */
+const og=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,o){return og.call(this,t,/webgl/.test(t)?{...o,preserveDrawingBuffer:true}:o)};
+const gt=crypto.randomUUID?.bind(crypto);
+</script>
+<script src="src/emulator.js"></script><script src="src/nipplejs.js"></script><script src="src/shaders.js"></script><script src="src/storage.js"></script><script src="src/gamepad.js"></script><script src="src/GameManager.js"></script><script src="src/compression.js"></script>
+<script>
+/* o: {core, naam, rom:Uint8Array, geluid:{ctx,uit}, opties} */
+window.begin=o=>new Promise((klaar,nee)=>{
+ const P=new Proxy(o.geluid.ctx,{get(t,k){if(k==='destination')return o.geluid.uit;if(k==='close'||k==='suspend')return()=>Promise.resolve();const v=t[k];return typeof v==='function'?v.bind(t):v},set(t,k,v){try{t[k]=v}catch{}return true}});
+ window.AudioContext=window.webkitAudioContext=function(){return P};
+ EmulatorJS.prototype.checkForUpdates=()=>{};
+ const e=window.E=new EmulatorJS('#spel',{gameUrl:new File([o.rom],o.naam),dataPath:'',system:o.core,gameName:o.naam,startOnLoad:true,volume:1,disableDatabases:true,disableLocalStorage:true,noAutoFocus:true,defaultOptions:o.opties||{},buttonOpts:{},shaders:{}});
+ const f=e.startGameError;e.startGameError=function(m){nee(Error('de emulator kan dit spel niet openen'));return f.call(this,m)};
+ e.on('start',()=>{klaar(e)});setTimeout(()=>nee(Error('het laden duurt te lang')),45000)});
+</script></body></html>
