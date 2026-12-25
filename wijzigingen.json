@@ -1,6 +1,7 @@
 {
 "uitleg":"Overzicht van wat wanneer is veranderd. Voeg bij elke nieuwe versie bovenaan een regel toe. s: nieuw, beter of fix. r (route): jasper = feedback van Jasper, jelle = via de Claude-chat van Jelle, claude = zelf gevonden bij het testen.",
 "wijzigingen":[
+{"d": "2026-12-25", "t": "21:55", "s": "nieuw", "r": "jelle", "w": "Top 2000 live meeluisteren, met nummer, artiest en plek in de lijst op je stream"},
 {"d": "2026-12-25", "t": "21:35", "s": "nieuw", "r": "jelle", "w": "Schaken tegen de chat: stemmen via Discord of door te typen, pijlen op het bord en alle officiële regels"},
 {"d": "2026-12-25", "t": "21:20", "s": "nieuw", "r": "jelle", "w": "Lichtkrant met losse berichten: aan en uit per bericht, pauze tot 20 minuten, snelheid, afstand, volgorde en drie manieren van tonen"},
 {"d": "2026-12-25", "t": "21:05", "s": "nieuw", "r": "jelle", "w": "Jasper.tv is er in het Engels en Nederlands. Engels is standaard, wisselen kan bij Instellingen, Taal"},

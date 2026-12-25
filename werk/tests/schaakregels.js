@@ -1,0 +1,5 @@
+const fs=require('fs');const src=fs.readFileSync('./schaak.js','utf8').split('CS.Schaak=class')[0];const SK=new Function(src+';return SK')();
+const fen=f=>{const[a,k,r,e,h]=f.split(' ');return{b:a.split('/').flatMap(l=>[...l].flatMap(c=>/\d/.test(c)?Array(+c).fill(''):[c])),k,r:r==='-'?'':r,ep:e==='-'?-1:SK.ix(e),h:+h||0}};
+const perft=(s,d)=>{const L=SK.zetten(s);if(d===1)return L.length;let n=0;for(const z of L)n+=perft(SK.na(s,z),d-1);return n};
+for(const[f,d,v]of[['rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',4,197281],['r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1',3,97862],['8/2p5/3p4/KP5r/1R3p1k/8/4P1P1/8 w - - 0 1',4,43238],['r3k2r/Pppp1ppp/1b3nbN/nP6/BBP1P3/q4N2/Pp1P2PP/R2Q1RK1 w kq - 0 1',3,9467],['rnbq1k1r/pp1Pbppp/2p5/8/2B5/8/PPP1NnPP/RNBQK2R w KQ - 1 8',3,62379]]){const g=perft(fen(f),d);console.log(g===v?'goed':'FOUT',g,v)}
+const s=SK.begin(),L=SK.zetten(s);console.log(['e2e4','e2-e4','E2E4','Pf3','Nf3','e4','e5','hallo','O-O','b4','Nd2'].map(t=>t+':'+SK.lees(t,L,s.b)).join(' '));

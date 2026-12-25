@@ -1465,6 +1465,20 @@ Gevonden bij het testen ({0})|Found while testing ({0})
 Gevraagd in de Claude-chat ({0})|Requested in the Claude chat ({0})
 Iedereen met de link kan kijken; een nieuwe link maakt de oude ongeldig. {0}|Anyone with the link can watch; a new link disables the old one. {0}
 Speel mee!|Play along!
+Luister live mee met NPO Radio 2 en laat op je stream zien welk nummer er nu is, met de plek in de lijst.|Listen live to NPO Radio 2 and show on your stream which song is on, with its place in the list.
+Radio aan|Radio on
+Wie hoort het?|Who hears it?
+Iedereen op je stream|Everyone on your stream
+Alleen jij, in dit paneel|Only you, in this panel
+Nummer, artiest en plek op het scherm tonen|Show song, artist and place on screen
+Elk nieuw nummer groot aankondigen|Announce every new song in large text
+De radio staat aan.|The radio is on.
+Nu: {0}|Now: {0}
+Live vanuit het Top 2000 Café|Live from the Top 2000 Café
+Klik om mee te luisteren|Click to listen along
+Verbinding met de zender kwijt, ik probeer het opnieuw…|Lost connection to the station, trying again…
+Klik één keer in het streamvenster om de radio te horen.|Click once in the stream window to hear the radio.
+Buiten de Top 2000 werkt dit ook: dan zie je gewoon het nummer op Radio 2. Stream je openbaar, dan heb je voor de muziek zelf toestemming nodig. Voor een groepje vrienden kun je ook kiezen voor alleen jij en zet iedereen de radio zelf aan.|This works outside the Top 2000 too: then you simply see the song on Radio 2. If you stream publicly, you need permission for the music yourself. With a group of friends you can also choose only you, and everyone turns on the radio themselves.
 Schaken|Chess
 De chat stemt op een zet, jij speelt de andere kleur. Na elk potje wissel je van kleur.|Chat votes for a move, you play the other colour. After every game you swap colours.
 Pion|Pawn
