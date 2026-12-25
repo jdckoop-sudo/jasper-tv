@@ -609,7 +609,7 @@ body.edit .item.mee,body.edit .item.zet{outline:2px dashed #7a6cf0aa}body.edit .
 
 <section><h2>Extra's</h2>
 <label class="ck"><input type="checkbox" id="x-emo">Emotes uit de chat laten opstijgen</label>
-<label class="ck"><input type="checkbox" id="x-cmd">Kijkers kunnen eenden sturen: typ "eend" of "kill" in de chat</label>
+<label class="ck"><input type="checkbox" id="x-cmd">Kijkers kunnen eenden sturen: typ "eend" of "kill" in de chat, of klik op Eend bij de controller in Discord</label>
 <label class="ck"><input type="checkbox" id="x-ban">Melding bij death en verslagen boss</label>
 <label>Tekst bij een death<input id="x-dt" type="text" maxlength="60"></label>
 <label>Tekst bij de politie<input id="x-pt" type="text" maxlength="60"></label>
@@ -672,10 +672,10 @@ body.edit .item.mee,body.edit .item.zet{outline:2px dashed #7a6cf0aa}body.edit .
 </section>
 </aside>
 
-<script src="taal-en.js?v=20261225224729"></script><script src="taal.js?v=20261225224729"></script><script src="icoontjes.js?v=20261225224729"></script><script src="krant.js?v=20261225224729"></script><script src="radio.js?v=20261225224729"></script><script src="poke.js?v=20261225224729"></script><script src="profiel.js?v=20261225224729"></script><script src="achtergronden.js?v=20261225224729"></script><script src="achtergronden2.js?v=20261225224729"></script><script src="ontwikkelaar.js?v=20261225224729"></script><script src="clips.js?v=20261225224729"></script><script src="verzoek.js?v=20261225224729"></script><script src="themabalk.js?v=20261225224729"></script><script src="geluidseditor.js?v=20261225224729"></script><script src="chatterbox.js?v=20261225224729"></script><script src="chatspel.js?v=20261225224729"></script><script src="chatkast.js?v=20261225224729"></script><script src="schaak.js?v=20261225224729"></script><script src="chatui.js?v=20261225224729"></script><script src="qrcode.js?v=20261225224729"></script><script src="koppeling.js?v=20261225224729"></script>
+<script src="taal-en.js?v=20261226001622"></script><script src="taal.js?v=20261226001622"></script><script src="icoontjes.js?v=20261226001622"></script><script src="krant.js?v=20261226001622"></script><script src="radio.js?v=20261226001622"></script><script src="poke.js?v=20261226001622"></script><script src="profiel.js?v=20261226001622"></script><script src="achtergronden.js?v=20261226001622"></script><script src="achtergronden2.js?v=20261226001622"></script><script src="ontwikkelaar.js?v=20261226001622"></script><script src="clips.js?v=20261226001622"></script><script src="verzoek.js?v=20261226001622"></script><script src="themabalk.js?v=20261226001622"></script><script src="geluidseditor.js?v=20261226001622"></script><script src="chatterbox.js?v=20261226001622"></script><script src="chatspel.js?v=20261226001622"></script><script src="chatkast.js?v=20261226001622"></script><script src="schaak.js?v=20261226001622"></script><script src="chatui.js?v=20261226001622"></script><script src="qrcode.js?v=20261226001622"></script><script src="koppeling.js?v=20261226001622"></script>
 <script>
 "use strict";
-const VERSIE="20261225224729";
+const VERSIE="20261226001622";
 /* in de kijkpagina tekent deze pagina alleen na: niets opslaan, niets bedienen */
 const KIJK=location.hash==='#kijk'&&window.parent!==window;
 const localStorage=KIJK?{getItem:()=>null,setItem(){},removeItem(){}}:(()=>{try{return window.localStorage}catch{return{getItem:()=>null,setItem(){},removeItem(){}}}})();
@@ -1500,7 +1500,7 @@ $('b-m').onchange=e=>pzSet(e.target.value);
 document.querySelectorAll('[data-pm]').forEach(b=>b.onclick=()=>pzSet(b.dataset.pm));document.querySelectorAll('[data-pd]').forEach(b=>b.onclick=()=>pzAdd(+b.dataset.pd));
 const pzPlek=document.createComment('');$('pzsec').before(pzPlek);function pzMove(){const s=$('pzsec'),w=s.parentNode;if(S.scene==='break'){if(w.firstElementChild!==s){w.prepend(s)}}else if(pzPlek.nextSibling!==s)pzPlek.after(s)}
 $('b-mute').onchange=e=>{S.brk.mute=e.target.checked;wire('a1');wire('scr');save()};
-for(const[a,k]of[['x-emo','emo'],['x-ban','ban'],['x-cmd','cmd']])$(a).onchange=e=>{S.x[k]=e.target.checked;save()};
+for(const[a,k]of[['x-emo','emo'],['x-ban','ban'],['x-cmd','cmd']])$(a).onchange=e=>{S.x[k]=e.target.checked;save();if(k==='cmd'&&S.cs.on&&S.cs.chat&&S.cs.zelf)setTimeout(()=>CS.Dc.stuur(),700)/* de knop in Discord gaat mee */};
 $('x-pt').value=S.x.pt;$('x-pt').oninput=e=>{S.x.pt=e.target.value;save()};$('x-dt').oninput=e=>{S.x.dt=e.target.value;save()};$('x-tk').oninput=e=>{S.x.tk=e.target.value;extras();save()};
 const flip=id=>()=>{const i=item(id);W(i).off=!P(i).off;place(i);layers();extras();save()};$('x-tko').onclick=flip('ticker');$('x-tmo').onclick=flip('timer');
 const played=()=>S.tm.ms+(S.tm.at?Date.now()-S.tm.at:0);
@@ -1782,6 +1782,6 @@ if(!KIJK)setTimeout(remoteOn,isBig?0:400);
 setTimeout(()=>{try{if(isBig&&sessionStorage.getItem('jaspertv.kijkaan'))kStart()}catch{}},1200);
 setInterval(()=>{if(asleep||!ac)return;const w=$('toast');if(ac.state==='suspended'&&!regie&&!(isBig&&regieEr())){toast('Klik één keer in dit venster om het geluid te starten.',0);w.dataset.w=1}else if(w.dataset.w){delete w.dataset.w;w.hidden=true}},1000);
 devices().then(ok=>{if(asleep)return;if(ok)for(const k of['game','cam','a1','a2','mi'])if(S.dev[k])(k==='game'||k==='cam'?video:audio)(k);if(isPop&&S.dev.game===SCR)leen()});
-</script><script src="effecten.js?v=20261225224729"></script>
+</script><script src="effecten.js?v=20261226001622"></script>
 </body>
 </html>

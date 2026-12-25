@@ -1256,7 +1256,7 @@ Overgang tussen schermen|Transition between screens
 Kleurige veeg|Colourful wipe
 Vervagen|Fade
 Emotes uit de chat laten opstijgen|Let emotes from chat float up
-Kijkers kunnen eenden sturen: typ "eend" of "kill" in de chat|Viewers can send ducks: type "duck" or "kill" in chat
+Kijkers kunnen eenden sturen: typ "eend" of "kill" in de chat, of klik op Eend bij de controller in Discord|Viewers can send ducks: type "duck" or "kill" in chat, or click Duck on the controller in Discord
 Melding bij death en verslagen boss|Alert on death and beaten boss
 Tekst bij een death|Text on a death
 Tekst bij de politie|Text with the police
