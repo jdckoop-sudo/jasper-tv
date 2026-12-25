@@ -517,10 +517,10 @@ body.live #ontwerp{display:none}
 </section>
 </aside>
 
-<script src="achtergronden.js?v=20261225030101"></script><script src="achtergronden2.js?v=20261225030101"></script><script src="ontwikkelaar.js?v=20261225030101"></script><script src="clips.js?v=20261225030101"></script><script src="verzoek.js?v=20261225030101"></script><script src="themabalk.js?v=20261225030101"></script><script src="geluidseditor.js?v=20261225030101"></script><script src="chatterbox.js?v=20261225030101"></script><script src="chatspel.js?v=20261225030101"></script><script src="chatkast.js?v=20261225030101"></script><script src="chatui.js?v=20261225030101"></script><script src="qrcode.js?v=20261225030101"></script><script src="koppeling.js?v=20261225030101"></script>
+<script src="achtergronden.js?v=20261225030517"></script><script src="achtergronden2.js?v=20261225030517"></script><script src="ontwikkelaar.js?v=20261225030517"></script><script src="clips.js?v=20261225030517"></script><script src="verzoek.js?v=20261225030517"></script><script src="themabalk.js?v=20261225030517"></script><script src="geluidseditor.js?v=20261225030517"></script><script src="chatterbox.js?v=20261225030517"></script><script src="chatspel.js?v=20261225030517"></script><script src="chatkast.js?v=20261225030517"></script><script src="chatui.js?v=20261225030517"></script><script src="qrcode.js?v=20261225030517"></script><script src="koppeling.js?v=20261225030517"></script>
 <script>
 "use strict";
-const VERSIE="20261225030101";
+const VERSIE="20261225030517";
 /* in de kijkpagina tekent deze pagina alleen na: niets opslaan, niets bedienen */
 const KIJK=location.hash==='#kijk'&&window.parent!==window;
 const localStorage=KIJK?{getItem:()=>null,setItem(){},removeItem(){}}:(()=>{try{return window.localStorage}catch{return{getItem:()=>null,setItem(){},removeItem(){}}}})();
@@ -1135,6 +1135,7 @@ function start(){const token=$('token').value.trim().replace(/^Bot\s+/i,'');if(!
    else if(p.t==='GUILD_CREATE'){for(const q of d.roles||[])if(!q.managed&&q.id!==d.id)rollen.set(q.id,q.name);for(const m of d.members||[])if(!m.user.bot)who.set(m.user.id,m.nick||m.user.global_name||m.user.username);for(const x of d.presences||[])presence(x,true);musicList();for(const c of d.channels||[])if(c.type===0)chans.set(c.id,c.name);chanList()}
    else if((p.t==='CHANNEL_CREATE'||p.t==='CHANNEL_UPDATE')&&d.type===0){chans.set(d.id,d.name);chanList()}
    else if(p.t==='CHANNEL_DELETE'){chans.delete(d.id);chanList()}
+   else if(p.t==='MESSAGE_CREATE'&&d.webhook_id)CS.Dc.zie(d);
    else if(p.t==='MESSAGE_CREATE'&&d.channel_id===S.chan&&!d.author.bot&&!d.webhook_id){if(!vote(d)&&!CS.chat(d))CB.binnen(d)}
    else if(p.t==='INTERACTION_CREATE')CS.Dc.in(d);
    else if(p.t==='MESSAGE_UPDATE'&&d.channel_id===S.chan)vzBij(d);
