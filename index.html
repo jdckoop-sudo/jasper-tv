@@ -667,10 +667,10 @@ body.edit .item.mee,body.edit .item.zet{outline:2px dashed #7a6cf0aa}body.edit .
 </section>
 </aside>
 
-<script src="taal-en.js?v=20261225220322"></script><script src="taal.js?v=20261225220322"></script><script src="icoontjes.js?v=20261225220322"></script><script src="krant.js?v=20261225220322"></script><script src="radio.js?v=20261225220322"></script><script src="profiel.js?v=20261225220322"></script><script src="achtergronden.js?v=20261225220322"></script><script src="achtergronden2.js?v=20261225220322"></script><script src="ontwikkelaar.js?v=20261225220322"></script><script src="clips.js?v=20261225220322"></script><script src="verzoek.js?v=20261225220322"></script><script src="themabalk.js?v=20261225220322"></script><script src="geluidseditor.js?v=20261225220322"></script><script src="chatterbox.js?v=20261225220322"></script><script src="chatspel.js?v=20261225220322"></script><script src="chatkast.js?v=20261225220322"></script><script src="schaak.js?v=20261225220322"></script><script src="chatui.js?v=20261225220322"></script><script src="qrcode.js?v=20261225220322"></script><script src="koppeling.js?v=20261225220322"></script>
+<script src="taal-en.js?v=20261225220541"></script><script src="taal.js?v=20261225220541"></script><script src="icoontjes.js?v=20261225220541"></script><script src="krant.js?v=20261225220541"></script><script src="radio.js?v=20261225220541"></script><script src="profiel.js?v=20261225220541"></script><script src="achtergronden.js?v=20261225220541"></script><script src="achtergronden2.js?v=20261225220541"></script><script src="ontwikkelaar.js?v=20261225220541"></script><script src="clips.js?v=20261225220541"></script><script src="verzoek.js?v=20261225220541"></script><script src="themabalk.js?v=20261225220541"></script><script src="geluidseditor.js?v=20261225220541"></script><script src="chatterbox.js?v=20261225220541"></script><script src="chatspel.js?v=20261225220541"></script><script src="chatkast.js?v=20261225220541"></script><script src="schaak.js?v=20261225220541"></script><script src="chatui.js?v=20261225220541"></script><script src="qrcode.js?v=20261225220541"></script><script src="koppeling.js?v=20261225220541"></script>
 <script>
 "use strict";
-const VERSIE="20261225220322";
+const VERSIE="20261225220541";
 /* in de kijkpagina tekent deze pagina alleen na: niets opslaan, niets bedienen */
 const KIJK=location.hash==='#kijk'&&window.parent!==window;
 const localStorage=KIJK?{getItem:()=>null,setItem(){},removeItem(){}}:(()=>{try{return window.localStorage}catch{return{getItem:()=>null,setItem(){},removeItem(){}}}})();
@@ -1774,6 +1774,6 @@ if(!KIJK)setTimeout(remoteOn,isBig?0:400);
 setTimeout(()=>{try{if(isBig&&sessionStorage.getItem('jaspertv.kijkaan'))kStart()}catch{}},1200);
 setInterval(()=>{if(asleep||!ac)return;const w=$('toast');if(ac.state==='suspended'&&!regie&&!(isBig&&regieEr())){toast('Klik één keer in dit venster om het geluid te starten.',0);w.dataset.w=1}else if(w.dataset.w){delete w.dataset.w;w.hidden=true}},1000);
 devices().then(ok=>{if(asleep)return;if(ok)for(const k of['game','cam','a1','a2','mi'])if(S.dev[k])(k==='game'||k==='cam'?video:audio)(k);if(isPop&&S.dev.game===SCR)leen()});
-</script><script src="effecten.js?v=20261225220322"></script>
+</script><script src="effecten.js?v=20261225220541"></script>
 </body>
 </html>

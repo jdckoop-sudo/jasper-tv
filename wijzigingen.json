@@ -1,7 +1,8 @@
 {
 "uitleg":"Overzicht van wat wanneer is veranderd. Voeg bij elke nieuwe versie bovenaan een regel toe. s: nieuw, beter of fix. r (route): jasper = feedback van Jasper, jelle = via de Claude-chat van Jelle, claude = zelf gevonden bij het testen.",
 "wijzigingen":[
-{"d": "2026-12-25", "t": "22:25", "s": "nieuw", "r": "jelle", "w": "Chatspellen: de panelen Speel mee en Wie drukte wat kun je verplaatsen, groter of kleiner maken en verbergen"},
+{"d": "2026-12-25", "t": "22:10", "s": "fix", "r": "jelle", "w": "Top 2000: de volgende nummers blijven staan tijdens het nieuws en als de dj praat"},
+{"d": "2026-12-25", "t": "22:05", "s": "nieuw", "r": "jelle", "w": "Chatspellen: de panelen Speel mee en Wie drukte wat kun je verplaatsen, groter of kleiner maken en verbergen"},
 {"d": "2026-12-25", "t": "22:00", "s": "fix", "r": "jelle", "w": "Top 2000: vorige en volgende nummers staan nu ook in beeld tijdens een chatspel, en in de lijst bij de instellingen"},
 {"d": "2026-12-25", "t": "21:50", "s": "nieuw", "r": "jelle", "w": "Top 2000: de vorige twee en de volgende twee nummers, in het paneel en op je stream"},
 {"d": "2026-12-25", "t": "21:50", "s": "beter", "r": "jelle", "w": "Top 2000 is een eigen blok dat je in de editor verplaatst en vergroot, ook tijdens een chatspel; volume staat nu onder de radioknop"},
