@@ -837,7 +837,7 @@ Laat een veld leeg om je gewone tekst te houden.|Leave a field empty to keep you
 Titel pauzescherm|Break screen title
 Regel onder de pauzetitel|Line below the break title
 Titel eindscherm|End screen title
-Lichtkrant onderaan, elke regel is een bericht. Zet hem aan bij Op het scherm > Lichtkrant en meldingen|News ticker at the bottom, every line is a message. Turn it on under On screen > Ticker and alerts
+Lichtkrant onderaan, elke regel is een bericht. Zet hem aan bij Op het scherm > Lichtkrant|News ticker at the bottom, every line is a message. Turn it on under On screen > News ticker
 Eigen afbeeldingen en teksten voeg je toe bij Op het scherm > Tekst en afbeeldingen. Klik ze aan en zet "Alleen bij thema" aan. Doelen stel je in bij Spel > Doelen, ze nemen de kleuren van je thema over.|Add your own images and texts under On screen > Text and images. Click them and turn on "Only with theme". Set goals under Game > Goals, they take on your theme's colours.
 Kopie maken|Make a copy
 Thema verwijderen|Delete theme
@@ -1020,7 +1020,7 @@ Sneltoetsen|Shortcuts
 Bewaren en doorsturen|Save and share
 Nu bezig met|Doing now
 Tekst en afbeeldingen|Text and images
-Lichtkrant en meldingen|Ticker and alerts
+Meldingen en speeltijd|Alerts and play time
 Eindscherm|End screen
 Back-up|Backup
 Indeling bewaren|Save layout
@@ -1465,6 +1465,37 @@ Gevonden bij het testen ({0})|Found while testing ({0})
 Gevraagd in de Claude-chat ({0})|Requested in the Claude chat ({0})
 Iedereen met de link kan kijken; een nieuwe link maakt de oude ongeldig. {0}|Anyone with the link can watch; a new link disables the old one. {0}
 Speel mee!|Play along!
+Lichtkrant op je stream|News ticker on your stream
+Eén bericht komt langs, dan pauze|One message passes by, then a pause
+Bericht blijft even staan, dan pauze|Message stays for a while, then a pause
+Blijft doorlopen|Keeps scrolling
+Geen pauze|No pause
+15 seconden|15 seconds
+30 seconden|30 seconds
+40 seconden|40 seconds
+20 minuten|20 minutes
+Langzaam|Slow
+Snel|Fast
+Klein, met een stip ertussen|Small, with a dot in between
+Ruim, met een stip ertussen|Wide, with a dot in between
+Een heel scherm leeg ertussen|A whole empty screen in between
+Om de beurt, van boven naar beneden|In turn, from top to bottom
+Door elkaar|Shuffled
+Aan of uit|On or off
+Bericht aan of uit|Message on or off
+Bericht {0}|Message {0}
+Eerder laten komen|Move up
+Bericht verwijderen|Delete message
+Nieuw bericht|New message
+Bericht toevoegen|Add message
+Hoe komen de berichten langs?|How do the messages appear?
+Pauze tot het volgende bericht|Pause until the next message
+Hoe lang blijft een bericht staan?|How long does a message stay?
+Ruimte tussen berichten|Space between messages
+Balk verbergen tijdens de pauze|Hide the bar during the pause
+Elk bericht staat los. Zet er een paar klaar en zet ze aan of uit wanneer je wilt.|Every message is separate. Prepare a few and turn them on or off whenever you like.
+Typ {naam}, {spel}, {deaths} of {boss} in een bericht. Daar komt vanzelf wat er op dat moment geldt.|Type {naam}, {spel}, {deaths} or {boss} in a message. It is replaced by your name, game, deaths or boss at that moment.
+Dit thema heeft een eigen tekst voor de lichtkrant. Die gaat nu voor.|This theme has its own ticker text, which is used now.
 Open Discord en klik op dit kanaal:|Open Discord and click this channel:
 Klik op een knop. Elke klik is één druk.|Click a button. Every click is one press.
 Instellingen: {0}|Settings: {0}
