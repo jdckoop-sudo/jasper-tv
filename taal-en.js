@@ -1476,6 +1476,19 @@ De radio staat aan.|The radio is on.
 Nu: {0}|Now: {0}
 Ook de vorige twee en de volgende twee nummers tonen|Also show the previous two and the next two songs
 Hiervoor|Before
+Dit gaat vanzelf mee met het spel. Een wipe telt als al je Pokémon verslagen zijn; oude wipes tel je hier zelf bij. Verplaatsen en vergroten doe je in de editor.|This follows the game by itself. A wipe counts when all your Pokémon have fainted; add older wipes here yourself. Move and resize the blocks in the editor.
+Ei|Egg
+Gevangen|Caught
+Hele team verslagen|Whole team wiped
+Eén wipe erbij|Add one wipe
+Eén wipe eraf|Remove one wipe
+Badges, vangsten en wipes tonen|Show badges, catches and wipes
+Kaart tonen|Show map
+Team tonen|Show team
+Pokémon-stand|Pokémon stats
+Pokémon-kaart|Pokémon map
+Pokémon-team|Pokémon team
+Pokémon op je stream|Pokémon on your stream
 Speel mee|Play along
 Nu|Now
 Live vanuit het Top 2000 Café|Live from the Top 2000 Café
