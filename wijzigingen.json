@@ -1,6 +1,7 @@
 {
 "uitleg":"Overzicht van wat wanneer is veranderd. Voeg bij elke nieuwe versie bovenaan een regel toe. s: nieuw, beter of fix. r (route): jasper = feedback van Jasper, jelle = via de Claude-chat van Jelle, claude = zelf gevonden bij het testen.",
 "wijzigingen":[
+{"d":"2026-12-25","t":"03:15","s":"nieuw","r":"jelle","w":"Doorloopknoppen op de controller: vier stappen per klik, en een ander kan het loopje afbreken"},
 {"d":"2026-12-25","t":"03:05","s":"beter","r":"jelle","w":"Is Chatterbox stil, dan staat de reden nu boven de chat in het regiepaneel"},
 {"d":"2026-12-25","t":"03:00","s":"fix","r":"jelle","w":"De controller in Discord verdween na één klik als Jasper.tv nog ergens anders openstond"},
 {"d":"2026-12-25","t":"02:55","s":"beter","r":"jelle","w":"Spelcomputers bedient de chat alleen nog met de controller in Discord, niet meer met typen"},
