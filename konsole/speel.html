@@ -5,7 +5,11 @@
 "use strict";
 /* Dit venster staat onzichtbaar achter de stream. Het rekent één spel uit; chatspel.js leest het beeld, stuurt de knoppen en bewaart alles. */
 const og=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,o){return og.call(this,t,/webgl/.test(t)?{...o,preserveDrawingBuffer:true}:o)};
-const gt=crypto.randomUUID?.bind(crypto);
+/* eigen klok van 60 beelden per seconde: Chrome tekent een bedekt venster maar één keer per seconde, en op een 144 Hz-scherm zou het spel anders te snel gaan */
+{const echt=window.requestAnimationFrame.bind(window),Q=new Map();let nr=0,vorig=performance.now(),tegoed=0,laatstEcht=vorig;
+ const tik=()=>{const t=performance.now();tegoed=Math.min(2,tegoed+(t-vorig)*.0605);vorig=t;if(tegoed<1)return;tegoed-=1;const L=[...Q.values()];Q.clear();for(const f of L)try{f(t)}catch(e){console.error(e)}};
+ const lus=()=>{laatstEcht=performance.now();tik();echt(lus)};echt(lus);setInterval(()=>{if(performance.now()-laatstEcht>60)tik()},8);
+ window.requestAnimationFrame=f=>{Q.set(++nr,f);return nr};window.cancelAnimationFrame=i=>Q.delete(i)}
 </script>
 <script src="src/emulator.js"></script><script src="src/nipplejs.js"></script><script src="src/shaders.js"></script><script src="src/storage.js"></script><script src="src/gamepad.js"></script><script src="src/GameManager.js"></script><script src="src/compression.js"></script>
 <script>
