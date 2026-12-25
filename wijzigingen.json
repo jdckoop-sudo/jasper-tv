@@ -1,6 +1,9 @@
 {
 "uitleg":"Overzicht van wat wanneer is veranderd. Voeg bij elke nieuwe versie bovenaan een regel toe. s: nieuw, beter of fix. r (route): jasper = feedback van Jasper, jelle = via de Claude-chat van Jelle, claude = zelf gevonden bij het testen.",
 "wijzigingen":[
+{"d":"2026-12-25","t":"01:40","s":"nieuw","r":"jelle","w":"Chatspellen: zeeslag en boter-kaas-en-eieren tegen de chat"},
+{"d":"2026-12-25","t":"01:40","s":"nieuw","r":"jelle","w":"Game Boy op de stream: chat en Jasper spelen tegelijk, met zichtbare knoppen, eigen spelbestand en opslaan"},
+{"d":"2026-12-25","t":"01:40","s":"beter","r":"jasper","w":"Berichten op de lichtkrant staan dicht achter elkaar"},
 {"d":"2026-12-25","t":"01:10","s":"nieuw","r":"jelle","w":"Chatterbox censureren: bericht wegpiepen, verboden woorden, time-outs (1 minuut tot oneindig, alleen stem of ook beeld) en bedenktijd"},
 {"d":"2026-12-25","t":"00:18","s":"beter","r":"jelle","w":"Chatterbox verdeelt de stemmen elke stream in een willekeurige volgorde"},
 {"d":"2026-12-25","t":"00:15","s":"nieuw","r":"jelle","w":"Chatterbox: chatberichten worden voorgelezen, elke kijker met een eigen stem (zeven stemmen, waarvan twee Vlaams)"},
@@ -67,6 +70,7 @@
 {"d":"2026-12-24","t":"16:37","s":"nieuw","r":"jelle","w":"Eerste versie van Jasper.tv"}
 ],
 "feedback":[
+{"o":"25-12 00:50","w":"Berichten op de lichtkrant dichter op elkaar, niet maar één tegelijk","k":"25-12 01:40"},
 {"o":"24-12 17:51","w":"Webcam in verhouding houden bij vergroten en verkleinen","k":"24-12 17:24"},
 {"o":"24-12 17:51","w":"Doorzichtigheid van de randen van webcam en teller aanpassen","k":"24-12 17:24"},
 {"o":"24-12 17:51","w":"Dark Souls-thema voor de lijst om webcam en teller","k":"24-12 17:24"},
