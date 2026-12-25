@@ -84,7 +84,7 @@ def beeld(team,kopb,pos,loc,esc,badges,vang,dex):
     for i in range(dex): e[s2+0x28+i//8]|=1<<(i%8)
     return e
 glans=(0x1234^0x5678)<<16|3
-A=[mon(1,'BLADO',21,40,60,100007),mon(25,'VONK',18,12,45,99),mon(130,'Golfje',30,3,99,123456789),mon(255,'KUIF',14,0,38,55555),mon(300,'PAARS',9,25,25,glans)]
+A=[mon(1,'BLADO',21,40,60,100007),mon(25,'Mike Nigel',18,12,45,99),mon(130,'Golfje',30,3,99,123456789),mon(255,'KUIF',14,0,38,55555),mon(300,'PAARS',9,25,25,glans)]
 hB=bytes(R[buiten:buiten+28]); hG=bytes(R[grot:grot+28])
 R[0x800000:0x840000]=beeld(A,hB,(30,5),(0,0),(0,0,0,0,3,3),[0,1,2],17,23)
 R[0x880000:0x8C0000]=beeld([mon(1,'BLADO',21,0,60,100007),mon(25,'VONK',18,0,45,99),mon(412,'',5,0,0,77,ei=1)],hG,(4,4),(0,1),(0,0,0,0,16,3),[0,1,2],17,23)
