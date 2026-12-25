@@ -1,6 +1,7 @@
 {
 "uitleg":"Overzicht van wat wanneer is veranderd. Voeg bij elke nieuwe versie bovenaan een regel toe. s: nieuw, beter of fix. r (route): jasper = feedback van Jasper, jelle = via de Claude-chat van Jelle, claude = zelf gevonden bij het testen.",
 "wijzigingen":[
+{"d":"2026-12-25","t":"02:40","s":"beter","r":"jelle","w":"De controller in Discord verdwijnt ook als je de browser sluit"},
 {"d":"2026-12-25","t":"02:35","s":"fix","r":"jelle","w":"Vlag-emoji's zijn weer vlaggen, ook op Windows"},
 {"d":"2026-12-25","t":"02:30","s":"nieuw","r":"jelle","w":"Bij elk spel komt vanzelf de juiste controller in een eigen Discord-kanaal"},
 {"d":"2026-12-25","t":"02:10","s":"beter","r":"claude","w":"Spelcomputers haperen minder als er een ander venster over de stream ligt"},
