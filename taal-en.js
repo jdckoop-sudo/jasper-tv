@@ -1476,6 +1476,10 @@ De radio staat aan.|The radio is on.
 Nu: {0}|Now: {0}
 Ook de vorige twee en de volgende twee nummers tonen|Also show the previous two and the next two songs
 Hiervoor|Before
+dag|day
+dagen|days
+Aftellen tot het nieuwe jaar tonen|Show countdown to the new year
+Tot het nieuwe jaar|Until the new year
 Dit gaat vanzelf mee met het spel. Een wipe telt als al je Pokémon verslagen zijn; oude wipes tel je hier zelf bij. Verplaatsen en vergroten doe je in de editor.|This follows the game by itself. A wipe counts when all your Pokémon have fainted; add older wipes here yourself. Move and resize the blocks in the editor.
 Ei|Egg
 Gevangen|Caught
