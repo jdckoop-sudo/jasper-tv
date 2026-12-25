@@ -3,7 +3,7 @@ from playwright.sync_api import sync_playwright
 shutil.rmtree("/tmp/pks",True); R="/tmp/roms/"
 with sync_playwright() as p:
     c=p.chromium.launch_persistent_context("/tmp/pks",channel="chrome",viewport={"width":1600,"height":900},args=["--autoplay-policy=no-user-gesture-required","--use-fake-device-for-media-stream"]); c.route_web_socket(re.compile("wss://"),lambda w:None); P=[]
-    c.route("**/api/v10/interactions/**",lambda r:(P.append(json.loads(r.request.post_data)),r.fulfill(status=204)))
+    c.route("**/api/v10/interactions/**",lambda r:(P.append(json.loads(re.search(r'\{.*\}',r.request.post_data,re.S).group())),r.fulfill(status=204)))
     c.on("page",lambda q:(q.on("pageerror",lambda e:print("ERR",q.url[-20:],e.stack[:500])),q.on("console",lambda m:print("CON",m.text[:300]) if m.type=="error" and "ERR_" not in m.text and "404" not in m.text else None)))
     g=c.new_page(); g.goto("http://localhost:8123/"); g.evaluate("naar('Chatspellen')")
     with c.expect_page() as z: g.keyboard.press("f")
