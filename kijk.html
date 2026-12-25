@@ -14,7 +14,7 @@ footer{display:flex;gap:7px;align-items:center;flex-wrap:wrap;padding:9px 12px c
 </style></head><body>
 <div id="beeld"><iframe id="f" title="Stream" hidden></iframe><audio id="v" autoplay></audio><div id="over"><h1>Jasper.tv</h1><p id="t">Kijk live mee. Stuur emotes, praten doe je in Discord. Je maakt direct verbinding met de streamer, die daarbij je IP-adres kan zien.</p><button class="go" id="go">Kijken</button></div></div>
 <footer><div id="ems" role="group" aria-label="Emotes"></div><span id="n"></span><button id="snd" hidden>Geluid uit</button><button id="vol" hidden>Volledig scherm</button></footer>
-<script src="icoontjes.js?v=20261225203708"></script><script src="koppeling.js?v=20261225203708"></script>
+<script src="taal-en.js?v=20261225210524"></script><script src="taal.js?v=20261225210524"></script><script src="icoontjes.js?v=20261225210524"></script><script src="koppeling.js?v=20261225210524"></script>
 <script>
 "use strict";const $=i=>document.getElementById(i),key=/[#&]k=([\w-]{22})(?:&|$)/.exec(location.hash)?.[1]||'';const TUS=/[#&]r=1(?:&|$)/.test(location.hash);let L=null,pc=null,dc=null,id='',T=0,t0=0,aan=false;
 const stereo=x=>x.replace(/(a=fmtp:\d+ [^\r\n]*useinbandfec=1)/g,'$1;stereo=1');
@@ -39,4 +39,6 @@ const knop=()=>{$('snd').textContent=$('v').muted?'Geluid aan':'Geluid uit'};
 $('snd').onclick=()=>{$('v').muted=!$('v').muted;knop()};$('vol').onclick=()=>{const b=$('beeld'),v=$('v');if(document.fullscreenElement)document.exitFullscreen();else b.requestFullscreen?.().catch(()=>{})};
 $('go').onclick=()=>{aan=true;zeg('Verbinden...');L=Koppeling.open(key,'tel',bericht,n=>{if(n&&!pc)vraag()});T=setInterval(()=>{if(!pc&&Date.now()-t0>9000){vraag();if($('t').textContent==='Verbinden...')zeg('De streamer is nog niet live met deze link. Blijf hier, dan begint het vanzelf.')}else if(pc&&pc.connectionState!=='connected'&&Date.now()-t0>20000)opnieuw(true)},1000)};
 addEventListener('pagehide',()=>{if(dc?.readyState==='open')dc.send('{"weg":1}');pc?.close()});if(TUS)$('t').textContent='Kijk live mee. Stuur emotes, praten doe je in Discord. Het beeld loopt via een tussenserver, dus jij en de streamer zien elkaars IP-adres niet.';if(!key||!window.RTCPeerConnection)zeg(key?'Deze browser kan dit niet. Gebruik een recente Chrome, Safari, Edge of Firefox.':'Deze link is niet compleet. Vraag de streamer om de hele link.');
+
+let tl0='';try{tl0=localStorage.getItem('jaspertv.taal')||''}catch{}TAAL.zet(tl0||(/^nl/i.test(navigator.language)?'nl':'en'));
 </script></body></html>

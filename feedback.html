@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://discord.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://discord.com">
 <title>Feedback Jasper.tv</title>
 <style>
 body{margin:0;background:#06043a;color:#f0eeff;font:17px/1.6 "Avenir Next",Avenir,system-ui,sans-serif}
@@ -43,7 +43,7 @@ button.b{background:none;color:#f0eeff;border-color:#4640b0;font-weight:400}
 <p><label for="hk">Webhook-URL</label><br><input id="hk" type="password" autocomplete="off" style="box-sizing:border-box;width:100%;padding:10px;background:#07052e;color:inherit;border:1px solid #4640b0;border-radius:4px;font:inherit"></p>
 <button type="button" class="b" id="hl">Bewaren en link kopiëren</button><p id="hs" role="status"></p></details>
 </main>
-<script>
+<script src="taal-en.js?v=20261225210524"></script><script src="taal.js?v=20261225210524"></script><script>
 const Q=['Ik zie mijn game','Ik zie mijn webcam','Ik hoor de game','Kijkers horen de game','Het beeld loopt soepel','De chat komt in beeld','Emotes komen in beeld','Spotify is te horen','Het nummer staat in beeld','De sneltoetsen werken'],A=['Ja','Nee','Niet getest'],K='jaspertv.feedback',$=i=>document.getElementById(i);
 $('q').innerHTML=Q.map((q,i)=>`<fieldset><legend>${q}</legend><div class="o">${A.map(a=>`<label><input type="radio" name="q${i}" value="${a}"><span>${a}</span></label>`).join('')}</div></fieldset>`).join('');
 const get=()=>({a:Q.map((_,i)=>$('f').elements['q'+i].value),bad:$('bad').value,idea:$('idea').value});
@@ -65,5 +65,7 @@ $('f').onsubmit=async e=>{e.preventDefault();if($('send').hidden)return kopie();
  try{const r=await fetch('https://discord.com/api/webhooks/'+hook+'?wait=true',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:'Jasper.tv feedback',content:t.slice(0,2000),allowed_mentions:{parse:[]}})});if(r.ok){put({});try{localStorage.removeItem(K)}catch{}}$('st').textContent=r.ok?'Verstuurd, bedankt! Het formulier is weer leeg voor je volgende punt.':r.status===429?'Even wachten en dan nog een keer proberen.':'Versturen lukt niet, de link werkt niet meer. Kopieer je feedback en stuur hem zelf.'}catch{$('st').textContent='Geen verbinding met Discord. Probeer het opnieuw of kopieer je feedback.'}bezig=false};
 $('hl').onclick=async()=>{const v=$('hk').value.trim().replace(/^https:\/\/(?:\w+\.)?discord(?:app)?\.com\/api\/(?:v\d+\/)?webhooks\//,'').split('?')[0];if(!R.test(v)){$('hs').textContent='Dit is geen webhook-URL van Discord.';return}hook=v;try{localStorage.setItem(H,v)}catch{}$('hk').value='';toon();try{await navigator.clipboard.writeText(location.href.split(/[?#]/)[0]+'#hook='+v);$('hs').textContent='Link gekopieerd. Stuur hem alleen in een privébericht, want wie hem heeft kan in dat kanaal posten.'}catch{$('hs').textContent='Bewaard, maar kopiëren lukt niet in dit venster.'}};
 $('clr').onclick=()=>{put({});$('out').hidden=true;$('st').textContent='';try{localStorage.removeItem(K)}catch{}};
+
+let tl0='en';try{tl0=localStorage.getItem('jaspertv.taal')||'en'}catch{}TAAL.zet(tl0);
 </script></body>
 </html>
