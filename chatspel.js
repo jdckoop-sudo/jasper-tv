@@ -13,7 +13,7 @@ const CS={g:null,c:null,x:null,bron:null,tik:0,log:[],v:null,wasBron:'',
  async start(s,o){if(regie)return tell({csd:['start',s,o]});if(!isBig)return CS.zeg('Klik eerst op Stream starten. Daarna kies je hier een spel.','bad');await CS.stop(true);CS.zeg('Spel wordt klaargezet…');
   try{const g=s==='bke'?new CS.Bke():s==='zee'?new CS.Zee():await CS.Kast.maak(o);CS.g=g}catch(e){CS.g=null;CS.stuur();return CS.zeg('Dit spel start niet: '+(e.message||e)+'.','bad')}
   CS.log=[];S.cs.on=true;save();const c=CS.c??=document.createElement('canvas');c.width=1920;c.height=1080;CS.x=c.getContext('2d');CS.teken();if(!CS.bron){const nu=bronnen().find(b=>b[2]);CS.wasBron=nu?nu[0]:'';try{localStorage.setItem('jaspertv.spelbron',JSON.stringify([S.dev.game||'',S.lab.game||'']))}catch{}const st=c.captureStream(30),b=CS.bron={id:uid(),s:st,n:'Chatspel'};DEEL.push(b);await kiesBron('dl:'+b.id)}
-  clearInterval(CS.tik);let vorig=performance.now();CS.tik=setInterval(()=>{const n=performance.now(),d=Math.min(.25,(n-vorig)/1000);vorig=n;try{CS.g?.stap?.(d);CS.teken()}catch(e){console.error(e)}},33);if(S.scene!=='game')scene('game');CS.zeg('Het spel staat op je stream.','ok');CS.stuur();pushState();if(S.cs.auto&&CS.Dc.haak())CS.Dc.stuur()},
+  clearInterval(CS.tik);let vorig=performance.now();CS.tik=setInterval(()=>{const n=performance.now(),d=Math.min(.25,(n-vorig)/1000);vorig=n;try{CS.g?.stap?.(d);CS.teken()}catch(e){console.error(e)}},33);if(S.scene!=='game')scene('game');CS.zeg('Het spel staat op je stream.','ok');CS.stuur();pushState();CS.Dc.vanzelf()},
  async stop(wissel){if(regie)return tell({csd:['stop']});clearInterval(CS.tik);const g=CS.g;CS.g=null;try{await g?.weg?.()}catch(e){console.error(e)}if(!wissel&&S.cs.on){S.cs.on=false;save()}if(!wissel&&CS.bron){const b=CS.bron;CS.bron=null;const i=DEEL.indexOf(b);if(i>=0)DEEL.splice(i,1);b.s.getTracks().forEach(t=>t.stop());localStorage.removeItem('jaspertv.spelbron');const L=bronnen();if(L.some(q=>q[0]===CS.wasBron))await kiesBron(CS.wasBron);else{S.dev.game='';$('s-game').value='';await video('game')}save();hNu();CS.zeg('Spel gestopt. Je gewone beeld staat weer aan.');pushState();CS.Dc.haalWeg()}CS.stuur()},
  /* wie mag meespelen; tot 0 is oneindig */
  spelers:new Map(),mag:u=>S.cs.chat&&!S.cs.uit.some(q=>q.u===u&&(!q.tot||q.tot>Date.now()))&&CB.straf(u)?.s!=='alles',
@@ -21,9 +21,9 @@ const CS={g:null,c:null,x:null,bron:null,tik:0,log:[],v:null,wasBron:'',
  /* bericht uit de chat; geeft waar terug als het een zet was. Zulke berichten komen niet in de chat en worden niet voorgelezen */
  chat(d){return CS.zet(String(d.content||'').trim(),d.author.id,CS.naam(d))},
  zet(t,u,n){const g=CS.g;if(!g)return false;const z=g.lees(t);if(z===null)return false;if(CS.mag(u)){CS.spelers.set(u,{n,at:Date.now()});g.zetChat(z,u,n)}return true},
- doe(L){if(regie)return tell({csd:L});const[a,...r]=L;if(a==='start')return CS.start(...r);if(a==='stop')return CS.stop();if(a==='mag')return CS.zetMag(...r);if(a==='pad')return CS.Dc.stuur();if(a==='inst'){S.cs[r[0]]=r[1];save();return CS.stuur()}CS.g?.doe?.(a,...r);CS.stuur()},
+ doe(L){if(regie)return tell({csd:L});const[a,...r]=L;if(a==='start')return CS.start(...r);if(a==='stop')return CS.stop();if(a==='mag')return CS.zetMag(...r);if(a==='pad')return CS.Dc.stuur();if(a==='inst'){S.cs[r[0]]=r[1];save();if(r[0]==='chat')CS.Dc.vanzelf();return CS.stuur()}CS.g?.doe?.(a,...r);CS.stuur()},
  naarRegie(m){try{bus.postMessage(m)}catch{}},
- stuur(){const v=CS.g?{s:CS.g.s,...CS.g.zicht()}:null;CS.v=v;CS.sp=[...CS.spelers].map(([u,q])=>({u,n:q.n}));if(isBig)CS.naarRegie({csv:v,csp:CS.sp});CS.ui()},
+ stuur(){const v=CS.g?{s:CS.g.s,...CS.g.zicht()}:null;CS.v=v;CS.sp=[...CS.spelers].map(([u,q])=>({u,n:q.n}));if(isBig){CS.naarRegie({csv:v,csp:CS.sp});CS.Dc.bij()}CS.ui()},
  zeg(t,k=''){if($('cs-st'))say('cs-st',t,k)},
 
  /* ---- stemmen: de eerste stem start de klok, daarna wint de meeste ---- */
