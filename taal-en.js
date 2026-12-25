@@ -1476,6 +1476,7 @@ De radio staat aan.|The radio is on.
 Nu: {0}|Now: {0}
 Ook de vorige twee en de volgende twee nummers tonen|Also show the previous two and the next two songs
 Hiervoor|Before
+Nu|Now
 Live vanuit het Top 2000 Café|Live from the Top 2000 Café
 Klik om mee te luisteren|Click to listen along
 Verbinding met de zender kwijt, ik probeer het opnieuw…|Lost connection to the station, trying again…
