@@ -43,7 +43,7 @@ button.b{background:none;color:#f0eeff;border-color:#4640b0;font-weight:400}
 <p><label for="hk">Webhook-URL</label><br><input id="hk" type="password" autocomplete="off" style="box-sizing:border-box;width:100%;padding:10px;background:#07052e;color:inherit;border:1px solid #4640b0;border-radius:4px;font:inherit"></p>
 <button type="button" class="b" id="hl">Bewaren en link kopiëren</button><p id="hs" role="status"></p></details>
 </main>
-<script src="taal-en.js?v=20261225215621"></script><script src="taal.js?v=20261225215621"></script><script>
+<script src="taal-en.js?v=20261225220322"></script><script src="taal.js?v=20261225220322"></script><script>
 const Q=['Ik zie mijn game','Ik zie mijn webcam','Ik hoor de game','Kijkers horen de game','Het beeld loopt soepel','De chat komt in beeld','Emotes komen in beeld','Spotify is te horen','Het nummer staat in beeld','De sneltoetsen werken'],A=['Ja','Nee','Niet getest'],K='jaspertv.feedback',$=i=>document.getElementById(i);
 $('q').innerHTML=Q.map((q,i)=>`<fieldset><legend>${q}</legend><div class="o">${A.map(a=>`<label><input type="radio" name="q${i}" value="${a}"><span>${a}</span></label>`).join('')}</div></fieldset>`).join('');
 const get=()=>({a:Q.map((_,i)=>$('f').elements['q'+i].value),bad:$('bad').value,idea:$('idea').value});
