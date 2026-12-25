@@ -1,6 +1,7 @@
 {
 "uitleg":"Overzicht van wat wanneer is veranderd. Voeg bij elke nieuwe versie bovenaan een regel toe. s: nieuw, beter of fix. r (route): jasper = feedback van Jasper, jelle = via de Claude-chat van Jelle, claude = zelf gevonden bij het testen.",
 "wijzigingen":[
+{"d": "2026-12-25", "t": "22:50", "s": "beter", "r": "jelle", "w": "Knoppen in Discord reageren sneller: kortere pauzes, oude kliks vervallen na 2,5 seconde en rennen stopt zodra iemand iets anders klikt"},
 {"d": "2026-12-25", "t": "22:35", "s": "beter", "r": "jelle", "w": "Pokémon-blokken zonder achtergrond, en lange namen passen nu helemaal"},
 {"d": "2026-12-25", "t": "22:18", "s": "nieuw", "r": "jelle", "w": "Pokémon Emerald: je team met plaatjes, de kaart met waar je bent, badges, vangsten, Pokédex en wipes staan vanzelf op je stream"},
 {"d": "2026-12-25", "t": "22:10", "s": "fix", "r": "jelle", "w": "Top 2000: de volgende nummers blijven staan tijdens het nieuws en als de dj praat"},
