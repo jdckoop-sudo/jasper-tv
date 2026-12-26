@@ -33,7 +33,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;background:#120d5a
 <div id="schouder"></div><div id="beeld"><video id="v" playsinline muted autoplay></video><div id="wacht">Beeld wordt opgehaald...</div></div><div id="knop"><div id="kr" role="group" aria-label="Richtingen"><i data-b="op">▲</i><i data-b="links">◀</i><i data-b="rechts">▶</i><i data-b="neer">▼</i></div><div id="ab"></div></div><div id="onder"></div></div>
 <div id="toets" hidden role="dialog" aria-label="Toetsen kiezen"><div><h2>Toetsen kiezen</h2><p>Klik op een toets en druk dan op de toets die je wilt gebruiken.</p><div id="tl"></div><div id="tv"><button id="tks">Standaard terugzetten</button><button id="tko">Klaar</button></div></div></div>
 <div id="over" hidden role="status"><p id="ot"></p><button id="ok" hidden>Terug</button></div>
-<script src="taal-en.js?v=20261226215648"></script><script src="taal.js?v=20261226215648"></script><script src="koppeling.js?v=20261226215648"></script>
+<script src="taal-en.js?v=20261226220255"></script><script src="taal.js?v=20261226220255"></script><script src="koppeling.js?v=20261226220255"></script>
 <script>
 "use strict";const $=i=>document.getElementById(i),lees=k=>{try{return localStorage.getItem(k)||''}catch{return''}},zet=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
 let id=lees('jaspertv.gastid');if(!Koppeling.valid(id)){id=Koppeling.newKey();zet('jaspertv.gastid',id)}
