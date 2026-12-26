@@ -1,0 +1,7 @@
+import re,base64
+from playwright.sync_api import sync_playwright
+with sync_playwright() as p:
+    b=p.chromium.launch(channel="chrome",args=["--autoplay-policy=no-user-gesture-required"]); c=b.new_context(viewport={"width":1600,"height":900}); c.route_web_socket(re.compile("wss://"),lambda w:None); c.on("page",lambda q:q.on("pageerror",lambda e:print("ERR",e.stack[:300]))); g=c.new_page(); g.goto("http://localhost:8123/"); g.wait_for_timeout(500)
+    print(g.evaluate("""()=>{const c=document.createElement('canvas');c.width=1280;c.height=720;const x=c.getContext('2d'),R={};for(const k of['kerst','torenlaan','dartpodium','taveerne','hartjes','knoflookkeuken','knoflookveld']){const q={...presetTh('golf'),ach:k};achTeken(x,1,q);const a=performance.now();for(let i=0;i<20;i++)achTeken(x,2+i*.04,q);x.getImageData(0,0,1,1);R[k]=Math.round((performance.now()-a)/2)/10}return JSON.stringify(R)}"""))
+    with c.expect_page() as z: g.keyboard.press("f")
+    w=z.value; w.wait_for_timeout(2300); g.evaluate("setTheme('knoflook');save()"); w.wait_for_timeout(1500); w.screenshot(path="/tmp/knf-stream.png"); g.evaluate("CS.start('zee')"); w.wait_for_timeout(2500); w.screenshot(path="/tmp/knf-spel.png"); g.evaluate("CS.doe(['stop'])"); w.wait_for_timeout(500); g.evaluate("scene('break')"); w.wait_for_timeout(1800); w.screenshot(path="/tmp/knf-pauze.png"); g.screenshot(path="/tmp/knf-paneel.png"); print(g.evaluate("[S.style.th,S.style.n]")); b.close()

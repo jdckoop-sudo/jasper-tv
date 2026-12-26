@@ -1476,6 +1476,10 @@ De radio staat aan.|The radio is on.
 Nu: {0}|Now: {0}
 Ook de vorige twee en de volgende twee nummers tonen|Also show the previous two and the next two songs
 Hiervoor|Before
+Knoflook|Garlic
+Knoflookkeuken|Garlic kitchen
+Knoflookveld bij het kasteel|Garlic field by the castle
+Vallende teentjes|Falling cloves
 Zonder webbalk spelen|Play without the browser bar
 Op een iPhone kan dat alleen als app op je beginscherm. Dat doe je één keer.|On an iPhone that only works as an app on your Home Screen. You do this once.
 Tik in Safari op het deelicoon, het vierkantje met de pijl omhoog.|In Safari, tap the share icon, the square with the arrow pointing up.
