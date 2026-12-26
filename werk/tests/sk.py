@@ -1,4 +1,6 @@
 import re,json
+def lz(t):
+    m=re.search(r'payload_json"\r?\n\r?\n(.*?)\r?\n--',t,re.S); return json.loads(m[1] if m else t)
 from playwright.sync_api import sync_playwright
 H="123456789012345678/"+"a"*60; Q=[]
 with sync_playwright() as p:
@@ -11,8 +13,8 @@ with sync_playwright() as p:
     P=json.loads([q for q in Q if q[0]=="POST"][-1][2]); print("pad:",P["content"],"|",[o["label"] for o in P["components"][0]["components"][0]["options"]]); sid=w.evaluate("CS.Dc.sid()")
     chat=lambda t,u:w.evaluate("([t,u])=>CS.chat({content:t,author:{id:u,username:'Kijker'+u},id:String(Math.random())})",[t,u])
     print("typen:",chat("f2f3","1"),chat("e4","2"),chat("hallo","3")); w.wait_for_timeout(300)
-    n=len(Q); w.evaluate("([t,v])=>CS.Dc.in({id:'1',token:'t',type:3,message:{id:'778'},member:{user:{id:'5',username:'Bas'}},data:{custom_id:t,values:[v]}})",["jc|schaak|stuk|"+sid,"f2"]); w.wait_for_timeout(300); r=json.loads(Q[-1][2]); print("na stuk:",r["type"],r["data"]["content"],[o["label"] for o in r["data"]["components"][0]["components"][0]["options"]]); cid=r["data"]["components"][0]["components"][0]["custom_id"]
-    w.evaluate("([t,v])=>CS.Dc.in({id:'2',token:'t',type:3,message:{id:'779'},member:{user:{id:'5',username:'Bas'}},data:{custom_id:t,values:[v]}})",[cid,"f2f3"]); w.wait_for_timeout(300); r=json.loads(Q[-1][2]); print("na veld:",r["type"],r["data"]["content"]); print("stemmen:",w.evaluate("CS.g.st.telling()")); g.evaluate("naar('Home')"); g.wait_for_timeout(500); w.screenshot(path="/tmp/sk1.png"); g.screenshot(path="/tmp/sk2.png")
+    n=len(Q); w.evaluate("([t,v])=>CS.Dc.in({id:'1',token:'t',type:3,message:{id:'778'},member:{user:{id:'5',username:'Bas'}},data:{custom_id:t,values:[v]}})",["jc|schaak|stuk|"+sid,"f2"]); w.wait_for_timeout(300); r=lz(Q[-1][2]); print("na stuk:",r["type"],r["data"]["content"],[o["label"] for o in r["data"]["components"][0]["components"][0]["options"]]); cid=r["data"]["components"][0]["components"][0]["custom_id"]
+    w.evaluate("([t,v])=>CS.Dc.in({id:'2',token:'t',type:3,message:{id:'779'},member:{user:{id:'5',username:'Bas'}},data:{custom_id:t,values:[v]}})",[cid,"f2f3"]); w.wait_for_timeout(300); r=lz(Q[-1][2]); print("na veld:",r["type"],r["data"]["content"]); print("stemmen:",w.evaluate("CS.g.st.telling()")); g.evaluate("naar('Home')"); g.wait_for_timeout(500); w.screenshot(path="/tmp/sk1.png"); g.screenshot(path="/tmp/sk2.png")
     w.wait_for_timeout(7500); print("gezet:",w.evaluate("[CS.g.nr,CS.g.beurt,CS.log.map(q=>q.t)]"),"patch:",[json.loads(q[2])["content"] for q in Q if q[0]=="PATCH"][-1:])
     def veld(pg,i): 
         x,y=pg.evaluate("i=>{const p=(CS.g?.P||CS.v.P).find(q=>q[0]===i),r=nodes.game.getBoundingClientRect();return[r.left+(p[1]+50)/1920*r.width,r.top+(p[2]+50)/1080*r.height]}",i); pg.mouse.click(x,y); pg.wait_for_timeout(350)

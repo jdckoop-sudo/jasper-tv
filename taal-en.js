@@ -1476,6 +1476,53 @@ De radio staat aan.|The radio is on.
 Nu: {0}|Now: {0}
 Ook de vorige twee en de volgende twee nummers tonen|Also show the previous two and the next two songs
 Hiervoor|Before
+Toetsen|Keys
+Toetsen kiezen|Choose your keys
+Klik op een toets en druk dan op de toets die je wilt gebruiken.|Click a key, then press the one you want to use.
+Standaard terugzetten|Reset to default
+Druk op een toets|Press a key
+Omhoog|Up
+Omlaag|Down
+Vul eerst je naam in. Dan zien we op de stream wie er drukt.|Enter your name first, so the stream shows who is pressing.
+Liever op je telefoon? Scan de QR-code of open:|Rather use your phone? Scan the QR code or open:
+Ik vind geen spel met deze code. Klopt hij nog? Hij staat op de stream en in Discord.|I can't find a game with this code. Is it still right? It's on the stream and in Discord.
+Deze code klopt niet. Kijk hem nog eens na op de stream.|This code isn't right. Check it again on the stream.
+QR-code om mee te spelen|QR code to play along
+Of scan met|Or scan with
+je telefoon|your phone
+Je spel gaat verder waar je was.|Your game continues where you left off.
+Gast|Guest
+Meespelen op een telefoon|Play along on a phone
+Boven de controller in Discord en op je stream staat een QR-code. Wie hem scant, krijgt de knoppen op zijn telefoon en speelt direct mee. Iedereen die de code ziet, kan meedoen.|A QR code sits above the controller in Discord and on your stream. Whoever scans it gets the buttons on their phone and plays along right away. Anyone who sees the code can join.
+QR-code tonen in Discord en op de stream|Show the QR code in Discord and on the stream
+Speelscherm op de telefoon toestaan|Allow the game screen on phones
+Het beeld loopt via je tussenserver, dus IP-adressen blijven verborgen.|The picture goes through your relay server, so IP addresses stay hidden.
+Dan kan een kijker kiezen voor een hele spelcomputer met beeld. Het beeld gaat direct van jouw computer naar die telefoon, dus wie dat kiest kan je IP-adres zien. Met alleen de knoppen kan dat niet.|Viewers can then choose a full console with picture. The picture goes straight from your computer to that phone, so whoever chooses it can see your IP address. With just the buttons they can't.
+1 telefoon speelt mee.|1 phone is playing along.
+{0} telefoons spelen mee.|{0} phones are playing along.
+Link gekopieerd.|Link copied.
+De oude code werkt dan niet meer|The old code will stop working
+Je drukt op de knoppen en het gebeurt op de stream.|You press the buttons and it happens on the stream.
+{0} op de {1}. Je drukt op de knoppen en het gebeurt op de stream.|{0} on the {1}. You press the buttons and it happens on the stream.
+Je naam op de stream|Your name on the stream
+Alleen de controller|Just the controller
+Je kijkt mee in Discord|You watch in Discord
+Met speelscherm|With game screen
+Een hele spelcomputer op je telefoon|A full console on your phone
+Staat nu uit bij de streamer|The streamer has this turned off
+Met speelscherm maak je direct verbinding met de streamer. Jullie kunnen dan elkaars IP-adres zien. Met alleen de controller niet.|With the game screen you connect directly to the streamer, so you can see each other's IP address. With just the controller you can't.
+Beeld wordt opgehaald...|Loading picture...
+De streamer heeft je even uitgezet|The streamer has paused you
+De meeste stemmen winnen|Most votes win
+Je speelt live mee|You're playing live
+Zonder scherm|No screen
+Met scherm|With screen
+Er loopt nu geen spel. Blijf hier, dan begint het vanzelf als er weer een spel start.|No game is running right now. Stay here and it starts by itself when the next one begins.
+Het speelscherm is vol. Je knoppen werken wel.|The game screen is full. Your buttons still work.
+Het beeld lukt niet op dit netwerk. Probeer wifi of juist mobiele data. Je knoppen werken wel.|The picture doesn't work on this network. Try Wi-Fi, or mobile data instead. Your buttons still work.
+Geen verbinding met de stream. Ik blijf het proberen.|No connection to the stream. I'll keep trying.
+Jasper.tv meespelen|Jasper.tv play along
+Richtingen|Directions
 De controller wordt naar Discord gestuurd.|Sending the controller to Discord.
 De koppeling met #jasper-controller bestaat niet meer. Stel hem opnieuw in.|The link to #jasper-controller no longer exists. Set it up again.
 Eén verder|One ahead

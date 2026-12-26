@@ -30,6 +30,7 @@ const SK={
 };
 CS.Schaak=class{constructor(){this.s='schaak';this.st=new CS.Stem(()=>S.cs.sec);this.punt={chat:0,ik:0};this.chatK='b';for(const p of'PNBRQKpnbrqk')SK.beeld(p);this.nieuw()}
  nieuw(){this.chatK=this.chatK==='w'?'b':'w';this.z=SK.begin();this.L=SK.zetten(this.z);this.eind='';this.hoe='';this.laatst=null;this.van=-1;this.pr=null;this.H={[SK.sleutel(this.z)]:1};this.weg=[];this.nr=0;this.st.leeg()}
+ eruit(){const{chatK,z,eind,hoe,H,weg,nr,punt}=this;return{chatK,z,eind,hoe,H,weg,nr,punt}}erin(d){Object.assign(this,d);this.L=SK.zetten(this.z)}
  get beurt(){return this.z.k===this.chatK?'chat':'ik'}
  speel(u){const z=this.L.find(q=>SK.uci(q)===u);if(!z||this.eind)return false;const wie=this.beurt,pr=this.z.b[z[1]];if(pr)this.weg.push(pr);else if(z[1]===this.z.ep&&/p/i.test(this.z.b[z[0]]))this.weg.push(this.z.k==='w'?'p':'P');this.z=SK.na(this.z,z);this.L=SK.zetten(this.z);this.laatst=[z[0],z[1],performance.now()];this.van=-1;this.pr=null;this.nr++;this.st.leeg();const k=SK.sleutel(this.z);this.H[k]=(this.H[k]||0)+1;const s=SK.schaak(this.z);
   if(!this.L.length){this.eind=s?wie:'gelijk';this.hoe=s?'Schaakmat':'Pat'}else if(this.H[k]>=3)[this.eind,this.hoe]=['gelijk','Drie keer dezelfde stelling'];else if(this.z.h>=100)[this.eind,this.hoe]=['gelijk','50 zetten zonder slag of pion'];else if(SK.weinig(this.z.b))[this.eind,this.hoe]=['gelijk','Te weinig stukken voor mat'];
