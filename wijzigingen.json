@@ -1,6 +1,7 @@
 {
 "uitleg":"Overzicht van wat wanneer is veranderd. Voeg bij elke nieuwe versie bovenaan een regel toe. s: nieuw, beter of fix. r (route): jasper = feedback van Jasper, jelle = via de Claude-chat van Jelle, claude = zelf gevonden bij het testen.",
 "wijzigingen":[
+{"d": "2026-12-26", "t": "22:25", "s": "fix", "r": "jelle", "w": "Meespelen op een iPhone: zoomt Safari toch in, dan blijft de controller even groot"},
 {"d": "2026-12-26", "t": "22:20", "s": "fix", "r": "jelle", "w": "Meespelen met je telefoon op zijn kant: alle knoppen passen nu in beeld"},
 {"d": "2026-12-26", "t": "22:15", "s": "fix", "r": "jelle", "w": "Meespelen op een iPhone: snel twee keer tikken zoomt niet meer in"},
 {"d": "2026-12-26", "t": "22:05", "s": "nieuw", "r": "jelle", "w": "Kijkers spelen mee op hun eigen telefoon of computer via een QR-code in Discord en op de stream, met knoppen die je kunt vasthouden en toetsen die je zelf kiest"},
