@@ -1476,6 +1476,10 @@ De radio staat aan.|The radio is on.
 Nu: {0}|Now: {0}
 Ook de vorige twee en de volgende twee nummers tonen|Also show the previous two and the next two songs
 Hiervoor|Before
+Eén verder|One ahead
+Eén terug|One back
+Klopt het nummer niet?|Wrong song?
+De zender loopt achter met de titels; dit nummer is geschat.|The station's song info is running late; this song is an estimate.
 dag|day
 dagen|days
 Aftellen tot het nieuwe jaar tonen|Show countdown to the new year
