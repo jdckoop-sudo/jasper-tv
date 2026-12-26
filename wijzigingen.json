@@ -1,6 +1,7 @@
 {
 "uitleg":"Overzicht van wat wanneer is veranderd. Voeg bij elke nieuwe versie bovenaan een regel toe. s: nieuw, beter of fix. r (route): jasper = feedback van Jasper, jelle = via de Claude-chat van Jelle, claude = zelf gevonden bij het testen.",
 "wijzigingen":[
+{"d": "2026-12-26", "t": "20:35", "s": "fix", "r": "jelle", "w": "De controller in Discord verdwijnt niet meer als je een ander venster sluit, en komt vanzelf terug als hij toch weg is"},
 {"d": "2026-12-26", "t": "18:05", "s": "fix", "r": "jelle", "w": "Top 2000: loopt de zender achter met de titels, dan telt Jasper.tv zelf door; met Eén terug en Eén verder stuur je bij"},
 {"d": "2026-12-26", "t": "16:40", "s": "nieuw", "r": "jelle", "w": "Pokémon FireRed en LeafGreen: team, kaart van Kanto en de eilanden, badges, vangsten, Pokédex en wipes op je stream"},
 {"d": "2026-12-26", "t": "00:20", "s": "nieuw", "r": "jelle", "w": "Knop Eend bij de controller in Discord: er valt een eend op de stream, met geluid"},
