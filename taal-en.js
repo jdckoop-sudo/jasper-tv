@@ -1476,6 +1476,19 @@ De radio staat aan.|The radio is on.
 Nu: {0}|Now: {0}
 Ook de vorige twee en de volgende twee nummers tonen|Also show the previous two and the next two songs
 Hiervoor|Before
+Je eigen telefoon als spelcomputer|Your own phone as a console
+Speel zelf verder op je telefoon, met beeld en geluid, ook als je niet thuis bent. Je krijgt een privécode die kijkers nooit zien. Je computer moet wel aan blijven staan.|Keep playing on your phone with picture and sound, even when you're not home. You get a private code that viewers never see. Your computer does have to stay on.
+Mijn telefoon koppelen|Connect my phone
+Privécode voor je eigen telefoon|Private code for your own phone
+Privécode tonen|Show private code
+Scan hem met je telefoon en bewaar de pagina, of zet hem op je beginscherm. De code blijft werken, ook na het afsluiten van je stream. Laat hem niet in beeld zien en geef hem aan niemand.|Scan it with your phone and save the page, or add it to your Home Screen. The code keeps working, even after you end your stream. Don't show it on screen or give it to anyone.
+Link voor mijn telefoon kopiëren|Copy link for my phone
+Link gekopieerd. Stuur hem alleen naar jezelf.|Link copied. Only send it to yourself.
+Nieuwe privécode|New private code
+Nieuwe privécode gemaakt. De oude werkt niet meer.|New private code created. The old one no longer works.
+Start een spel, laat je computer aan en het streamvenster open, en speel verder op je telefoon.|Start a game, leave your computer on and the stream window open, and keep playing on your phone.
+Kijkers spelen mee op hun telefoon|Viewers play along on their phone
+Het streamvenster op de computer is bedekt|The stream window on the computer is covered
 Knoflook|Garlic
 Knoflookkeuken|Garlic kitchen
 Knoflookveld bij het kasteel|Garlic field by the castle

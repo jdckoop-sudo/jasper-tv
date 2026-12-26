@@ -30,6 +30,6 @@ function open(key,rol,bericht,status=()=>{}){
  return{async send(d){await ready;if(dead)return;const iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},aes,enc.encode(JSON.stringify({id:b64(crypto.getRandomValues(new Uint8Array(9))),t:Date.now(),van:rol,d}))));const p=pack(48,[...str(outT()),...iv,...c]);for(const w of live.values())if(w.readyState===1)w.send(p)},
   close(){dead=true;timers.forEach(clearTimeout);links.forEach(w=>w.close());live.clear()},get online(){return live.size}}}
 /* een korte code die je kunt overtypen, alleen voor meespelen. Het rekenwerk maakt raden onbegonnen */
-const AB='23456789ABCDEFGHJKMNPQRSTUVWXYZ',newCode=()=>{let s='';while(s.length<6){const v=crypto.getRandomValues(new Uint8Array(1))[0];if(v<248)s+=AB[v%31]}return s},schoon=c=>{c=String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'');return c.length===6&&[...c].every(x=>AB.includes(x))?c:''},
+const AB='23456789ABCDEFGHJKMNPQRSTUVWXYZ',newCode=(n=6)=>{let s='';while(s.length<n){const v=crypto.getRandomValues(new Uint8Array(1))[0];if(v<248)s+=AB[v%31]}return s},schoon=c=>{c=String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'');return(c.length===6||c.length===10)&&[...c].every(x=>AB.includes(x))?c:''},
  uitCode=async c=>b64(new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:enc.encode('jasper.tv/speel'),iterations:250000},await crypto.subtle.importKey('raw',enc.encode(c),'PBKDF2',false,['deriveBits']),128)));
 return{open,newKey,valid,newCode,schoon,uitCode}})();
