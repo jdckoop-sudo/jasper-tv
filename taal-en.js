@@ -1476,6 +1476,7 @@ De radio staat aan.|The radio is on.
 Nu: {0}|Now: {0}
 Ook de vorige twee en de volgende twee nummers tonen|Also show the previous two and the next two songs
 Hiervoor|Before
+De controller wordt naar Discord gestuurd.|Sending the controller to Discord.
 De koppeling met #jasper-controller bestaat niet meer. Stel hem opnieuw in.|The link to #jasper-controller no longer exists. Set it up again.
 Eén verder|One ahead
 Eén terug|One back
