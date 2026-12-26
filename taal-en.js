@@ -1476,6 +1476,12 @@ De radio staat aan.|The radio is on.
 Nu: {0}|Now: {0}
 Ook de vorige twee en de volgende twee nummers tonen|Also show the previous two and the next two songs
 Hiervoor|Before
+Zonder webbalk spelen|Play without the browser bar
+Op een iPhone kan dat alleen als app op je beginscherm. Dat doe je één keer.|On an iPhone that only works as an app on your Home Screen. You do this once.
+Tik in Safari op het deelicoon, het vierkantje met de pijl omhoog.|In Safari, tap the share icon, the square with the arrow pointing up.
+Kies Zet op beginscherm en tik op Voeg toe.|Choose Add to Home Screen and tap Add.
+Open Jasper.tv vanaf je beginscherm en vul je naam in.|Open Jasper.tv from your Home Screen and enter your name.
+Zie je geen deelicoon? Open deze pagina dan eerst in Safari.|No share icon? Open this page in Safari first.
 Toetsen|Keys
 Toetsen kiezen|Choose your keys
 Klik op een toets en druk dan op de toets die je wilt gebruiken.|Click a key, then press the one you want to use.
