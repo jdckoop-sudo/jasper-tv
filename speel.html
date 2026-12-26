@@ -4,7 +4,7 @@
 <link rel="icon" href="icoon-192.png"><title>Jasper.tv meespelen</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
-html,body{margin:0;height:100%;overscroll-behavior:none}body{background:#030220;color:#f0eeff;font:17px/1.45 "Avenir Next",Avenir,system-ui,sans-serif}
+html,body{margin:0;height:100%;overscroll-behavior:none;touch-action:manipulation;-webkit-text-size-adjust:100%}body{background:#030220;color:#f0eeff;font:17px/1.45 "Avenir Next",Avenir,system-ui,sans-serif}
 button,input{font:inherit;color:inherit}button{cursor:pointer;background:#120d5a;border:1px solid #3b3594;border-radius:12px;min-height:46px;padding:8px 16px;touch-action:manipulation}:focus-visible{outline:2px solid #4fe3ff;outline-offset:2px}
 /* begin */
 #begin{min-height:100%;display:flex;flex-direction:column;justify-content:center;gap:18px;max-width:460px;margin:auto;padding:max(24px,env(safe-area-inset-top)) 22px max(24px,env(safe-area-inset-bottom))}
@@ -33,7 +33,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;background:#120d5a
 <div id="schouder"></div><div id="beeld"><video id="v" playsinline muted autoplay></video><div id="wacht">Beeld wordt opgehaald...</div></div><div id="knop"><div id="kr" role="group" aria-label="Richtingen"><i data-b="op">▲</i><i data-b="links">◀</i><i data-b="rechts">▶</i><i data-b="neer">▼</i></div><div id="ab"></div></div><div id="onder"></div></div>
 <div id="toets" hidden role="dialog" aria-label="Toetsen kiezen"><div><h2>Toetsen kiezen</h2><p>Klik op een toets en druk dan op de toets die je wilt gebruiken.</p><div id="tl"></div><div id="tv"><button id="tks">Standaard terugzetten</button><button id="tko">Klaar</button></div></div></div>
 <div id="over" hidden role="status"><p id="ot"></p><button id="ok" hidden>Terug</button></div>
-<script src="taal-en.js?v=20261226220255"></script><script src="taal.js?v=20261226220255"></script><script src="koppeling.js?v=20261226220255"></script>
+<script src="taal-en.js?v=20261226220753"></script><script src="taal.js?v=20261226220753"></script><script src="koppeling.js?v=20261226220753"></script>
 <script>
 "use strict";const $=i=>document.getElementById(i),lees=k=>{try{return localStorage.getItem(k)||''}catch{return''}},zet=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
 let id=lees('jaspertv.gastid');if(!Koppeling.valid(id)){id=Koppeling.newKey();zet('jaspertv.gastid',id)}
@@ -87,6 +87,8 @@ $('g0').onclick=()=>begin(false);$('g1').onclick=()=>begin(true);$('uitk').oncli
 const gel=()=>{const u=$('v').muted;$('gel').innerHTML='<svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500Z"/>'+(u?'<path d="M16 9.500l5 5M21 9.500l-5 5"/>':'<path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/>')+'</svg>';$('gel').setAttribute('aria-label',u?'Geluid aan':'Geluid uit')};gel();$('gel').onclick=()=>{$('v').muted=!$('v').muted;$('v').play().catch(()=>{});gel()};
 $('vol').hidden=!document.documentElement.requestFullscreen;$('vol').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{});
 for(const t of['contextmenu','selectstart','gesturestart','dblclick'])$('spel').addEventListener(t,e=>e.preventDefault());$('spel').addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
+/* iPhone: snel twee keer tikken zoomt in en vasthouden geeft een vergrootglas, ook met touch-action. Alleen tegenhouden bij de aanraking zelf helpt echt; de knoppen werken op pointer-events en merken er niets van */
+$('spel').addEventListener('touchstart',e=>{if(!e.target.closest('#balk button'))e.preventDefault()},{passive:false});{let t=0,w=null;document.addEventListener('touchend',e=>{const n=Date.now();if(n-t<350&&w===e.target&&!e.target.closest('input'))e.preventDefault();t=n;w=e.target},{passive:false})}for(const t of['gesturestart','gesturechange','dblclick'])document.addEventListener(t,e=>e.preventDefault(),{passive:false});
 document.addEventListener('visibilitychange',()=>{if(!bez)return;if(document.hidden)allesOp();else{wakker();hoi()}});addEventListener('pagehide',()=>{if(bez){allesOp();L?.send({weg:1,id})}pc?.close()});
 /* met de QR-code zit de code al in het adres; wie het adres overtypt, vult hem hier in */
 let tik=0;async function koppel(c){$('cv').hidden=true;$('keus').hidden=false;$('cf').hidden=true;history.replaceState(null,'','#'+c);$('naam').value=lees('jaspertv.gastnaam');const mijn=++tik,k=await Koppeling.uitCode(c);if(mijn!==tik)return;L=Koppeling.open(k,'tel',bericht,n=>{if(n)bez?hoi():L.send({kijk:1,id})});const t0=Date.now();
