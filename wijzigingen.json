@@ -1,6 +1,7 @@
 {
 "uitleg":"Overzicht van wat wanneer is veranderd. Voeg bij elke nieuwe versie bovenaan een regel toe. s: nieuw, beter of fix. r (route): jasper = feedback van Jasper, jelle = via de Claude-chat van Jelle, claude = zelf gevonden bij het testen.",
 "wijzigingen":[
+{"d": "2026-12-27", "t": "16:00", "s": "nieuw", "r": "jasper", "w": "Tweede scherm: een eigen blok met een ander scherm of tabblad, bijvoorbeeld darts naast je spel, met eigen volume"},
 {"d": "2026-12-27", "t": "00:10", "s": "nieuw", "r": "jelle", "w": "Je eigen telefoon als spelcomputer: met een privécode speel je onderweg verder, met beeld en geluid"},
 {"d": "2026-12-26", "t": "23:20", "s": "nieuw", "r": "jelle", "w": "Thema Knoflook, met drie bewegende achtergronden: keuken, veld bij het kasteel en vallende teentjes"},
 {"d": "2026-12-26", "t": "23:00", "s": "nieuw", "r": "jelle", "w": "Meespelen op een iPhone kan nu zonder webbalk: zet de pagina op je beginscherm"},

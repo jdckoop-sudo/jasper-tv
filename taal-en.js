@@ -1476,6 +1476,13 @@ De radio staat aan.|The radio is on.
 Nu: {0}|Now: {0}
 Ook de vorige twee en de volgende twee nummers tonen|Also show the previous two and the next two songs
 Hiervoor|Before
+Tweede scherm toevoegen|Add second screen
+Tweede scherm|Second screen
+Zet nog een scherm, app of tabblad in een eigen blok, bijvoorbeeld darts naast je spel. Je sleept en vergroot het blok via Indeling ontwerpen.|Put another screen, app or tab in its own block, for example darts next to your game. Drag and resize the block with Design layout.
+Volume van het tweede scherm|Second screen volume
+Groot en klein wisselen|Swap big and small
+Klein in de hoek|Small in the corner
+Naast elkaar|Side by side
 Je eigen telefoon als spelcomputer|Your own phone as a console
 Speel zelf verder op je telefoon, met beeld en geluid, ook als je niet thuis bent. Je krijgt een privécode die kijkers nooit zien. Je computer moet wel aan blijven staan.|Keep playing on your phone with picture and sound, even when you're not home. You get a private code that viewers never see. Your computer does have to stay on.
 Mijn telefoon koppelen|Connect my phone
