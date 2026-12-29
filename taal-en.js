@@ -2851,4 +2851,6 @@ Gaat mee|Calls
 Verhoogt|Raises
 All-in|All in
 {0} fiches|{0} chips
+Openen|Open
+Home|Home
 `;
