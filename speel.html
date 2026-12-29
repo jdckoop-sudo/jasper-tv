@@ -36,7 +36,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;background:#120d5a
 <div id="toets" hidden role="dialog" aria-label="Toetsen kiezen"><div><h2>Toetsen kiezen</h2><p>Klik op een toets en druk dan op de toets die je wilt gebruiken.</p><div id="tl"></div><div id="tv"><button id="tks">Standaard terugzetten</button><button id="tko">Klaar</button></div></div></div>
 <div id="groot" class="ven" hidden role="dialog" aria-label="Zonder webbalk spelen"><div><h2>Zonder webbalk spelen</h2><p>Op een iPhone kan dat alleen als app op je beginscherm. Dat doe je één keer.</p><ol><li>Tik in Safari op het deelicoon, het vierkantje met de pijl omhoog.</li><li>Kies Zet op beginscherm en tik op Voeg toe.</li><li>Open Jasper.tv vanaf je beginscherm en vul je naam in.</li></ol><p>Zie je geen deelicoon? Open deze pagina dan eerst in Safari.</p><div class="vk"><button id="gko">Klaar</button></div></div></div>
 <div id="over" hidden role="status"><p id="ot"></p><button id="ok" hidden>Terug</button></div>
-<script src="taal-en.js?v=20261229202601"></script><script src="taal.js?v=20261229202601"></script><script src="koppeling.js?v=20261229202601"></script>
+<script src="taal-en.js?v=20261229204048"></script><script src="taal.js?v=20261229204048"></script><script src="koppeling.js?v=20261229204048"></script>
 <script>
 "use strict";const $=i=>document.getElementById(i),lees=k=>{try{return localStorage.getItem(k)||''}catch{return''}},zet=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
 let id=lees('jaspertv.gastid');if(!Koppeling.valid(id)){id=Koppeling.newKey();zet('jaspertv.gastid',id)}

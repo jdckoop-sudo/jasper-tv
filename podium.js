@@ -2,7 +2,9 @@
 "use strict";
 const POD={W:{},T:new Map(),ms:0,dt:.033,
  /* trage computer: dan minder strepen en stippen */
- zuinig:()=>POD.ms>13,
+ /* traag: de beelden komen echt te laat. Dan minder detail en minder vaak bewegen, tot het een tijd goed gaat */
+ zuinig:()=>POD.ms>13||POD.traag,
+ maat(d){if(document.hidden||d>400||d<5)return;POD.gat=(POD.gat||33)*.96+d*.04;const n=performance.now();if(!POD.traag){if(POD.gat>46){if(n-(POD.sl??=n)>1500){POD.traag=1;POD.tw=n;POD.keer=(POD.keer||0)+1}}else POD.sl=undefined}else if(POD.keer<3&&POD.gat<37&&n-POD.tw>20000){POD.traag=0;POD.sl=undefined}},
  begin(){const n=performance.now();POD.dt=Math.min(.1,(n-(POD.t0||n))/1000);POD.t0=n;return n},klaar(n){POD.ms=POD.ms*.95+(performance.now()-n)*.05},
  rgb(k,a){const n=parseInt(k.slice(1,7),16);return`rgba(${n>>16},${n>>8&255},${n&255},${a})`},kl:i=>{const k=S.style[i?'c2':'c1'];return/^#[0-9a-f]{6}/i.test(k)?k:i?'#4fe3ff':'#ff62d2'},
  /* bewaard plaatje: één keer tekenen, daarna alleen nog neerzetten. z = scherpte */
@@ -12,7 +14,7 @@ const POD={W:{},T:new Map(),ms:0,dt:.033,
    g=c.createRadialGradient(1010,H-60,40,1010,H-60,760);g.addColorStop(0,POD.rgb(a,.34));g.addColorStop(.45,POD.rgb('#8b5cff',.2));g.addColorStop(1,'#8b5cff00');c.fillStyle=g;c.fillRect(0,0,1920,H+90);
    c.save();c.beginPath();c.rect(0,H,1920,D);c.clip();c.lineWidth=2;c.strokeStyle=POD.rgb(a,.24);c.beginPath();for(let i=-16;i<=16;i++){c.moveTo(1010+i*26,H);c.lineTo(1010+i*230,1080)}c.stroke();g=c.createLinearGradient(0,H,0,H+110);g.addColorStop(0,'#120a3a');g.addColorStop(1,'#120a3a00');c.fillStyle=g;c.fillRect(0,H,1920,110);c.restore();
    g=c.createLinearGradient(200,0,1820,0);g.addColorStop(0,POD.rgb(b,0));g.addColorStop(.5,'#ffffffaa');g.addColorStop(1,POD.rgb(a,0));c.fillStyle=g;c.fillRect(200,H-1,1620,2)}),0,0);
-  /* lichtbundels */for(const[x,k,f]of[[430,a,.31],[1010,'#8b5cff',.23],[1590,b,.27]]){const h=Math.sin(t*f+x)*.32;c.save();c.translate(x,-40);c.rotate(h);c.drawImage(POD.laag('bundel'+k,380,1000,c=>{const q=c.createLinearGradient(0,0,0,1000);q.addColorStop(0,POD.rgb(k,.26));q.addColorStop(1,POD.rgb(k,0));c.fillStyle=q;c.beginPath();c.moveTo(176,0);c.lineTo(204,0);c.lineTo(380,1000);c.lineTo(0,1000);c.fill()},.5),-190,0,380,1000);c.restore()}
+  /* lichtbundels, die stilhangen op een trage computer */for(const[x,k,f]of[[430,a,.31],[1010,'#8b5cff',.23],[1590,b,.27]]){const h=Math.sin((POD.traag?0:t*f)+x)*.32;c.save();c.translate(x,-40);c.rotate(h);c.drawImage(POD.laag('bundel'+k,380,1000,c=>{const q=c.createLinearGradient(0,0,0,1000);q.addColorStop(0,POD.rgb(k,.26));q.addColorStop(1,POD.rgb(k,0));c.fillStyle=q;c.beginPath();c.moveTo(176,0);c.lineTo(204,0);c.lineTo(380,1000);c.lineTo(0,1000);c.fill()},.5),-190,0,380,1000);c.restore()}
   /* vloer: lijnen die naar je toe komen */for(let i=0;i<14;i++){const z=1-((i+t*.35)%14)/14,y=H+D*Math.pow(1-z,2.6)*1.02;if(y<H+14||y>1080)continue;c.fillStyle=POD.rgb(b,(.05+.4*(1-z))*Math.min(1,(y-H)/110));c.fillRect(0,y-1,1920,2)}
   /* zwevende lichtjes */for(let i=0;i<34;i++){const q=(i*.618)%1,y=1080-((t*(14+q*26)+i*97)%1080),x=(i*211+Math.sin(t*.5+i)*30)%1920;c.fillStyle=POD.rgb(i%2?a:b,.15+.35*Math.abs(Math.sin(t+i)));c.beginPath();c.arc(x,y,1.5+q*2.5,0,7);c.fill()}},
  /* achterlicht dat rustig op en neer gaat, en de weerschijn van het podium op de vloer */

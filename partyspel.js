@@ -25,7 +25,11 @@ const PY={MAX:16,KL:['#ff62d2','#4fe3ff','#ffd166','#8dff9a','#c9a0ff','#ff9d6b'
  /* tekst die altijd in het vak past, gecentreerd */
  blok(t,x,y,w,h,m,k='#fff',d=700){let R;for(;m>15;m-=2){R=PY.regels(t,w,m,d);CS.x.font=CS.font(d,m);/* liever iets kleiner dan een woord doormidden */if(R.length*m*1.22<=h&&(m<=20||!String(t).split(/\s+/).some(q=>CS.x.measureText(q).width>w)))break}const l=m*1.22,y0=y+h/2-(R.length-1)*l/2;R.forEach((r,i)=>PY.tx(r,x+w/2,y0+i*l,m,k,'center',d));return R.length},
  /* een tekening: strepen van [kleur, dikte, x, y, x, y, ...] op een vel van 1000 bij 750 */
- plaat(L,x,y,w){const c=CS.x,s=w/1000;c.save();c.beginPath();c.roundRect(x,y,w,w*.75,18);c.fillStyle='#fff';c.fill();c.clip();c.translate(x,y);c.scale(s,s);PY.strepen(c,L);c.restore()},
+ /* het vel wordt bewaard: alleen nieuwe strepen komen erbij, zodat ook een volle tekening soepel blijft */
+ vel(L){const M=PY.VM??=new WeakMap();let v=M.get(L);if(!v){v={k:document.createElement('canvas'),n:0,l:0,s:0,m:0};v.k.width=1000;v.k.height=750;M.set(L,v)}const c=v.k.getContext('2d'),n=L.length,i=v.n-1,q=L[i],kop=(q,l)=>{let a=0;for(let j=0;j<l;j++)a=(a*31+q[j])%1000003;return a},som=k=>{let a=0;for(let j=0;j<k;j++)a+=L[j].length;return a};
+  if(v.n&&n>=v.n&&q.length>=v.l&&som(i)===v.m&&kop(q,v.l)===v.s){if(q.length>v.l)PY.strepen(c,[[q[0],q[1],...q.slice(v.l-2)]]);if(n>v.n)PY.strepen(c,L.slice(v.n))}else{c.fillStyle='#fff';c.fillRect(0,0,1000,750);PY.strepen(c,L)}
+  v.n=n;if(n){v.m=som(n-1);v.l=L[n-1].length;v.s=kop(L[n-1],v.l)}return v.k},
+ plaat(L,x,y,w){const c=CS.x;c.save();c.beginPath();c.roundRect(x,y,w,w*.75,18);c.fillStyle='#fff';c.fill();c.clip();if(L)c.drawImage(PY.vel(L),x,y,w,w*.75);c.restore()},
  strepen(c,L){c.lineCap=c.lineJoin='round';for(const q of L||[]){if(!q||q.length<4)continue;c.strokeStyle=c.fillStyle=PY.INKT[q[0]]||'#17132e';c.lineWidth=PY.DIK[q[1]]||6;c.beginPath();if(q.length<6){c.arc(q[2],q[3],c.lineWidth/2,0,7);c.fill();continue}c.moveTo(q[2],q[3]);for(let i=4;i<q.length-1;i+=2)c.lineTo(q[i],q[i+1]);c.stroke()}},
 };
 
