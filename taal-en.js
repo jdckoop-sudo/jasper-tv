@@ -2853,4 +2853,29 @@ All-in|All in
 {0} fiches|{0} chips
 Openen|Open
 Home|Home
+Volume regelen|Control volume
+Opnieuw kiezen|Choose again
+Niet gevonden, bekijken|Not found, check
+Stil zetten|Mute
+Geluid weer aan|Unmute
+Spotify of app|Spotify or app
+Microfoon of andere ingang|Microphone or other input
+Toestemming geven|Give permission
+Er is geen andere ingang gevonden.|No other input was found.
+Kies niet de microfoon waarmee je in Discord praat, anders hoort iedereen je dubbel.|Don't pick the microphone you use in Discord, or everyone hears you twice.
+App of muziek|App or music
+App, tabblad of scherm|App, tab or screen
+Neem het geluid mee van een ander programma|Bring in the sound of another program
+Kies de Spotify-app of een tabblad met Spotify. De speler in je paneel heeft van Spotify geen eigen volumeknop.|Choose the Spotify app or a tab with Spotify. Spotify gives the player in your panel no volume control.
+Speelt meteen op je stream|Plays on your stream right away
+Beeld en geluid van nog een scherm of app|Picture and sound of another screen or app
+Jouw extra geluiden|Your extra sounds
+Je hebt al acht extra geluiden. Haal er eerst een weg.|You already have eight extra sounds. Remove one first.
+Open eerst je stream. Daarna kies je hier een app of tabblad.|Open your stream first. Then choose an app or tab here.
+Klik hier en kies de app of het tabblad van Spotify|Click here and choose the Spotify app or tab
+Klik hier en kies de app of het tabblad met geluid|Click here and choose the app or tab with sound
+Klik nu één keer ergens in het streamvenster. Daarna kies je de app of het tabblad van Spotify. Kijkers zien deze melding niet.|Now click once anywhere in the stream window. Then choose the Spotify app or tab. Viewers don't see this message.
+Klik nu één keer ergens in het streamvenster. Daarna kies je de app of het tabblad met geluid. Kijkers zien deze melding niet.|Now click once anywhere in the stream window. Then choose the app or tab with sound. Viewers don't see this message.
+Er kwam geen geluid mee. Kies een tabblad of je hele scherm, en zet in het keuzevenster geluid delen aan.|No sound came along. Choose a tab or your whole screen, and turn on sharing sound in the picker.
+Niets gekozen.|Nothing chosen.
 `;

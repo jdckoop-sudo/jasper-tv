@@ -26,10 +26,10 @@ const RAD={
  /* de lijst telt af, dus hierna komt de plek eronder */
  hierna(){/* tijdens het nieuws of een praatje draait er niets; dan telt het laatste nummer */const n=(RAD.nu||RAD.vorig[0])?.plek;return n&&RAD.top?[n-1,n-2].map(i=>RAD.top.get(i)).filter(Boolean):[]},
  voor(){return RAD.vorig.slice(0,2).reverse()},
- vol(){const v=S.muted&&S.radio.wie==='stream'?0:S.radio.v;if(RAD.g)RAD.g.gain.value=v;else if(RAD.a)RAD.a.volume=Math.min(1,v)},
+ vol(){const v=S.muted&&S.radio.wie==='stream'?0:S.radio.v;if(RAD.g)RAD.g.gain.value=v;else if(RAD.a)RAD.a.volume=S.mut.rad?0:Math.min(1,v)},
  zeg(t){if(t===RAD.st)return;RAD.st=t;RAD.teken();if(!regie)tell({radst:t})},
  speel(){const w=RAD.hier();if(!w){if(RAD.a){RAD.a.onerror=RAD.a.onstalled=null;RAD.a.pause();RAD.a.removeAttribute('src');RAD.a.load();RAD.a=null;RAD.g?.disconnect();RAD.g=null}clearTimeout(RAD.w);if(S.radio.wie==='ik'&&!regie||!S.radio.aan)RAD.st='';return}
-  if(RAD.a)return RAD.vol();const a=RAD.a=new Audio();a.crossOrigin='anonymous';a.preload='none';a.src=RAD.BRON;if(S.radio.wie==='stream'){ac??=new AudioContext({latencyHint:'interactive'});RAD.g=ac.createGain();ac.createMediaElementSource(a).connect(RAD.g);RAD.g.connect(uit(ac));ac.resume()}RAD.vol();
+  if(RAD.a)return RAD.vol();const a=RAD.a=new Audio();a.crossOrigin='anonymous';a.preload='none';a.src=RAD.BRON;if(S.radio.wie==='stream'){ac??=new AudioContext({latencyHint:'interactive'});RAD.g=ac.createGain();ac.createMediaElementSource(a).connect(RAD.g);RAD.g.connect(MX.bus(ac,'rad'));ac.resume()}RAD.vol();
   const weer=()=>{if(RAD.a!==a)return;RAD.zeg('Verbinding met de zender kwijt, ik probeer het opnieuw…');clearTimeout(RAD.w);RAD.w=setTimeout(()=>{if(RAD.a!==a)return;a.onerror=a.onstalled=null;a.pause();RAD.g?.disconnect();RAD.g=null;RAD.a=null;RAD.speel()},4000)};a.onerror=weer;a.onended=weer;a.onplaying=()=>{clearTimeout(RAD.w);RAD.zeg('speelt')};a.play().catch(e=>{if(RAD.a!==a)return;if(e.name==='NotAllowedError'){RAD.zeg('Klik één keer in het streamvenster om de radio te horen.');addEventListener('pointerdown',()=>{if(RAD.a===a){ac?.resume();a.play().catch(()=>{})}},{once:true,capture:true})}else if(e.name!=='AbortError')weer()})},
  zet(o){Object.assign(S.radio,o);if('aan'in o&&o.aan&&S.radio.toon){hierAan('radio')}save();RAD.bij()},
  /* wordt ook aangeroepen als de stand uit het andere venster komt */

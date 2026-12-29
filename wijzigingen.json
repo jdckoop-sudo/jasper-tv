@@ -1,6 +1,7 @@
 {
 "uitleg":"Overzicht van wat wanneer is veranderd. Voeg bij elke nieuwe versie bovenaan een regel toe. s: nieuw, beter of fix. r (route): jasper = feedback van Jasper, jelle = via de Claude-chat van Jelle, claude = zelf gevonden bij het testen.",
 "wijzigingen":[
+{"d":"2026-12-30","t":"00:45","s":"nieuw","r":"jelle","w":"De mixer op Home toont elk geluid dat aan staat, met een eigen schuif en een knop om het stil te zetten. Extra microfoons, apps, tabbladen en Spotify voeg je toe met Geluid toevoegen."},
 {"d":"2026-12-30","t":"00:25","s":"beter","r":"jelle","w":"Het zoekscherm heeft nu dezelfde stijl als de andere vensters, met de onderdelen per groep bij elkaar."},
 {"d":"2026-12-30","t":"00:20","s":"nieuw","r":"jelle","w":"Casino bij de chatspellen: roulette, blackjack, poker, paardenrace en raket. Iedereen speelt op de eigen telefoon, met nepfiches die je houdt zolang de lobby open is."},
 {"d":"2026-12-29","t":"23:55","s":"beter","r":"jelle","w":"Alle thema's zijn nu abstract. De thema's en achtergronden met geschilderde plaatjes zijn weg; wie er een gebruikte, krijgt vanzelf een abstract thema met dezelfde sfeer."},

@@ -54,7 +54,7 @@ CS.MotorEjs=class{
 /* ==== één spel op een spelcomputer ==== */
 CS.Kast=class Kast{
  static async maak(h){let b,q;if(h==='libbet'){q={n:'Libbet and the Magic Floor',sys:'gb'};b=new Uint8Array(await(await fetch('gameboy/libbet.gb')).arrayBuffer())}else{q=CS.Bieb.lijst().find(x=>x.h===h);const r=q&&await idb('readonly',s=>s.get('gbrom:'+h));if(!r)throw Error('dit spel staat niet meer in de browser. Voeg het opnieuw toe, je voortgang is er nog');b=new Uint8Array(await r.arrayBuffer())}
-  ac??=new AudioContext({latencyHint:'interactive'});if(ac.state!=='running')ac.resume();const g=new Kast();g.h=h;g.n=q.n;g.sys=q.sys;g.g=ac.createGain();g.g.connect(uit(ac));try{g.m=await(CS.SYS[g.sys].core?CS.MotorEjs:CS.MotorGb).maak(b,g.sys,g.g,h)}catch(e){g.g.disconnect();throw e}g.pk=g.sys==='gba'?PK.maak(b):null;await g.herstel();return g}
+  ac??=new AudioContext({latencyHint:'interactive'});if(ac.state!=='running')ac.resume();const g=new Kast();g.h=h;g.n=q.n;g.sys=q.sys;g.g=ac.createGain();g.g.connect(MX.bus(ac,'cs'));try{g.m=await(CS.SYS[g.sys].core?CS.MotorEjs:CS.MotorGb).maak(b,g.sys,g.g,h)}catch(e){g.g.disconnect();throw e}g.pk=g.sys==='gba'?PK.maak(b):null;await g.herstel();return g}
  constructor(){this.s='kast';this.rij=[];this.druk=null;this.live=new Set();this.aan={};this.st=new CS.Stem(()=>Math.min(S.cs.sec,8));this.flits={};this.pauze=false;this.sn=1;this.wacht=Promise.resolve()}
 
  /* ---- opslaan. Drie lagen: het geheugen van het spel zelf (gbram), om en om twee automatische momenten (a en b) en drie eigen plekken ---- */
