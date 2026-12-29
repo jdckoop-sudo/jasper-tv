@@ -35,7 +35,9 @@ const CS={g:null,c:null,x:null,bron:null,tik:0,log:[],v:null,wasBron:'',
 
  /* ---- tekenen ---- */
  vlak(x,y,w,h,r,k){const c=CS.x;c.fillStyle=k;c.beginPath();c.roundRect(x,y,w,h,r);c.fill()},
- txt(t,x,y,m,k='#fff',a='left',d=600,max){const c=CS.x;c.font=`${d} ${m}px "Avenir Next",Avenir,system-ui,sans-serif`;c.textAlign=a;c.textBaseline='middle';c.fillStyle=k;max?c.fillText(t,x,y,max):c.fillText(t,x,y)},
+ /* Fredoka voor koppen, Nunito voor gewone tekst; tot ze geladen zijn het lettertype van het systeem */
+ font:(d,m)=>`${d} ${m}px ${d>=600?'Fredoka':'Nunito'},"Avenir Next",Avenir,system-ui,sans-serif`,
+ txt(t,x,y,m,k='#fff',a='left',d=600,max){const c=CS.x;c.font=CS.font(d,m);c.textAlign=a;c.textBaseline='middle';c.fillStyle=k;max?c.fillText(t,x,y,max):c.fillText(t,x,y)},
  teken(){const c=CS.x,g=CS.g;if(!c||!g)return;c.save();c.scale(1.5,1.5);try{achTeken(c,performance.now()/1000,S.style)}catch{}c.restore();c.globalAlpha=1;c.fillStyle='#050318b8';c.fillRect(0,0,1920,1080);g.teken(c);if(/party|menu/.test(g.s))return;if(g.s==='kast')CS.waar();CS.inVak('zet',1460,330,420,(b,hg)=>{CS.vlak(1460,330,420,hg,16,'#0a0726dd');CS.txt(g.s==='kast'?(S.cs.mode==='stem'&&g.st.tot?`Stemmen, nog ${Math.ceil(g.st.rest()/1000)} sec`:'Wie drukte wat'):'Zetten',1484,366,26,S.style.c1);const L=CS.log.slice(-Math.max(1,Math.floor((hg-80)/47))).reverse();L.forEach((q,i)=>{const y=412+i*47,v=Math.max(.35,1-i*.055);c.globalAlpha=v;CS.txt(q.n,1484,y,24,q.k||CS.kl(q.n),'left',600,215);CS.vlak(1712,y-19,144,38,8,i?'#ffffff1a':S.style.c1);CS.txt(q.t,1784,y+1,22,i?'#fff':'#12052f','center',700,136)});c.globalAlpha=1;if(!L.length)CS.txt(g.s==='kast'?'Klik mee in #jasper-controller':'Nog niemand. Typ mee!',1484,412,23,'#b0abe6','left',500,372)})},
  /* tekent een paneel op de plek en in de maat die je in de editor koos; fn krijgt de hoogte in de eigen maat van het paneel */
  inVak(id,x,y,w,fn){const i=item(id),p=P(i),g=item('game'),k=g.w/1920,c=CS.x;if(p.off)return;const s=p.w/k/w;c.save();c.translate((p.x-g.x)/k,(p.y-g.y)/k);c.scale(s,s);c.translate(-x,-y);try{fn(p,p.h/k/s)}finally{c.restore()}},

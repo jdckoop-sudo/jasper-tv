@@ -17,3 +17,7 @@ De gegevens komen uit "Wegwijs geografie", een eigen app van de maker van dit pr
 - Vlaggen: Twemoji in de map vlaggen (CC BY 4.0).
 
 De 'Langs de weg'-aanwijzingen zijn uit algemene kennis geschreven. Van Israël en Palestina wordt de hoofdstad niet gevraagd, omdat die omstreden is. Opnieuw maken kan met werk/geo.py.
+
+## Lettertypen (map lettertypen)
+
+Fredoka (The Fredoka Project Authors) en Nunito (The Nunito Project Authors), allebei onder de SIL Open Font License 1.1. De licenties staan in de map. De opzet van de partylobby is gemaakt naar een ontwerp dat de maker van het project met Gemini maakte.

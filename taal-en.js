@@ -2454,4 +2454,8 @@ Volgende hoedje|Next hat
 Stem op het volgende spel|Vote for the next game
 Een spel|A game
 Typ je zet in de chat, zoals {0}.|Type your move in chat, such as {0}.
+Gekozen|Chosen
+{0} vragen|{0} questions
+3 levens|3 lives
+Alle onderwerpen|All topics
 `;
