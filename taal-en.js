@@ -1739,4 +1739,79 @@ Verberg {0}|Hide {0}
 Toon {0}|Show {0}
 Privacy|Privacy
 Live streaming|Live streaming
+Alles staat weer zoals het was.|Everything is back to how it was.
+Stap terug (Ctrl+Z)|Undo (Ctrl+Z)
+Stap vooruit (Ctrl+Y)|Redo (Ctrl+Y)
+Tekst aanpassen|Edit text
+Klik op Klaar of Annuleren.|Click Done or Cancel.
+Klik op Bewaren of Annuleren.|Click Save or Cancel.
+Koppelingen|Connections
+Alle codes en verbindingen bij elkaar. Ze blijven op deze computer en komen nooit in beeld.|All keys and connections in one place. They stay on this computer and never show on screen.
+Bedien je stream met je telefoon.|Control your stream with your phone.
+Bewaart je instellingen, zodat ze ook op een andere computer staan.|Saves your settings so you have them on another computer too.
+Client-ID van Spotify|Spotify client ID
+Discord-bot|Discord bot
+Discord-controller|Discord controller
+Dit is geen geldige botcode.|This is not a valid bot token.
+Een client-ID is 32 tekens lang, met cijfers en letters.|A client ID is 32 characters long, with numbers and letters.
+Gekopieerd|Copied
+Google Drive|Google Drive
+Het venster van Spotify kon niet openen. Sta pop-ups toe voor deze site.|The Spotify window could not open. Allow pop-ups for this site.
+Hier komt terecht wat mensen op de feedbackpagina schrijven.|This is where messages from the feedback page arrive.
+Hoe kom ik aan een client-ID?|How do I get a client ID?
+Ingelogd|Signed in
+Ingesteld|Set up
+Ingevuld, plak om te vervangen|Filled in, paste to replace
+Kanaal en uitleg|Channel and help
+Live-melding in Discord|Live alert in Discord
+Maak op developer.spotify.com/dashboard een app met Web API. Zet daar bij Redirect URI het adres dat je hieronder kopieert, en plak hier de Client ID. De Client Secret heb je niet nodig.|Create an app with Web API at developer.spotify.com/dashboard. For Redirect URI, use the address you copy below, then paste the Client ID here. You don't need the Client Secret.
+Niet ingesteld|Not set up
+Niet verbonden|Not connected
+Nog inloggen|Sign in needed
+Redirect URI kopiëren|Copy redirect URI
+Server, bijv. relay1.expressturn.com:3478|Server, e.g. relay1.expressturn.com:3478
+Knoppen in #jasper-controller, zodat kijkers kunnen klikken bij chatspellen.|Buttons in #jasper-controller, so viewers can click during chat games.
+Tussenserver (TURN)|Relay server (TURN)
+Verbergt je IP-adres voor mensen die via je kijklink kijken.|Hides your IP address from people who watch through your watch link.
+Voor de chat op je stream, chatspellen, polls, verzoeknummers en je Spotify-nummer.|For the chat on your stream, chat games, polls, song requests and your Spotify track.
+Webhook-URL van Discord|Discord webhook URL
+Zet een bericht in je Discord als je live gaat, en polls met uitslag.|Posts in your Discord when you go live, plus polls with their results.
+Zoek nummers en je eigen lijsten in het blok Muziek. Een geplakte Spotify-link werkt ook zonder.|Search songs and your own playlists in the Music block. Pasting a Spotify link works without it.
+Aanzetten|Turn on
+Aanzetten: {0}|Turn on: {0}
+Wijzigen: {0}|Edit: {0}
+Aanzetten of wijzigen|Turn on or edit
+Klik om aan te zetten of te wijzigen|Click to turn on or edit
+Buiten de stream|Off stream
+Buiten de stream, kijkers zien dit nog niet|Off stream, viewers don't see this yet
+De scène gaat eerst in beeld. Kijkers zien elke verandering meteen.|The scene goes on screen first. Viewers see every change right away.
+Kijkers zien elke verandering meteen.|Viewers see every change right away.
+Kijkers zien niets tot je op Bewaren klikt.|Viewers see nothing until you click Save.
+Kijkers zien dit pas als je op Bewaren klikt.|Viewers only see this once you click Save.
+Je wijzigt:|Editing:
+Kleuren en achtergrond|Colors and background
+Op de stream|On stream
+Op de stream, kijkers zien dit meteen|On stream, viewers see this right away
+Scène wijzigen|Edit scene
+De scène is bewaard.|The scene is saved.
+Staat aan|On screen now
+Staat je scherm of app er niet bij? Maak er dan een nieuwe scène van met Scherm of app.|Is your screen or app not listed? Turn it into a new scene with Screen or app.
+Webcam, chat, teller, tekst en plaatjes verplaatsen|Move webcam, chat, counter, text and images
+Wijzigen|Edit
+Wijzigen kan alleen in een groter venster.|Editing needs a larger window.
+Snel doen|Quick actions
+Afwijzen|Decline
+Goedkeuren|Approve
+Ja/nee-vraag|Yes/no question
+Laatste 30 seconden bewaren|Save last 30 seconds
+Lichtkrant weghalen|Hide ticker
+Start|Start
+Stemmen sluiten|Close voting
+Installeren als app|Install as app
+Niet meer tonen|Don't show again
+Zie je de adresbalk boven je stream?|Do you see the address bar above your stream?
+Maak van Jasper.tv een app, dan is die balk weg. Open de app daarna via Launchpad en deel dat venster in Discord. Gebruik geen volledig scherm van je Mac: dan valt de stream weg als je ergens anders klikt.|Turn Jasper.tv into an app and that bar is gone. Then open the app from Launchpad and share that window in Discord. Don't use your Mac's full screen: the stream drops out when you click somewhere else.
+Maak van Jasper.tv een app, dan is die balk weg. Open de app daarna via het startmenu en deel dat venster in Discord.|Turn Jasper.tv into an app and that bar is gone. Then open the app from the Start menu and share that window in Discord.
+Klik op een tekst in beeld om hem aan te passen. Sleep een blok in het beeld; het klikt vast op gelijke hoogte met andere blokken. Houd Option (Alt) ingedrukt om vrij te slepen. Sleep in de lijst om iets voor of achter iets anders te leggen.|Click a text in the picture to change it. Drag a block in the picture; it snaps to the same height as other blocks. Hold Option (Alt) to drag freely. Drag in the list to put something in front of or behind something else.
+Boss|Boss
 `;
