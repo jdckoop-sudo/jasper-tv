@@ -2495,4 +2495,108 @@ Geheime kaart|Secret card
 Niet laten zien|Keep it hidden
 Stap terug|Undo
 Wacht|Waiting
+Iedereen krijgt een geheime rol. De weerwolven kennen elkaar, de rest weet niets.|Everyone gets a secret role. The werewolves know each other, the rest know nothing.
+Elke nacht tikt iedereen op de telefoon een naam aan. Zo valt niet op wie er echt iets doet.|Every night, everyone taps a name on their phone. That way nobody can tell who is really doing something.
+Overdag overleg je en stem je iemand weg. Het dorp wint als alle weerwolven weg zijn. De weerwolven winnen als ze met evenveel zijn als de rest.|By day you talk it over and vote someone out. The village wins when all werewolves are gone. The werewolves win when there are as many of them as the rest.
+Weerwolven|Werewolves
+Weerwolf|Werewolf
+Iedereen krijgt een geheime rol. Vind de weerwolven voordat ze het dorp overnemen.|Everyone gets a secret role. Find the werewolves before they take over the village.
+Jouw roedel: {0}|Your pack: {0}
+Je bent de enige weerwolf.|You are the only werewolf.
+Je bent verliefd op {0}.|You are in love with {0}.
+Jouw rol|Your role
+Ik weet mijn rol|I know my role
+Wie neem je mee?|Who are you taking with you?
+Je ligt uit het spel|You are out of the game
+Kijk mee op de stream en verklap niets.|Watch the stream and give nothing away.
+Dit is de rol van {0}|This is the role of {0}
+Onthoud het goed en laat het niet merken.|Remember it and don't let it show.
+Het dorp slaapt|The village sleeps
+Doe je ogen dicht tot het ochtend is.|Close your eyes until morning.
+Wie wordt het slachtoffer?|Who will be the victim?
+Van wie wil je de rol zien?|Whose role do you want to see?
+Wie bescherm je vannacht?|Who will you protect tonight?
+Vorige nacht al|Last night already
+En wie is de ander?|And who is the other one?
+Wie wordt er verliefd?|Who falls in love?
+Wie vertrouw je niet?|Who don't you trust?
+Dit telt niet mee. Zo valt niet op wie er echt iets doet.|This doesn't count. It hides who is really doing something.
+Vannacht is {0} aangevallen|{0} was attacked tonight
+Vannacht is niemand aangevallen|Nobody was attacked tonight
+Je hebt elk drankje maar één keer.|You have each potion only once.
+Red {0}|Save {0}
+Niets doen|Do nothing
+Uitschakelen|Take out
+Overleg met elkaar|Talk it over
+Wie is volgens jou een weerwolf? Iedereen mag liegen.|Who do you think is a werewolf? Everyone may lie.
+Klaar om te stemmen|Ready to vote
+Je mag niet meer stemmen|You can no longer vote
+Het dorp weet dat je de dorpsgek bent.|The village knows you are the village idiot.
+Wie stem je weg?|Who do you vote out?
+Nacht {0}|Night {0}
+Dag {0}|Day {0}
+De kaarten worden gedeeld|The cards are being dealt
+Laat je rol aan niemand zien|Don't show your role to anyone
+Tik op je telefoon een naam aan|Tap a name on your phone
+Nog even, dan is het ochtend|It will be morning soon
+Wie is een weerwolf?|Who is a werewolf?
+Overleg met elkaar. Iedereen mag liegen|Talk it over. Everyone may lie
+{0} was de jager|{0} was the hunter
+en neemt nog iemand mee|and takes someone else along
+Iedereen is er nog!|Everyone is still here!
+{0} is er niet meer|{0} is gone
+Niet iedereen heeft de nacht gehaald|Not everyone made it through the night
+Het dorp wordt wakker|The village wakes up
+Het was een rustige nacht|It was a quiet night
+{0} moet mee|{0} has to come along
+De jager laat iedereen met rust|The hunter leaves everyone alone
+{0} is de dorpsgek!|{0} is the village idiot!
+{0} is weggestemd|{0} was voted out
+Niemand is weggestemd|Nobody was voted out
+De dorpsgek mag blijven, maar niet meer stemmen|The village idiot may stay, but can no longer vote
+Het dorp werd het niet eens|The village could not agree
+Nog {0} spelers in het dorp|{0} players left in the village
+{0} van {1} spelers hebben getikt|{0} of {1} players have tapped
+Het dorp wint!|The village wins!
+De weerwolven winnen!|The werewolves win!
+De geliefden winnen!|The lovers win!
+Niemand heeft gewonnen|Nobody won
+Alle weerwolven zijn gevonden|All werewolves have been found
+Het dorp is overgenomen|The village has been taken over
+De liefde was sterker dan het dorp|Love was stronger than the village
+Het dorp is leeg|The village is empty
+Klaar voor nog een keer?|Ready for another round?
+Het dorp|The village
+Voor dit spel heb je {0} spelers nodig|You need {0} players for this game
+{0} spelers, {1} kaarten|{0} players, {1} cards
+Wie durft er mee?|Who dares to join?
+{0} kaarten klaar|{0} cards ready
+Automatisch deck|Automatic deck
+Zelf rollen kiezen|Choose roles yourself
+Rollen|Roles
+Eén weerwolf minder|One werewolf fewer
+Eén weerwolf meer|One werewolf more
+Je kiest de weerwolven en de bijzondere rollen. De rest van de spelers wordt vanzelf burger.|You choose the werewolves and the special roles. The remaining players automatically become villagers.
+Het deck past zich vanzelf aan het aantal spelers in de lobby aan.|The deck adapts to the number of players in the lobby by itself.
+Kiest elke nacht samen met de andere weerwolven een slachtoffer.|Picks a victim every night together with the other werewolves.
+Ziener|Seer
+Bekijkt elke nacht in het geheim de rol van één speler.|Secretly sees one player's role every night.
+Heks|Witch
+Heeft één drankje om iemand te redden en één om iemand uit te schakelen.|Has one potion to save someone and one to take someone out.
+Jager|Hunter
+Neemt nog iemand mee zodra de jager zelf uit het spel gaat.|Takes someone else along as soon as the hunter leaves the game.
+Beschermer|Protector
+Beschermt elke nacht één speler tegen de weerwolven, maar nooit twee nachten achter elkaar dezelfde.|Protects one player from the werewolves every night, but never the same one two nights in a row.
+Cupido|Cupid
+Maakt in de eerste nacht twee spelers verliefd. Valt de een af, dan valt de ander ook af.|Makes two players fall in love on the first night. If one goes, the other goes too.
+Dorpsgek|Village idiot
+Wordt de dorpsgek weggestemd, dan blijft die in het spel, maar mag die niet meer stemmen.|If voted out, the village idiot stays in the game but can no longer vote.
+Burger|Villager
+Burgers|Villagers
+Slaapt elke nacht en zoekt overdag met het dorp naar de weerwolven.|Sleeps every night and searches for the werewolves with the village by day.
+Zeven proefspelers toevoegen|Add seven test players
+Je rol blijft geheim tot de kaarten worden gedeeld.|Your role stays secret until the cards are dealt.
+Rollen in het spel. Tik voor uitleg|Roles in the game. Tap for details
+Mijn rol|My role
+Ronde {0}|Round {0}
 `;
