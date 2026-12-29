@@ -2049,4 +2049,161 @@ Kies een spel en de chat speelt mee. Beginnen met Boter-kaas-en-eieren is het ma
 Zet clips één keer aan. Daarna bewaar je met X de laatste 30 seconden.|Turn clips on once. After that, X saves the last 30 seconds.
 Elke stream komt hier vanzelf te staan, met hoe lang je live was en wat er gebeurde.|Every stream appears here automatically, with how long you were live and what happened.
 Begrepen|Got it
+Teken en raad|Draw and guess
+Eén speler tekent, de rest raadt op de telefoon. Snel raden geeft meer punten.|One player draws, the rest guess on their phones. Guessing fast earns more points.
+Bijna goed!|Almost!
+Nog niet goed|Not quite
+Wat ga je tekenen?|What will you draw?
+Zo mag je raden|You can guess in a moment
+kiest een woord|is choosing a word
+Teken dit|Draw this
+Goed geraden!|You got it!
+Wat is het?|What is it?
+Typ je antwoord|Type your answer
+Het woord was|The word was
+Niemand had het goed|Nobody got it
+Typ je antwoord op je telefoon|Type your answer on your phone
+Zoek de leugen|Find the lie
+Verzin een nepantwoord en laat de rest erin trappen. Wie vindt het echte antwoord?|Make up a fake answer and fool the others. Who finds the real one?
+Dat is het echte antwoord! Verzin iets anders.|That is the real answer! Make up something else.
+Verzin een nepantwoord|Make up a fake answer
+Jouw leugen|Your lie
+Welke is echt?|Which one is real?
+Het echte antwoord|The real answer
+Verzin een antwoord dat echt lijkt|Make up an answer that sounds real
+Beste antwoord|Best answer
+Maak de zin zo grappig mogelijk af. Daarna stemt iedereen op de leukste.|Finish the sentence as funny as you can. Then everyone votes for the best one.
+Maak af|Finish this
+Jouw antwoord|Your answer
+Welke is het leukst?|Which one is the funniest?
+De uitslag staat op de stream|The result is on the stream
+Wie van ons?|Which one of us?
+"Wie komt altijd te laat?" Stem op elkaar en scoor als je het met de meesten eens bent.|"Who is always late?" Vote for each other and score when you agree with the majority.
+Stem op een speler|Vote for a player
+Stem op je telefoon|Vote on your phone
+De bedrieger|The impostor
+Iedereen kent het geheime woord, behalve één speler. Geef een hint en ontmasker de bedrieger.|Everyone knows the secret word except one player. Give a hint and unmask the impostor.
+Dat is het woord zelf! Geef een andere hint.|That is the word itself! Give another hint.
+Je doet mee vanaf de volgende ronde|You join from the next round
+Jij bent de bedrieger!|You are the impostor!
+Je kent alleen het onderwerp. Doe alsof je het woord weet.|You only know the topic. Pretend you know the word.
+Het geheime woord|The secret word
+Eén speler kent dit woord niet.|One player does not know this word.
+Jouw hint, liefst één woord|Your hint, preferably one word
+Wie is de bedrieger?|Who is the impostor?
+Betrapt! Welk woord was het?|Caught! Which word was it?
+Bedrieger gepakt!|Impostor caught!
+Raadt de bedrieger het woord, dan levert dat nog punten op.|If the impostor guesses the word, that still earns points.
+Kijk op je telefoon|Look at your phone
+Eén van jullie kent het woord niet|One of you does not know the word
+De bedrieger is gepakt!|The impostor was caught!
+De bedrieger is ontsnapt!|The impostor got away!
+raadt nu het geheime woord|is guessing the secret word
+De bedrieger raadde het woord|The impostor guessed the word
+De bedrieger raadde het woord niet|The impostor did not guess the word
+Wie is de bedrieger? Stem op je telefoon|Who is the impostor? Vote on your phone
+Geef een hint, maar verraad het woord niet|Give a hint, but don't give the word away
+Doorgeeftekening|Pass the drawing
+Schrijf een zin, de volgende tekent hem en de volgende raadt wat het is. Zie hoe het misgaat.|Write a sentence, the next one draws it and the next one guesses what it is. Watch it go wrong.
+Kijk op de stream|Look at the stream
+Je doet mee met het volgende spel|You join the next game
+Schrijf een gekke zin|Write a silly sentence
+De volgende speler gaat hem tekenen.|The next player will draw it.
+Wat zie je hier?|What do you see here?
+Beschrijf de tekening|Describe the drawing
+Iedereen schrijft een zin|Everyone is writing a sentence
+Iedereen tekent|Everyone is drawing
+Iedereen raadt wat er is getekend|Everyone is guessing the drawings
+Niet spieken bij elkaar!|No peeking!
+Het begon met|It started with
+tekende|drew
+zag hierin|saw this
+Snelle quiz|Quick quiz
+Vier antwoorden op je telefoon. Hoe sneller je goed zit, hoe meer punten.|Four answers on your phone. The faster you get it right, the more points.
+Kies snel|Pick fast
+Goed!|Correct!
+Helaas, het was|Too bad, it was
+Schatting|Best estimate
+Hoe hoog, hoeveel, in welk jaar? Wie het dichtst bij zit, wint de ronde.|How high, how many, which year? The closest guess wins the round.
+Wat denk jij?|What do you think?
+Vul een getal in|Enter a number
+Het antwoord|The answer
+Vul je schatting in op je telefoon|Enter your estimate on your phone
+Niemand gaf antwoord|Nobody answered
+Binnen! Wacht op de rest|Got it! Waiting for the others
+Je doet mee!|You're in!
+Zodra de streamer op Starten klikt, begint het spel.|The game begins once the streamer clicks Start.
+Dat was het!|That's it!
+Blijf hier, dan doe je vanzelf mee met het volgende spel.|Stay here to join the next game automatically.
+Je hebt gewonnen!|You won!
+Einde van het spel|End of the game
+Scan en speel mee|Scan and join in
+of ga naar|or go to
+Code|Code
+Nog 1 speler nodig|1 more player needed
+Nog {0} spelers nodig|{0} more players needed
+Klaar om te beginnen|Ready to start
+Eindstand|Final scores
+Bedankt voor het meespelen|Thanks for playing
+Ronde {0} van {1} · {2} van {3} klaar|Round {0} of {1} · {2} of {3} done
+Ronde {0} van {1}|Round {0} of {1}
+Spelers|Players
+Punten|Points
+Nog niemand|Nobody yet
+Ook meedoen?|Want to join?
+Scan de code met je telefoon|Scan the code with your phone
+{0} tot {1} spelers|{0} to {1} players
+De chat schiet op jouw vloot, jij op die van de chat.|The chat fires at your fleet, you fire at theirs.
+De chat stemt op een zet, jij speelt de andere kleur.|The chat votes on a move, you play the other colour.
+Console|Console
+Controller, telefoons en wie er meespeelt|Controller, phones and who plays along
+Controller, telefoons en wie er meespeelt (nog instellen)|Controller, phones and who plays along (not set up yet)
+Classics|Classics
+De chat tegen jou, gewoon door te typen in Discord.|The chat against you, simply by typing in Discord.
+Partygames|Party games
+Iedereen speelt op zijn eigen telefoon, jij ook. De stream is het scherm voor iedereen.|Everyone plays on their own phone, including you. The stream is the screen for everyone.
+Consoles|Consoles
+Speel samen met de chat. Iedereen klikt op de controller in Discord of op zijn telefoon.|Play together with the chat. Everyone clicks the controller in Discord or on their phone.
+Het spel is afgelopen.|The game is over.
+Nog een keer|Play again
+Wacht niet langer op de rest|Stop waiting for the others
+Terug naar begin|Back to the start
+Nog 1 speler nodig om te beginnen.|1 more player needed to start.
+Nog {0} spelers nodig om te beginnen.|{0} more players needed to start.
+even weg|away
+Eruit halen|Remove
+Nog niemand. Scan de code met je eigen telefoon om zelf mee te doen.|Nobody yet. Scan the code with your own phone to join in yourself.
+Eigen vragen|Your own questions
+Zet elke vraag op een eigen regel, met streepjes ertussen. Het eerste antwoord is het goede. Jouw vragen komen eerst, de rest vullen we aan.|Put each question on its own line, separated by bars. The first answer is the correct one. Your questions come first, we fill up the rest.
+Link in de chat zetten|Post link in chat
+De link staat in de chat.|The link is in the chat.
+Stel eerst Meepraten in de chat in, bij Instellingen en Koppelingen.|Set up Talk in the chat first, under Settings and Connections.
+Speel mee op je telefoon:|Play along on your phone:
+Meedoen|Join
+De code staat ook op je stream. Speel zelf mee door hem met je eigen telefoon te scannen.|The code is on your stream too. Play along yourself by scanning it with your own phone.
+Ander spel kiezen|Choose another game
+De spelers blijven verbonden.|The players stay connected.
+Oranje|Orange
+Paars|Purple
+Bruin|Brown
+Gewoon|Medium
+Verbinden met het spel|Connecting to the game
+Er loopt geen spel met deze code. Kijk of de code op de stream nog klopt.|No game is running with this code. Check whether the code on the stream is still the same.
+De streamer is gestopt met dit spel.|The streamer has stopped this game.
+De streamer heeft je uit dit spel gehaald.|The streamer removed you from this game.
+Het spel is vol. Probeer het later nog een keer.|The game is full. Try again later.
+Tekening|Drawing
+Raden|Guess
+Versturen|Send
+Vul alleen een getal in.|Enter a number only.
+Tekenvel|Drawing sheet
+Geen verbinding|No connection
+punten|points
+{0} punten|{0} points
+Kijk naar de stream en speel hier mee.|Watch the stream and play along here.
+Speel mee op je telefoon|Play along on your phone
+Code op de stream|Code on the stream
+Vul eerst je naam in.|Enter your name first.
+Opnieuw proberen|Try again
+Jasper.tv partygame|Jasper.tv party game
 `;

@@ -16,6 +16,8 @@ const PRA={K:'jaspertv.praat',kan:new Map(),bezig:false,
    if(!r.ok)return PRA.zeg(r.status===429?'Te veel berichten achter elkaar. Wacht even.':r.status===404||r.status===401?'Deze webhook bestaat niet meer. Stel hem opnieuw in bij Koppelingen.':'Versturen lukt niet, Discord geeft fout '+r.status+'.','bad');
    const j=await r.json(),d={id:String(j.id),channel_id:String(j.channel_id||''),content:t,author:{id:'0',username:n}};if(i.value.trim()===t)i.value='';regie?tell({praat:d}):PRA.op(d)}
   catch{PRA.zeg('Versturen lukt niet: geen verbinding. Je bericht staat er nog.','bad')}finally{PRA.bezig=false;$('prk').disabled=false;i.focus()}},
+ /* een kant-en-klaar bericht, zoals de link van een partygame */
+ async los(t){const h=await PRA.haak();if(!h)return['Stel eerst Meepraten in de chat in, bij Instellingen en Koppelingen.','bad'];try{const r=await fetch('https://discord.com/api/webhooks/'+h,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:'Jasper.tv',content:t,allowed_mentions:{parse:[]}})});return r.ok?['De link staat in de chat.','ok']:['Versturen lukt niet, Discord geeft fout '+r.status+'.','bad']}catch{return['Versturen lukt niet: geen verbinding.','bad']}},
  kaart:()=>KOP.haak('Meepraten in de chat','Typ onder de chat en je bericht staat in Discord. Maak in Discord een webhook in je chatkanaal: Kanaal bewerken, Integraties, Webhooks. Plak de URL hier.',PRA.K,()=>PRA.nakijk()),
  /* in het venster dat de baas is: laten zien, en doorgeven aan paneel, telefoon en kijkers */
  op(d){if(!d||typeof d.content!=='string'||!/^\d+$/.test(d.id))return;show(d);tell({msg:d})},
