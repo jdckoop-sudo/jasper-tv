@@ -1,6 +1,7 @@
 {
 "uitleg":"Overzicht van wat wanneer is veranderd. Voeg bij elke nieuwe versie bovenaan een regel toe. s: nieuw, beter of fix. r (route): jasper = feedback van Jasper, jelle = via de Claude-chat van Jelle, claude = zelf gevonden bij het testen.",
 "wijzigingen":[
+{"d": "2026-12-29", "t": "12:20", "s": "beter", "r": "jelle", "w": "Nieuw logo: op het startscherm, in het regiepaneel, op je telefoon, bij de uitleg en als app-icoon"},
 {"d": "2026-12-29", "t": "12:15", "s": "nieuw", "r": "jelle", "w": "Inloggen met Google: je scènes, instellingen en tellers staan in je eigen Google Drive en zijn terug op een andere computer of na het wissen van je browser"},
 {"d": "2026-12-29", "t": "11:53", "s": "nieuw", "r": "jasper", "w": "Scènes op je dashboard: met één klik wissel je van beeld, indeling en thema, bijvoorbeeld van je spel naar je beeldscherm en terug"},
 {"d": "2026-12-29", "t": "11:53", "s": "nieuw", "r": "jelle", "w": "Zelf scènes maken van wat nu in beeld is of met een ander scherm, en ze een naam geven, verslepen en op je telefoon gebruiken"},

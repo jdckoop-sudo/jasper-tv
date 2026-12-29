@@ -1738,4 +1738,5 @@ Sleep een blok in het beeld; het klikt vast op gelijke hoogte met andere blokken
 Verberg {0}|Hide {0}
 Toon {0}|Show {0}
 Privacy|Privacy
+Live streaming|Live streaming
 `;
