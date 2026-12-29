@@ -18,6 +18,8 @@ window.begin=o=>new Promise((klaar,nee)=>{
  const P=new Proxy(o.geluid.ctx,{get(t,k){if(k==='destination')return o.geluid.uit;if(k==='close'||k==='suspend')return()=>Promise.resolve();const v=t[k];return typeof v==='function'?v.bind(t):v},set(t,k,v){try{t[k]=v}catch{}return true}});
  window.AudioContext=window.webkitAudioContext=function(){return P};
  EmulatorJS.prototype.checkForUpdates=()=>{};
+ /* geen meldingen van de emulator in het streambeeld, en bij dubbele snelheid loopt het geluid sneller mee */
+ const cfg=EJS_GameManager.prototype.getRetroArchCfg;EJS_GameManager.prototype.getRetroArchCfg=function(){return cfg.call(this)+'video_font_enable = "false"\naudio_fastforward_speedup = "true"\naudio_fastforward_mute = "false"\n'};
  const e=window.E=new EmulatorJS('#spel',{gameUrl:new File([o.rom],o.naam),dataPath:'',system:o.core,gameName:o.naam,startOnLoad:true,volume:1,disableDatabases:true,disableLocalStorage:true,noAutoFocus:true,defaultOptions:o.opties||{},buttonOpts:{},shaders:{}});
  const f=e.startGameError;e.startGameError=function(m){nee(Error('de emulator kan dit spel niet openen'));return f.call(this,m)};
  e.on('start',()=>{klaar(e)});setTimeout(()=>nee(Error('het laden duurt te lang')),45000)});

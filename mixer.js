@@ -29,7 +29,8 @@ const MX={lv:{},fout:{},loopt:{},bez:{},buf:new Float32Array(1024),j:'',MAX:8,
  staat:()=>Object.fromEntries(MX.xs().map(x=>[x.id,au[x.id]?'ok':MX.fout[x.id]||''])),
  /* ---- welke geluiden staan aan ---- */
  lijst(){const h=regie?hLaatst:null,mac=regie?h?.mac||[]:MAC.filter(k=>au[k]),st=regie?h?.mx||{}:MX.staat(),L=[],p=(k,n,o={})=>L.push({k,n,...o});
-  if(S.dev.a1)p('a1','Spel');if(S.dev.game===SCR)p('scr','Scherm of app');if(TW.toon())p('tw','Tweede scherm');if((regie?CS.v:CS.g)?.sys)p('cs','Chatspel');if(S.dev.mi)p('mi','Microfoon');if(S.dev.a2)p('a2','Extra ingang');
+  {const g=regie?CS.v:CS.g;if(g?.sys)p('cs',g.n||'Spelcomputer')}
+  if(S.dev.a1)p('a1','Spel');if(S.dev.game===SCR)p('scr','Scherm of app');if(TW.toon())p('tw','Tweede scherm');if(S.dev.mi)p('mi','Microfoon');if(S.dev.a2)p('a2','Extra ingang');
   for(const x of MX.xs())p(x.id,x.n||'Ingang',{eigen:1,mis:st[x.id]==='ok'||(regie&&!h)?'':x.s==='app'?'kies':st[x.id]?'fout':''});
   if(S.radio.aan)p('rad','Top 2000');if(mac.includes('mac'))p('mac','Logic');if(mac.includes('mac2'))p('mac2','Spotify of app');if(S.cb.aan)p('cb','Chatterbox');p('sv','Soundboard',{vast:!!S.snd.eq});
   if($('rspot')?.querySelector('iframe'))p('sps','Spotify-speler',{los:1});return L},

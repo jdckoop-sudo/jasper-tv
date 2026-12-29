@@ -2878,4 +2878,8 @@ Klik nu één keer ergens in het streamvenster. Daarna kies je de app of het tab
 Klik nu één keer ergens in het streamvenster. Daarna kies je de app of het tabblad met geluid. Kijkers zien deze melding niet.|Now click once anywhere in the stream window. Then choose the app or tab with sound. Viewers don't see this message.
 Er kwam geen geluid mee. Kies een tabblad of je hele scherm, en zet in het keuzevenster geluid delen aan.|No sound came along. Choose a tab or your whole screen, and turn on sharing sound in the picker.
 Niets gekozen.|Nothing chosen.
+Dubbel|Double
+Vier keer|Four times
+Spelcomputer|Console
+Je bent nog aan het voorbereiden. De controller gaat naar Discord zodra je klaar bent om te streamen.|You are still preparing. The controller goes to Discord once you are ready to stream.
 `;
