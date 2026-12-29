@@ -2462,4 +2462,37 @@ Retrokast|Retro shelf
 Nu aan de beurt|Up now
 Kijkers spelen mee via de chat|Viewers join in through chat
 De chat speelt samen met {0}|Chat plays together with {0}
+{0} van {1} spelers hebben geantwoord|{0} of {1} players have answered
+{0} van {1} spelers hebben geschat|{0} of {1} players have guessed
+{0} van {1} spelers hebben gestemd|{0} of {1} players have voted
+{0} van {1} spelers zijn klaar|{0} of {1} players are done
+{0} van {1} spelers hebben het geraden|{0} of {1} players got it
+Geantwoord|Answered
+Denkt na|Thinking
+Ingestuurd|Sent in
+Rekent nog|Working it out
+Gestemd|Voted
+Kiest nog|Choosing
+Geraden|Got it
+Raadt nog|Guessing
+Tekent|Drawing
+Leest|Reading
+Stem stiekem op je telefoon|Vote in secret on your phone
+{0} krijgt de meeste stemmen|{0} gets the most votes
+Gelijke stand!|It is a tie!
+Laat je kaart aan niemand zien|Do not show your card to anyone
+Laatste kans voor de bedrieger|Last chance for the impostor
+Reeks {0} van {1}, stap {2} van {3}|Chain {0} of {1}, step {2} of {3}
+{0} zit er het dichtst bij|{0} is the closest
+Gedeelde eerste plek!|Shared first place!
+Precies!|Exactly!
+Eigen antwoord|Your own answer
+Jij|You
+Jij bent aan de beurt!|It is your turn!
+Draai de kaart om|Turn the card over
+Kaart weer bekijken|Look at the card again
+Geheime kaart|Secret card
+Niet laten zien|Keep it hidden
+Stap terug|Undo
+Wacht|Waiting
 `;

@@ -1,6 +1,8 @@
 {
 "uitleg":"Overzicht van wat wanneer is veranderd. Voeg bij elke nieuwe versie bovenaan een regel toe. s: nieuw, beter of fix. r (route): jasper = feedback van Jasper, jelle = via de Claude-chat van Jelle, claude = zelf gevonden bij het testen.",
 "wijzigingen":[
+{"d":"2026-12-29","t":"16:26","s":"nieuw","r":"jelle","w":"Alle acht partygames en de Geografiequiz hebben een nieuw streambeeld op één speelvloer. Onderaan staan de spelers en zie je wie al klaar is. Elk spel heeft een eigen decor, zoals een schildersezel, een theater, een detective en een lange meetlat. De winnaars staan op een podium."},
+{"d":"2026-12-29","t":"16:26","s":"beter","r":"jelle","w":"De telefoon ziet er bij de partygames hetzelfde uit als de stream. Antwoorden hebben overal dezelfde kleur en vorm, bij stemmen zie je de poppetjes, en bij De bedrieger draai je je geheime kaart om als er iemand meekijkt."},
 {"d":"2026-12-29","t":"16:05","s":"nieuw","r":"jelle","w":"Het menu van Classics heeft grote kaarten met speelstukken die er in 3D uit steken. Consoles is op de stream nu een retrokast met drie planken: eerst de console, dan de game, dan je opgeslagen spel. De plank waar je bent, licht op."},
 {"d":"2026-12-29","t":"15:59","s":"nieuw","r":"jelle","w":"De lobby van de partygames en de Geografiequiz hebben een nieuw ontwerp: een groter podium met licht erachter, een verdeeld podium bij een team battle, twee nette rijen bij 16 spelers en nieuwe letters. Op de telefoon past de hele lobby op één scherm."},
 {"d":"2026-12-29","t":"15:59","s":"fix","r":"claude","w":"Klik je snel op een spel in het menu van Classics, dan gaat die klik niet meer verloren."},
