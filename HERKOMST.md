@@ -5,4 +5,4 @@ De letters in logo-naam.svg zijn zelf getekende vormen; er zit geen lettertype i
 
 Geluiden: zie geluid/HERKOMST.md.
 
-Partygames (partyvragen.js, partyspel.js, partyui.js, party.html): code, iconen, vragen, woorden en zinnen zijn voor Jasper.tv zelf geschreven en getekend.
+Partygames (partyvragen.js, partyspel.js, partyproef.js, partyui.js, party.html): code, iconen, vragen, woorden en zinnen zijn voor Jasper.tv zelf geschreven en getekend.

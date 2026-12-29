@@ -2224,4 +2224,13 @@ Nog geen clips. Zet clips aan het begin van je stream aan. Daarna bewaar je met 
 De laatste 50 clips blijven in deze browser bewaard. Download wat je zeker wilt houden.|The last 50 clips are kept in this browser. Download what you want to keep for sure.
 Clip van {0} seconden bewaard. Je vindt hem bij Historie.|Clip of {0} seconds saved. You'll find it under History.
 Clip maken|Make clip
+Een spelbestand van je computer, ook in een zip|A game file from your computer, a zip works too
+Wordt je console niet herkend?|Console not recognised?
+Console voor het volgende bestand|Console for the next file
+Je spellen blijven in deze browser en gaan nergens heen. Gebruik alleen spellen die je mag gebruiken.|Your games stay in this browser and go nowhere else. Only use games you are allowed to use.
+Meer opties|More options
+Drie proefspelers toevoegen|Add three test players
+Proefspelers weghalen|Remove test players
+Zelf hier meedoen|Join in here
+Niemand om mee te testen? Proefspelers spelen vanzelf mee. Ze staan wel op je stream, dus haal ze weg als er kijkers meedoen.|Nobody to test with? Test players play along by themselves. They do show on your stream, so remove them when viewers join.
 `;
