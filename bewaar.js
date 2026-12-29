@@ -8,7 +8,7 @@ async function bundel(img=true){return{app:'jasper.tv',state:{...S,dev:{},lab:{}
 async function bundelLaad(o,alles){if(o?.app!=='jasper.tv'||!Array.isArray(o.state?.items)||!o.state.bosses?.length)throw new Error('vorm');
  const nieuw=merge({...o.state,dev:S.dev,lab:S.lab,chan:S.chan});await idb('readwrite',s=>s.delete('pausebg'));for(const[id,d]of Object.entries(o.img||{})){const[h,b]=d.split(','),u=Uint8Array.from(atob(b),c=>c.charCodeAt(0));await idb('readwrite',s=>s.put(new Blob([u],{type:h.slice(5).split(';')[0]}),id))}
  park();if(!alles&&(S.log.length||Object.values(S.games).some(v=>v.bosses.some(b=>b.d))))Object.assign(nieuw,{bosses:S.bosses,cur:S.cur,log:S.log,ses:S.ses,tm:S.tm,game:S.game,gname:S.gname,mode:S.mode,games:S.games});
- nieuw.his=HIS.samen(nieuw.his,S.his);S=nieuw;flush();tell({herlaad:1});asleep=true;location.reload()}
+ nieuw.his=HIS.samen(nieuw.his,S.his);S=nieuw;SU.hersteld();flush();tell({herlaad:1});asleep=true;location.reload()}
 const GB={id:'1022387118109-fs3cvbvl1sf09onh20pgb7go2rimtu0p.apps.googleusercontent.com',SCOPE:'https://www.googleapis.com/auth/drive.appdata',NM:'jasper-tv.json',MED:'jasper-tv-media.json',LS:'jaspertv.google',tok:'',tot:0,bezig:false,fout:'',vraag:null,
  st(){try{return JSON.parse(localStorage.getItem(GB.LS))||{}}catch{return{}}},zet(o){try{localStorage.setItem(GB.LS,JSON.stringify({...GB.st(),...o}))}catch{}},
  in:()=>!!GB.tok&&Date.now()<GB.tot,

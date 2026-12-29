@@ -1965,4 +1965,88 @@ Let op: deze webhook hoort bij een ander kanaal dan je chat.|Note: this webhook 
 Te veel berichten achter elkaar. Wacht even.|Too many messages in a row. Wait a moment.
 Versturen lukt niet, Discord geeft fout {0}.|Sending failed, Discord returned error {0}.
 Versturen lukt niet: geen verbinding. Je bericht staat er nog.|Sending failed: no connection. Your message is still here.
+Welkom|Welcome
+Kies je stijl|Choose your style
+Discord|Discord
+Proefstream|Test stream
+Alles staat klaar|Everything is ready
+Setup|Setup
+Later afmaken|Finish later
+Stap {0} van 6|Step {0} of 6
+Setup afmaken (stap {0} van 6)|Finish setup (step {0} of 6)
+{0} van {1}|{0} of {1}
+Overslaan|Skip
+Doe ik later|I'll do this later
+Afronden|Finish
+Ander poppetje|Another avatar
+Eerder gebruikt?|Used it before?
+In een paar minuten staat je stream klaar. Elke stap kun je overslaan en later aanpassen.|Your stream will be ready in a few minutes. You can skip any step and change it later.
+Game op een console|Game on a console
+Met een capture card|With a capture card
+Game op je computer|Game on your computer
+Je deelt je scherm of je game|You share your screen or your game
+Praten, muziek of koken|Talking, music or cooking
+Samen kijken|Watch together
+Een video of tabblad met jou ernaast|A video or tab with you next to it
+Dan zetten we de juiste scènes klaar.|Then we set up the right scenes.
+Welk spel?|Which game?
+Staat je spel er niet bij? Voeg het later toe bij Spel.|Is your game not listed? Add it later under Game.
+Klaargezet: een intro, je hoofdscène, camera, pauze en einde. Je wisselt straks met één klik.|Ready for you: an intro, your main scene, camera, break and ending. You switch with one click.
+Camera en microfoon toestaan|Allow camera and microphone
+Je stream loopt al. Beeld en geluid pas je aan bij Beeld en geluid in het menu.|Your stream is already running. Change picture and sound under Picture and sound in the menu.
+Je game|Your game
+Wat je kijkt|What you watch
+Zet het vinkje voor geluid aan als Chrome dat aanbiedt.|Tick the box for sound if Chrome offers it.
+Je browser vraagt één keer toestemming. Daarna kies je je apparaten.|Your browser asks for permission once. Then you choose your devices.
+Je console (capture card)|Your console (capture card)
+Geluid van je console|Sound from your console
+Je webcam|Your webcam
+Je microfoon|Your microphone
+Praat je gewoon via Discord? Kies dan Geen, anders hoort iedereen je dubbel.|Do you just talk through Discord? Then choose None, otherwise everyone hears you twice.
+Meer thema's en je eigen achtergrond vind je later bij Uiterlijk.|Find more themes and your own background later under Appearance.
+Plak je privélink|Paste your private link
+Privélink|Private link
+Dit is geen privélink van Jasper.tv.|This is not a Jasper.tv private link.
+Zo komt de chat uit je Discord-server op je stream. Heb je een privélink gekregen, dan is plakken genoeg.|This puts the chat from your Discord server on your stream. If you received a private link, pasting it is enough.
+Streamvenster openen|Open stream window
+Open het streamvenster en kom daarna terug in dit venster.|Open the stream window, then come back to this window.
+Klik in Discord in je spraakkanaal op het schermpje om te delen.|In Discord, click the screen icon in your voice channel to share.
+Kies "Jasper.tv live" en laat het geluid aanstaan.|Choose "Jasper.tv live" and leave the sound on.
+Open|Open
+Nog niet open|Not open yet
+Kies je scherm opnieuw in het paneel|Choose your screen again in the panel
+Geeft geen beeld|No picture
+Werkt|Works
+Nog niets gekozen|Nothing chosen yet
+Chat|Chat
+Later instellen kan|You can set this up later
+Deel je scherm|Share your screen
+Geluid meesturen|Share sound
+Zo ongeveer ziet het eruit in Discord.|This is roughly what it looks like in Discord.
+Geen rondleiding|No tour
+Rondleiding starten|Start tour
+Rondleiding|Tour
+Setup openen|Open setup
+Setup en rondleiding|Setup and tour
+Loop de eerste stappen nog een keer door, of bekijk waar de belangrijkste knoppen zitten. Je instellingen blijven staan.|Go through the first steps again, or see where the most important buttons are. Your settings stay as they are.
+Wil je in vijf korte tips zien waar de belangrijkste knoppen zitten? Dat duurt een halve minuut.|Want to see where the most important buttons are in five short tips? It takes half a minute.
+De setup en de rondleiding vind je terug bij Instellingen.|You can find the setup and the tour again under Settings.
+Voorbeeld van je stream|Preview of your stream
+Je game of scherm|Your game or screen
+Hoi {0}!|Hi {0}!
+Stream starten en stoppen|Start and stop your stream
+Hiermee start je je stream. De klok ernaast loopt mee, en je stopt door het streamvenster te sluiten.|This starts your stream. The clock next to it keeps time, and you stop by closing the stream window.
+Wisselen van scène|Switch scenes
+Klik op een scène en je beeld, indeling en stijl wisselen in één keer. Bovenin kies je de groep, zoals Intro of Pauze.|Click a scene and your picture, layout and style switch at once. Choose the group at the top, such as Intro or Break.
+Soundboard|Soundboard
+Eén klik en iedereen hoort het. De cijfers op je toetsenbord werken ook.|One click and everyone hears it. The numbers on your keyboard work too.
+Snel uitzetten|Quick off switches
+Camera, microfoon en geluid zet je hier direct uit. Handig als er iemand binnenkomt.|Turn off your camera, microphone and sound right here. Handy when someone walks in.
+Sleep je webcam, chat en andere blokken waar je ze wilt. Met Klaar bewaar je het.|Drag your webcam, chat and other blocks where you want them. Done saves it.
+Zet de kaart op je stream en streep zelf vakjes af als er iets gebeurt.|Put the card on your stream and tick off squares yourself when something happens.
+Stel een vraag. Kijkers stemmen door in de chat een cijfer te typen.|Ask a question. Viewers vote by typing a number in the chat.
+Kies een spel en de chat speelt mee. Beginnen met Boter-kaas-en-eieren is het makkelijkst.|Choose a game and the chat plays along. Tic-tac-toe is the easiest to start with.
+Zet clips één keer aan. Daarna bewaar je met X de laatste 30 seconden.|Turn clips on once. After that, X saves the last 30 seconds.
+Elke stream komt hier vanzelf te staan, met hoe lang je live was en wat er gebeurde.|Every stream appears here automatically, with how long you were live and what happened.
+Begrepen|Got it
 `;
