@@ -8,7 +8,7 @@ const SU={K:'jaspertv.setup',d:null,t:null,act:'',shot:'',
  bezig(){const q=SU.lees();return!!q&&!q.klaar},
  T:['Welkom','Wat ga je doen?','Beeld en geluid','Kies je stijl','Discord','Proefstream'],
  ACT:[['console','Game op een console','Met een capture card','game'],['pc','Game op je computer','Je deelt je scherm of je game','beeld'],['cam','Alleen webcam','Praten, muziek of koken','cam'],['kijk','Samen kijken','Een video of tabblad met jou ernaast','muz']],
- TH:['golf','neonzon','as','maan','dj','kaal'],
+ TH:['golf','neonzon','gloed','diepzee','papier','kaal'],
  kn(t,f,k=''){const b=el('button',k,t);b.type='button';b.onclick=()=>{b.blur();f(b)};return b},
  /* ---- openen en sluiten ---- */
  open(n){if(KIJK||isBig||SU.d)return;SU.tourUit();menuDicht();popDicht();const q=SU.lees()||{};SU.act=q.act||'';if(q.klaar||n!=null)SU.zet({klaar:0,stap:n??0});SU.zet({dicht:0});const d=el('div'),w=el('div','suw');d.id='setup';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-label','Setup');d.append(w);document.body.append(d);SU.d=d;SU.dood(true);SU.naar(Math.min(6,Math.max(0,SU.lees().stap|0)))},

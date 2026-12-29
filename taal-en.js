@@ -812,7 +812,6 @@ Typemachine|Typewriter
 Handgeschreven|Handwritten
 Accentkleur|Accent colour
 Kleur van cijfers|Number colour
-Kerstlampjes en sneeuw (alleen bij sfeer Kerst)|Christmas lights and snow (only with the Christmas mood)
 Eigen achtergrond|Own background
 Een eigen afbeelding komt in plaats van de bewegende achtergrond. Eén afbeelding per scherm, of één voor alle schermen. In het gamescherm is die alleen naast je beeld zichtbaar.|Your own image replaces the moving background. One image per screen, or one for all screens. On the game screen it is only visible beside your picture.
 Alle schermen|All screens
@@ -2691,4 +2690,41 @@ Je streamvenster heeft nog de vorige versie. Daarom zie je de rand daar nog niet
 Daarna na|Then after
 {0} stappen|{0} steps
 Afspelen|Play
+Zwart goud|Black gold
+Karmijn|Crimson
+Retro|Retro
+Koraal|Coral
+Zuurstok|Candy cane
+Violet|Violet
+Nachtblauw|Night blue
+Diepzee|Deep sea
+IJs|Ice
+Smaragd|Emerald
+Neonraster|Neon grid
+Circuit|Circuit
+Papier|Paper
+Neon|Neon
+Warm|Warm
+Koel|Cool
+Speels en rustig|Playful and calm
+Draaiing|Rotation
+Helderheid|Brightness
+Kleuren, snelheid en grootte|Colours, speed and size
+Andere achtergrond|Other background
+Kies een achtergrond en maak hem helemaal van jou.|Pick a background and make it completely yours.
+Inkt in water|Ink in water
+Marmer|Marble
+Honingraat|Honeycomb
+Lijnenlandschap|Line landscape
+Papierlagen|Paper layers
+Stippen|Dots
+Lichtdraden|Light threads
+Zwevende vormen|Floating shapes
+Draaiende tegels|Turning tiles
+Doolhof|Maze
+Cirkelbanen|Orbits
+Matglas|Frosted glass
+Retro bogen|Retro arches
+Schuine banen|Diagonal bars
+Glasvezels|Fibre optics
 `;

@@ -23,7 +23,7 @@ with sync_playwright() as p:
     f.click("[data-a=death]"); f.wait_for_timeout(400); print(D(),"|",f.inner_text(".score").replace("\n"," "))
     f.click("[data-a=pause]"); f.click("#camoff"); f.wait_for_timeout(400); print(g.evaluate("[S.scene,S.camOff]"),f.inner_text("#camoff")); f.click("[data-a=game]")
     f.select_option("#game","rl"); f.wait_for_timeout(400); f.locator("#tel button").nth(5).click(); f.fill("#gt","Win er 3"); f.fill("#gn","3"); f.click("#gf button"); f.wait_for_timeout(400); print(D(),"|",f.inner_text("#tel").replace("\n"," "),"|",g.inner_text(".goals").replace("\n"," "))
-    f.select_option("#theme","kerst"); f.wait_for_timeout(400); print(g.evaluate("S.style.th"))
+    f.select_option("#theme","retro"); f.wait_for_timeout(400); print(g.evaluate("S.style.th"))
     g.evaluate("remote.send({s:1})"); print("versleuteld:",not any(b"scene" in x or b"Gundyr" in x for x in raw))
     w=c.new_page(); w.add_init_script("const mm=window.matchMedia.bind(window);window.matchMedia=q=>q.includes('standalone')?{matches:true,addEventListener(){}}:mm(q)")
     w.route_web_socket(re.compile("wss://broker"),broker); w.goto("http://localhost:8123/"); w.wait_for_timeout(1200); f.locator("#tel button").nth(1).click(); f.wait_for_timeout(500); print("groot venster:",w.inner_text(".deaths").replace("\n"," "),"tab slaapt",g.evaluate("[regie,remote]"))
@@ -34,6 +34,6 @@ with sync_playwright() as p:
     f.evaluate("L.send({a:'constructor'});L.send({game:'__proto__'});L.send({boss:99});L.send({vol:['a1',99]})"); f.wait_for_timeout(300)
     h=b.new_page(); h.goto("http://localhost:8123/telefoon.html"); print(h.inner_text("#uitt"))
     k=b.new_page(viewport={"width":1500,"height":800}); k.on("pageerror",lambda e:print("ERR",e)); k.goto("http://localhost:8123/"); k.keyboard.press("h")
-    for t in ["kerst","as","gta","rl"]:
+    for t in ["retro","gloed","goud","diepzee"]:
         k.evaluate("t=>{setTheme(t);scene('break')}",t); k.wait_for_timeout(300); k.screenshot(path=f"/tmp/t_{t}.png"); print(t,"ms",round(k.evaluate("()=>{const a=performance.now();for(let i=0;i<30;i++)waves(true);wc.getImageData(0,0,1,1);return (performance.now()-a)/30}"),1))
     k.evaluate("S.style.auto=true;setGame('rl')"); print("auto",k.evaluate("S.style.th"))

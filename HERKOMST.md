@@ -22,6 +22,6 @@ De 'Langs de weg'-aanwijzingen zijn uit algemene kennis geschreven. Van Israël 
 
 Fredoka (The Fredoka Project Authors) en Nunito (The Nunito Project Authors), allebei onder de SIL Open Font License 1.1. De licenties staan in de map. De opzet van de partylobby is gemaakt naar een ontwerp dat de maker van het project met Gemini maakte.
 
-## Decors van de thema's (map decor, achtergronden4.js en achtergronden5.js)
+## Achtergronden van de thema's
 
-Alle beelden in de map decor zijn op 29-12-2026 met Google Gemini gemaakt, in het account van de maker van dit project en op basis van eigen omschrijvingen. Er is gevraagd om eigen ontwerpen, zonder logo's, personages of herkenbare plekken uit bestaande spellen. Ze zijn verkleind naar 1280 bij 720. Alle beweging, en de achtergronden Neongolven en Rustig wit, zijn zelf geschreven code.
+Alle achtergronden (achtergronden.js, achtergronden2.js en achtergronden3.js) zijn abstract en zelf in code getekend. Er zitten geen plaatjes van anderen of van een beeldmaker bij.

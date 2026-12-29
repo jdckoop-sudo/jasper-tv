@@ -1,6 +1,9 @@
 {
 "uitleg":"Overzicht van wat wanneer is veranderd. Voeg bij elke nieuwe versie bovenaan een regel toe. s: nieuw, beter of fix. r (route): jasper = feedback van Jasper, jelle = via de Claude-chat van Jelle, claude = zelf gevonden bij het testen.",
 "wijzigingen":[
+{"d":"2026-12-29","t":"23:55","s":"beter","r":"jelle","w":"Alle thema's zijn nu abstract. De thema's en achtergronden met geschilderde plaatjes zijn weg; wie er een gebruikte, krijgt vanzelf een abstract thema met dezelfde sfeer."},
+{"d":"2026-12-29","t":"23:55","s":"nieuw","r":"jelle","w":"Zestien nieuwe abstracte achtergronden, zoals Marmer, Papierlagen, Honingraat en Glasvezels."},
+{"d":"2026-12-29","t":"23:55","s":"nieuw","r":"jelle","w":"Van elke achtergrond stel je kleuren, snelheid, grootte, draaiing en helderheid in, ook meteen in de editor."},
 {"d":"2026-12-29","t":"23:18","s":"nieuw","r":"jelle","w":"Macro's: één toets doet meerdere dingen na elkaar, zoals een geluid, een dood erbij en een andere scène. Per stap kies je de wachttijd."},
 {"d":"2026-12-29","t":"23:18","s":"fix","r":"jelle","w":"Het spellenmenu en de lobby staan ook in smalle vensters netjes onder elkaar."},
 {"d":"2026-12-29","t":"23:18","s":"beter","r":"jelle","w":"Heeft je streamvenster nog een oude versie, dan zegt het paneel dat bij de versierde randen, met een knop om het te herstarten."},
