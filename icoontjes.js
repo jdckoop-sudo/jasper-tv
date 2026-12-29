@@ -1,4 +1,4 @@
-/* Eigen icoontjes voor de geluiden, effecten en reacties. Geen emoji's: alles is zelf getekend, op een vlak van 32 bij 32. */
+/* Eigen icoontjes voor de geluiden (SBN) en de reacties (ICN). Geen emoji's: alles is zelf getekend, op een vlak van 32 bij 32. */
 "use strict";
 const ICN=(()=>{const g='#ffd166',o='#ff8a3d',r='#ff4d5e',p='#ff62d2',v='#8b5cff',c='#4fe3ff',w='#ffffff',d='#1b1252',gr='#c9cbe8',
  P=(d,f,x='')=>`<path d="${d}" fill="${f}" ${x}/>`,L=(d,s,b=2,x='')=>`<path d="${d}" fill="none" stroke="${s}" stroke-width="${b}" stroke-linecap="round" stroke-linejoin="round" ${x}/>`,C=(x,y,q,f)=>`<circle cx="${x}" cy="${y}" r="${q}" fill="${f}"/>`,R=(x,y,b,h,q,f)=>`<rect x="${x}" y="${y}" width="${b}" height="${h}" rx="${q}" fill="${f}"/>`,E=(x,y,a,b,f,t='')=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" ${t}/>`;
@@ -33,6 +33,33 @@ const ICN=(()=>{const g='#ffd166',o='#ff8a3d',r='#ff4d5e',p='#ff62d2',v='#8b5cff
 ICN.vlam=ICN.vuur=ICN.vuurbom;ICN.zege=ICN.winst;
 /* de acht vaste reacties worden verstuurd als teken, maar overal zelf getekend */
 const REACTIE={'🔥':['vlam','Vuur'],'💀':['schedel','Schedel'],'😂':['lach','Lachen'],'❤️':['hart','Hart'],'👏':['applaus','Applaus'],'🎉':['feest','Feest'],'😱':['schrik','Schrik'],'🎄':['boom','Kerstboom']};
-function icn(k){const s=document.createElement('span');s.className='icn';s.setAttribute('aria-hidden','true');s.innerHTML=`<svg viewBox="0 0 32 32">${ICN[k]||ICN.eigen}</svg>`;return s}
+/* soundboard: in de stijl van het logo, dikke ronde lijnen in het verloop roze, paars, cyaan */
+const SBN=(()=>{const F=d=>`<path d="${d}" fill="url(#jtvg)" fill-opacity=".22"/><path d="${d}"/>`,L=(d,x='')=>`<path d="${d}" ${x}/>`,D=(x,y,q=1.7)=>`<circle cx="${x}" cy="${y}" r="${q}" fill="url(#jtvg)" stroke="none"/>`,O=(x,y,q)=>F(`M${x-q} ${y}a${q} ${q} 0 1 0 ${2*q} 0a${q} ${q} 0 1 0 ${-2*q} 0z`),bel=(x,y,s)=>{const p=(a,b)=>(x+a*s).toFixed(1)+' '+(y+b*s).toFixed(1)+' ';return F(`M${p(0,-10)}C${p(4.5,-10)}${p(6.5,-6.5)}${p(6.5,-2.5)}C${p(6.5,1.5)}${p(7.5,3.5)}${p(9.5,6)}L${p(-9.5,6)}C${p(-7.5,3.5)}${p(-6.5,1.5)}${p(-6.5,-2.5)}C${p(-6.5,-6.5)}${p(-4.5,-10)}${p(0,-10)}z`)+L(`M${p(-2.5,9.5)}Q${p(0,12)}${p(2.5,9.5)}M${p(0,-10)}L${p(0,-12.5)}`)},
+ ster=(x,y,q)=>F([...Array(10)].map((_,i)=>{const a=i*Math.PI/5-Math.PI/2,r=i%2?q*.45:q;return(i?'L':'M')+(x+r*Math.cos(a)).toFixed(1)+' '+(y+r*Math.sin(a)).toFixed(1)}).join('')+'z');
+ return{
+ eend:F('M4 18c4 1 7 0 9.5-2.5 1-1 1-2.5 1-4.5a6 6 0 0 1 12 0c0 2-.8 3.3-1.5 4.5 1.5 6-2 11.5-10 11.5C8 27 4 23.5 4 18z')+L('M26.5 10l3.5 1.5-3.5 2M10 21c2.5 1.5 5.5 1 7-1')+D(20.5,10),
+ boem:F('M16 3l2.8 6.5L25 6l-2 6.5 6.5 1.5-5 4.5 4 6-7-.5L20 30l-4-5-5 4.5-.5-6.5-7 .5 4-6-5-4L9 11.5 7 5.5 13.2 9z')+D(16,17,2.6),
+ vuurwerk:L('M16 3v5M16 20v9M6 7l3.5 3.5M26 7l-3.5 3.5M3 15h5M24 15h5M8 23l2.5-2.5M24 23l-2.5-2.5')+O(16,14,2.6)+D(10,3.5,1.3)+D(22,3.5,1.3)+D(28,20,1.3)+D(4,20,1.3),
+ taart:F('M5.5 18h21L24 28H8z')+F('M4.5 18c-1.5-4 1-6 4-6 .8-3 4-4.5 7.5-4.5s6.7 1.5 7.5 4.5c3 0 5.5 2 4 6z')+L('M12.5 22l.8 3M19.5 22l-.8 3M16 7.5V6')+D(16,4,2.2),
+ spook:F('M6 28V14a10 10.5 0 0 1 20 0v14l-3.4-3-3.3 3-3.3-3-3.3 3-3.3-3z')+D(12.5,14,2)+D(19.5,14,2)+L('M14 19.5c1.2 1.2 2.8 1.2 4 0'),
+ ufo:F('M9.5 14.5a6.5 7.5 0 0 1 13 0')+F('M2.5 17c0-2 6-3.5 13.5-3.5S29.5 15 29.5 17 23.5 21 16 21 2.5 19 2.5 17z')+L('M10 24.5L8 29M16 25v4M22 24.5l2 4.5')+D(9,17.3,1.4)+D(16,18,1.4)+D(23,17.3,1.4),
+ politie:F('M3 23v-5.5L7.5 16l3-5.5h10L25 16l4 1.5V23z')+L('M7.5 16H25M15.5 10.5V16M13 6.5h6M16 3V2M8 4.5L7 3.5M24 4.5l1-1')+O(9.5,24,2.8)+O(22.5,24,2.8),
+ schot:F('M3 9h25v6H17.5c-.3 3-2 4.5-5 4.5L11 27H4.5L7 15H3z')+L('M7 12h9M12.5 15.5c0 1.5.3 2.5 1.2 3.2M24 9V7'),
+ dreun:O(16,16,12.5)+L('M8.5 10.5c1-1.5 3-2 4.5-1M19 9.5c1.5-1 3.5-.5 4.5 1M13 23.5h6')+D(11.5,16,2.3)+D(20.5,16,2.3),
+ vuurbom:F('M12 13.5h8v3c3 1.5 5 4 5 7 0 4-3.5 6.5-9 6.5s-9-2.5-9-6.5c0-3 2-5.5 5-7z')+F('M16 1.5c.5 2.5 4 4 4 7.5a4 4 0 0 1-8 0c0-2 1-3 1.8-4 .3 1 .7 1.5 1.2 1.7-.2-2 0-3.7 1-5.2z')+L('M10.5 23.5h11'),
+ toeter:F('M4 12.5h6L25 5v21l-15-7.5H4z')+L('M9 18.5l1.5 8.5H15l-1-6.5M28.5 12.5c1 2 1 4 0 6'),
+ grap:F('M4 15c0-4 17-4 17 0v9c0 4-17 4-17 0z')+L('M4 15c0 4 17 4 17 0M4 3l8 9M21 8.5l9-2.5M25.5 7.5V29M22 29h7'),
+ applaus:F('M9 27c-4-3-4.5-7-3-11l3-7c.8-1.8 3.2-1 2.8.8L11 14l7-8.5c1.3-1.5 3.4 0 2.3 1.7l1.7-1.5c1.5-1.2 3.2.5 2 2l1.5-.7c1.6-.7 2.7 1.2 1.5 2.4L25 12c1.5-.5 2.3 1.3 1.2 2.4l-9.7 11C14.5 27.8 11.5 28.5 9 27z')+L('M5 6L3.5 4M9.5 4L9 1.5M27.5 21l2.5 1M24 25.5l1.5 2.5'),
+ triest:F('M18 17c4.5 0 7.5-2 11-4.5v15C25.5 25 22.5 23 18 23')+L('M3 6v6M3 9h16c5 0 5 8 0 8H9c-4 0-4 6 0 6h9')+F('M5 24.5c1.5 2 2 2.8 2 3.7a2 2 0 0 1-4 0c0-.9.5-1.7 2-3.7z'),
+ winst:F('M9 4h14v8c0 5-3 8-7 8s-7-3-7-8z')+L('M9 7H4c0 5 2 7.5 5.5 8M23 7h5c0 5-2 7.5-5.5 8M16 20v4M10 28h12M12 28c0-2.5 1.5-4 4-4s4 1.5 4 4M13 11l2.2 2.2L19.5 9'),
+ zege:F('M4 9l6 5 6-9 6 9 6-5-2.5 14h-19z')+L('M6.5 27.5h19')+D(16,18,2)+D(10.5,19,1.3)+D(21.5,19,1.3),
+ roffel:F('M4 15v9c0 5.5 24 5.5 24 0v-9')+F('M4 15c0-5 24-5 24 0s-24 5-24 0z')+L('M8 18.5l4 9M16 19v9.5M24 18.5l-4 9M6 3l8 9M26 3l-8 9'),
+ bel:bel(16,16,1.15),
+ arre:L('M3 5c7 5 19 5 26 0')+bel(10,19,.72)+bel(22,19,.72)+D(16,8.5,2.2),
+ laser:F('M4 24.5l7-7 3.5 3.5-7 7c-2.3 2-5.5-1.2-3.5-3.5z')+L('M12.5 19.5L27 5M22 3.5l1 2M28.5 10l-2-1M9 21.5l1.5 1.5'),
+ vuur:F('M16 2.5c.8 4.5 7 7.5 7 13.5a7 7 0 0 1-14 0c0-3 1.5-5 3-6.5.4 1.7 1 2.5 2 3-.4-3.5 0-7 2-10z')+L('M4 29l24-5M4 24l24 5M16 19.5v-3'),
+ eigen:F('M9 25V7l17-3v18')+O(6.5,25,3)+O(23.5,22,3)+L('M9 12l17-3')}})();
+function icn(k,kleur){const s=document.createElement('span');s.className='icn';s.setAttribute('aria-hidden','true');if(!kleur&&!document.getElementById('jtvg')){const d=document.createElement('span');d.innerHTML='<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="jtvg" gradientUnits="userSpaceOnUse" x1="3" y1="4" x2="29" y2="28"><stop stop-color="#ff62d2"/><stop offset=".5" stop-color="#a47bff"/><stop offset="1" stop-color="#4fe3ff"/></linearGradient></defs></svg>';document.body.append(d)}
+ s.innerHTML=kleur?`<svg viewBox="0 0 32 32">${ICN[k]||ICN.eigen}</svg>`:`<svg viewBox="0 0 32 32" fill="none" stroke="url(#jtvg)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">${SBN[k]||SBN.eigen}</svg>`;return s}
 /* knop met een reactie: icoontje in beeld, naam voor wie voorleest */
-function reactie(b,e){const x=REACTIE[e];if(!x)return b;b.replaceChildren(icn(x[0]));b.setAttribute('aria-label',x[1]);b.title=x[1];return b}
+function reactie(b,e){const x=REACTIE[e];if(!x)return b;b.replaceChildren(icn(x[0],1));b.setAttribute('aria-label',x[1]);b.title=x[1];return b}
