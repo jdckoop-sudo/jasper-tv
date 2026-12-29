@@ -14,6 +14,8 @@ const GK={
  vorm(s){const F=GK._f??=new Map();if(F.has(s))return F.get(s);const[k,...r]=s.split(':'),i=r.join(':');let rij,q=100,open=false,t='';if(k==='land'||k==='omtrek')rij=GEOV.land[i];else if(k==='sub'){rij=GEOV.sub[i.slice(0,2)]?.[i]?.slice(4);q=200}else if(k==='nat'){const n=GEOV.nat[i];t=n?.[0];rij=n?.slice(4);q=50;open=t==='rivier'}
   if(!rij){F.set(s,null);return null}const p=new Path2D(),R=[];for(const g of rij[2]){let x=0,y=0;const P=[];for(let j=0;j<g.length;j+=2){x+=g[j];y+=g[j+1];const X=GK.mx(x/q),Y=GK.my(y/q);P.push(X,Y);j?p.lineTo(X,Y):p.moveTo(X,Y)}if(!open)p.closePath();R.push(P)}
   const f={b:rij[0],c:rij[1],p,R,open,t};F.set(s,f);return f},
+ /* bij uitzoomen is een grovere vorm genoeg: puntjes die dichter dan een halve pixel bij elkaar liggen vallen weg */
+ pad(f,k){const e=k<1000?5e-4:k<3500?15e-5:0;if(!e||f.open)return f.p;const G=f.g??={};if(G[e])return G[e];const p=new Path2D(),q=e*e;for(const r of f.R){const n=r.length;if(n<14){for(let i=0;i<n;i+=2)i?p.lineTo(r[i],r[i+1]):p.moveTo(r[i],r[i+1]);p.closePath();continue}let x=r[0],y=r[1];p.moveTo(x,y);for(let i=2;i<n;i+=2)if((r[i]-x)**2+(r[i+1]-y)**2>q||i===n-2){x=r[i];y=r[i+1];p.lineTo(x,y)}p.closePath()}return G[e]=p},
  binnen(f,x,y){let c=false;for(const r of f.R)for(let i=0,j=r.length-2;i<r.length;j=i,i+=2)if((r[i+1]>y)!==(r[j+1]>y)&&x<(r[j]-r[i])*(y-r[i+1])/(r[j+1]-r[i+1])+r[i])c=!c;return c},
  km(a,b){const r=Math.PI/180,x=Math.sin((b[1]-a[1])*r/2),y=Math.sin((b[0]-a[0])*r/2);return 12742*Math.asin(Math.min(1,Math.sqrt(x*x+Math.cos(a[1]*r)*Math.cos(b[1]*r)*y*y)))},
  /* afstand in kilometers van een prik tot het doel; binnen een gebied is dat nul */
@@ -27,7 +29,7 @@ const GK={
  pas(v,w,h,p=10){const a=GK.mx(v[0]),b=GK.mx(v[2]),c=GK.my(v[3]),d=GK.my(v[1]);return{x:(a+b)/2,y:(c+d)/2,k:Math.min((w-2*p)/(b-a),(h-2*p)/(d-c))}},
  plek:(m,w,h,l,b)=>[(GK.mx(l)-m.x)*m.k+w/2,(GK.my(b)-m.y)*m.k+h/2],
  /* o: {licht:[[beeld,kleur]], sub:'US', omtrek:1}. Tekent in een vak van w bij h vanaf 0,0 */
- teken(c,w,h,m,o={}){const L=o.licht||[],vol=(f,vul,rand,d)=>{c.beginPath();if(f.open){c.strokeStyle=vul;c.lineWidth=Math.max(d*2.2,4)/m.k*(o.z||1);c.lineCap=c.lineJoin='round';c.stroke(f.p);return}if(vul){c.fillStyle=vul;c.fill(f.p,'evenodd')}if(rand){c.strokeStyle=rand;c.lineWidth=d/m.k*(o.z||1);c.lineJoin='round';c.stroke(f.p)}};
+ teken(c,w,h,m,o={}){const L=o.licht||[],vol=(f,vul,rand,d)=>{const p=GK.pad(f,m.k);c.beginPath();if(f.open){c.strokeStyle=vul;c.lineWidth=Math.max(d*2.2,4)/m.k*(o.z||1);c.lineCap=c.lineJoin='round';c.stroke(p);return}if(vul){c.fillStyle=vul;c.fill(p,'evenodd')}if(rand){c.strokeStyle=rand;c.lineWidth=d/m.k*(o.z||1);c.lineJoin='round';c.stroke(p)}};
   c.save();c.beginPath();c.rect(0,0,w,h);c.clip();if(!o.omtrek){c.fillStyle=GK.K.zee;c.fillRect(0,0,w,h)}
   for(const s of[-1,0,1]){const x0=(m.x-s)-w/2/m.k,x1=(m.x-s)+w/2/m.k;if(x1<0||x0>1)continue;const y0=m.y-h/2/m.k,y1=m.y+h/2/m.k;c.save();c.translate(w/2,h/2);c.scale(m.k,m.k);c.translate(-m.x+s,-m.y);
    const zie=f=>{const b=f.b;return!(GK.mx(b[2])<x0||GK.mx(b[0])>x1||GK.my(b[1])<y0||GK.my(b[3])>y1)};
@@ -41,7 +43,9 @@ const GK={
  vlag:i=>'vlaggen/'+[...i].map(c=>(0x1f1e6+c.charCodeAt(0)-65).toString(16)).join('-')+'.svg',
  /* de kaart op de telefoon: slepen, knijpen, scrollen, knoppen en een speld zetten. prik krijgt lengte en breedte */
  Kaart(vak,v,o,prik){const c=document.createElement('canvas'),x=c.getContext('2d');vak.append(c);let w=0,h=0,m=null,P=new Map(),s0=null,ver=false,af=0,pin=null,d0=0;const min=()=>Math.max(w,h*.9)*.95;
-  const tek=()=>{if(af)return;af=requestAnimationFrame(()=>{af=0;if(!w)return;const r=c.width/w;x.setTransform(r,0,0,r,0,0);GK.teken(x,w,h,m,o);if(pin)GK.speld(x,...GK.plek(m,w,h,...pin),'#ff62d2',1.5)})};
+  /* tijdens slepen en zoomen schuift een bewaard, wat groter plaatje mee; staat de kaart even stil, dan wordt hij weer scherp getekend */
+  const RU=1.35;let ks=0;let kb=null,km=null,kw='',kt=0;const scherp=()=>{const r=c.width/w;kb??=document.createElement('canvas');kb.width=c.width*RU;kb.height=c.height*RU;const g=kb.getContext('2d');g.setTransform(r,0,0,r,0,0);GK.teken(g,w*RU,h*RU,m,o);km={...m};kw=w+'x'+h;ks=performance.now()};
+  const tek=()=>{if(af)return;af=requestAnimationFrame(()=>{af=0;if(!w)return;if(!km||kw!==w+'x'+h)scherp();else if(km.x!==m.x||km.y!==m.y||km.k!==m.k){clearTimeout(kt);kt=setTimeout(()=>{if(!w)return;scherp();tek()},180)}/* ver gesleept: het bewaarde stuk is op, dus even bijtekenen */{const f=m.k/km.k;let dx=km.x-m.x;dx-=Math.round(dx);const X=w*(RU*f-1)/2,Y=h*(RU*f-1)/2;if((Math.abs(dx*m.k)>X+w*.12||Math.abs((km.y-m.y)*m.k)>Y+h*.12||f>3)&&performance.now()-ks>350)scherp()}const r=c.width/w,f=m.k/km.k;let dx=km.x-m.x;dx-=Math.round(dx);x.setTransform(r,0,0,r,0,0);x.fillStyle=GK.K.zee;x.fillRect(0,0,w,h);const W=w*RU*f,H=h*RU*f;x.drawImage(kb,w/2+dx*m.k-W/2,h/2+(km.y-m.y)*m.k-H/2,W,H);if(pin)GK.speld(x,...GK.plek(m,w,h,...pin),'#ff62d2',1.5)})};
   const klem=()=>{m.k=Math.max(min(),Math.min(m.k,150000));m.x=((m.x%1)+1)%1;const q=h/2/m.k;m.y=Math.max(Math.min(.5,q),Math.min(1-Math.min(.5,q),m.y))};
   const zoom=(f,a=w/2,b=h/2)=>{const X=m.x+(a-w/2)/m.k,Y=m.y+(b-h/2)/m.k;m.k*=f;m.k=Math.max(min(),Math.min(m.k,150000));m.x=X-(a-w/2)/m.k;m.y=Y-(b-h/2)/m.k;klem();tek()};
   const maat=()=>{const r=vak.getBoundingClientRect();if(!r.width||!r.height)return;const eerst=!w;w=r.width;h=r.height;const p=Math.min(2,devicePixelRatio||1);c.width=w*p;c.height=h*p;if(eerst)m=GK.pas(v,w,h,6);klem();tek()};

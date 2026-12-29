@@ -1,6 +1,9 @@
 {
 "uitleg":"Overzicht van wat wanneer is veranderd. Voeg bij elke nieuwe versie bovenaan een regel toe. s: nieuw, beter of fix. r (route): jasper = feedback van Jasper, jelle = via de Claude-chat van Jelle, claude = zelf gevonden bij het testen.",
 "wijzigingen":[
+{"d":"2026-12-29","t":"21:23","s":"fix","r":"jelle","w":"De geografiequiz en de andere partygames lopen soepeler op je stream: het decor wordt één keer getekend en daarna hergebruikt."},
+{"d":"2026-12-29","t":"21:23","s":"fix","r":"jelle","w":"De kaart op je telefoon schuift en zoomt nu veel soepeler."},
+{"d":"2026-12-29","t":"21:23","s":"fix","r":"claude","w":"Lange antwoorden, zoals Papoea-Nieuw-Guinea, worden niet meer midden in het woord afgebroken."},
 {"d":"2026-12-29","t":"21:08","s":"nieuw","r":"jelle","w":"Schaken, Dammen, Go, Zeeslag en Boter-kaas-en-eieren hebben een nieuw ontwerp, met een eigen decor, een top drie van de stemmen, een tijdbalk met seconden en een grote slotbalk voor de winnaar."},
 {"d":"2026-12-29","t":"21:08","s":"nieuw","r":"jelle","w":"Geografiequiz in een nieuw jasje: wereldreisdecor met kompas, vliegtuigen en een draaiende wereldbol. Bij Wijs aan op de kaart ligt de kaart op een lichttafel met een naam bij elke speld."},
 {"d":"2026-12-29","t":"21:08","s":"beter","r":"jelle","w":"De spelcomputers op je stream hebben neonranden, nieuwe knoppen en een eigen decor. Laat je de chat stemmen, dan zie je de drie knoppen met de meeste stemmen."},

@@ -23,7 +23,7 @@ const PY={MAX:16,KL:['#ff62d2','#4fe3ff','#ffd166','#8dff9a','#c9a0ff','#ff9d6b'
  tx:(...a)=>PY.rauw(()=>CS.txt(...a)),
  regels(t,w,m,d){const c=CS.x;return PY.rauw(()=>{c.font=CS.font(d,m);const R=[];let r='';for(let q of String(t).split(' ')){while(c.measureText(q).width>w&&q.length>1){let i=q.length-1;while(i>1&&c.measureText(q.slice(0,i)).width>w)i--;if(r)R.push(r),r='';R.push(q.slice(0,i));q=q.slice(i)}const p=r?r+' '+q:q;if(c.measureText(p).width>w){R.push(r);r=q}else r=p}R.push(r);return R})},
  /* tekst die altijd in het vak past, gecentreerd */
- blok(t,x,y,w,h,m,k='#fff',d=700){let R;for(;m>15;m-=2){R=PY.regels(t,w,m,d);if(R.length*m*1.22<=h)break}const l=m*1.22,y0=y+h/2-(R.length-1)*l/2;R.forEach((r,i)=>PY.tx(r,x+w/2,y0+i*l,m,k,'center',d));return R.length},
+ blok(t,x,y,w,h,m,k='#fff',d=700){let R;for(;m>15;m-=2){R=PY.regels(t,w,m,d);CS.x.font=CS.font(d,m);/* liever iets kleiner dan een woord doormidden */if(R.length*m*1.22<=h&&(m<=20||!String(t).split(/\s+/).some(q=>CS.x.measureText(q).width>w)))break}const l=m*1.22,y0=y+h/2-(R.length-1)*l/2;R.forEach((r,i)=>PY.tx(r,x+w/2,y0+i*l,m,k,'center',d));return R.length},
  /* een tekening: strepen van [kleur, dikte, x, y, x, y, ...] op een vel van 1000 bij 750 */
  plaat(L,x,y,w){const c=CS.x,s=w/1000;c.save();c.beginPath();c.roundRect(x,y,w,w*.75,18);c.fillStyle='#fff';c.fill();c.clip();c.translate(x,y);c.scale(s,s);PY.strepen(c,L);c.restore()},
  strepen(c,L){c.lineCap=c.lineJoin='round';for(const q of L||[]){if(!q||q.length<4)continue;c.strokeStyle=c.fillStyle=PY.INKT[q[0]]||'#17132e';c.lineWidth=PY.DIK[q[1]]||6;c.beginPath();if(q.length<6){c.arc(q[2],q[3],c.lineWidth/2,0,7);c.fill();continue}c.moveTo(q[2],q[3]);for(let i=4;i<q.length-1;i+=2)c.lineTo(q[i],q[i+1]);c.stroke()}},
