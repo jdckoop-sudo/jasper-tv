@@ -1814,4 +1814,12 @@ Maak van Jasper.tv een app, dan is die balk weg. Open de app daarna via Launchpa
 Maak van Jasper.tv een app, dan is die balk weg. Open de app daarna via het startmenu en deel dat venster in Discord.|Turn Jasper.tv into an app and that bar is gone. Then open the app from the Start menu and share that window in Discord.
 Klik op een tekst in beeld om hem aan te passen. Sleep een blok in het beeld; het klikt vast op gelijke hoogte met andere blokken. Houd Option (Alt) ingedrukt om vrij te slepen. Sleep in de lijst om iets voor of achter iets anders te leggen.|Click a text in the picture to change it. Drag a block in the picture; it snaps to the same height as other blocks. Hold Option (Alt) to drag freely. Drag in the list to put something in front of or behind something else.
 Boss|Boss
+Eigen achtergrond uploaden|Upload your own background
+Andere achtergrond uploaden|Upload a different background
+Klik om te kiezen, of sleep een afbeelding hierheen|Click to choose, or drop an image here
+Afbeelding weghalen|Remove image
+Kies een afbeelding, zoals een jpg of png.|Choose an image, such as a jpg or png.
+Deze afbeelding kan niet worden geopend. Probeer een jpg of png.|This image can't be opened. Try a jpg or png.
+In een gamescène zie je de achtergrond alleen naast je beeld.|In a game scene you only see the background next to your picture.
+Even laden...|Loading...
 `;

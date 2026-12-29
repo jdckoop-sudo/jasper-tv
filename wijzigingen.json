@@ -1,6 +1,8 @@
 {
 "uitleg":"Overzicht van wat wanneer is veranderd. Voeg bij elke nieuwe versie bovenaan een regel toe. s: nieuw, beter of fix. r (route): jasper = feedback van Jasper, jelle = via de Claude-chat van Jelle, claude = zelf gevonden bij het testen.",
 "wijzigingen":[
+{"d": "2026-12-29", "t": "12:40", "s": "beter", "r": "jelle", "w": "Bovenbalk en zijbalk zijn één rustig geheel, zonder rand langs het logo en met overal dezelfde marges"},
+{"d": "2026-12-29", "t": "12:39", "s": "nieuw", "r": "jelle", "w": "Eigen achtergrond uploaden, direct in de editor bij Thema en bovenaan in de themamaker. Slepen mag ook"},
 {"d": "2026-12-29", "t": "12:29", "s": "beter", "r": "jelle", "w": "Nieuwe icoontjes op het soundboard, getekend in de stijl van het logo"},
 {"d": "2026-12-29", "t": "12:28", "s": "nieuw", "r": "jelle", "w": "Klik op een scène en kies Aanzetten of Wijzigen. Wijzigen kan op de stream, of buiten de stream zonder dat kijkers het zien"},
 {"d": "2026-12-29", "t": "12:28", "s": "nieuw", "r": "jelle", "w": "Scène wijzigen gebeurt in een venster met naam, beeld, blokken en thema bij elkaar"},
