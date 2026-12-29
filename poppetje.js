@@ -2,6 +2,7 @@
 "use strict";
 const PP={
  HD:['Geen hoedje','Feesthoed','Kroon','Pet','Koptelefoon','Strik','Tovenaarshoed','Antennes'],ACT:{spring:'Springen',dans:'Dansen',zwaai:'Zwaaien',juich:'Juichen'},DUUR:{spring:750,dans:2200,zwaai:1700,juich:1500},
+ hex(k,f){return'#'+PP.mix(k,f).match(/\d+/g).map(v=>(+v).toString(16).padStart(2,'0')).join('')},
  mix(k,f){const n=parseInt(k.slice(1),16),q=[n>>16,n>>8&255,n&255].map(v=>Math.round(f>0?v+(255-v)*f:v*(1+f)));return`rgb(${q})`},
  /* x,y is de plek van de voeten; r de breedte van het lijf; act is wat hij doet en p hoe ver hij daarmee is (0 tot 1) */
  teken(c,x,y,r,k,o={}){const t=o.t||0,p=o.act?o.p:1,bezig=o.act&&p<1,sn=Math.sin(t*2.6+(o.i||0)*1.7);let dy=0,rot=0,sx=1,sy=1+sn*.02,la=.5,ra=.5;

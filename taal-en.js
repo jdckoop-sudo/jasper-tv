@@ -2599,4 +2599,24 @@ Je rol blijft geheim tot de kaarten worden gedeeld.|Your role stays secret until
 Rollen in het spel. Tik voor uitleg|Roles in the game. Tap for details
 Mijn rol|My role
 Ronde {0}|Round {0}
+Wist je dat?|Did you know?
+Stemmen van de chat|Votes from chat
+Nog geen stemmen|No votes yet
+Meest gekozen: {0}|Most chosen: {0}
+Mis!|Miss!
+Gezonken!|Sunk!
+De chat stemt|Chat is voting
+Typ een cijfer!|Type a number!
+Chat mag schieten|Chat may fire
+De chat schiet hier|Chat fires here
+{0} schiet hier|{0} fires here
+Vloot van {0}|{0}'s fleet
+Vloot van de chat|Chat's fleet
+De chat speelt wit|Chat plays white
+De chat speelt zwart|Chat plays black
+Drie op een rij wint|Three in a row wins
+Dammen op 10 bij 10|Draughts on 10 by 10
+Zo gaan we verder|We'll be right back
+Chat is het rondje, {0} het kruis.|Chat is the circle, {0} is the cross.
+vak {0}|square {0}
 `;

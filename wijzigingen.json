@@ -1,6 +1,11 @@
 {
 "uitleg":"Overzicht van wat wanneer is veranderd. Voeg bij elke nieuwe versie bovenaan een regel toe. s: nieuw, beter of fix. r (route): jasper = feedback van Jasper, jelle = via de Claude-chat van Jelle, claude = zelf gevonden bij het testen.",
 "wijzigingen":[
+{"d":"2026-12-29","t":"21:08","s":"nieuw","r":"jelle","w":"Schaken, Dammen, Go, Zeeslag en Boter-kaas-en-eieren hebben een nieuw ontwerp, met een eigen decor, een top drie van de stemmen, een tijdbalk met seconden en een grote slotbalk voor de winnaar."},
+{"d":"2026-12-29","t":"21:08","s":"nieuw","r":"jelle","w":"Geografiequiz in een nieuw jasje: wereldreisdecor met kompas, vliegtuigen en een draaiende wereldbol. Bij Wijs aan op de kaart ligt de kaart op een lichttafel met een naam bij elke speld."},
+{"d":"2026-12-29","t":"21:08","s":"beter","r":"jelle","w":"De spelcomputers op je stream hebben neonranden, nieuwe knoppen en een eigen decor. Laat je de chat stemmen, dan zie je de drie knoppen met de meeste stemmen."},
+{"d":"2026-12-29","t":"21:08","s":"beter","r":"jelle","w":"Weerwolven: een plein met keien en bij elke speler het aantal stemmen."},
+{"d":"2026-12-29","t":"21:08","s":"fix","r":"claude","w":"Stoppen met schaken gaf op de achtergrond een foutmelding."},
 {"d":"2026-12-29","t":"16:44","s":"nieuw","r":"jelle","w":"Nieuw partygame: Weerwolven, voor 4 tot 16 spelers. Iedereen krijgt op de eigen telefoon een geheime rol. Op de stream zie je het dorp met huisjes, een kampvuur en dag en nacht."},
 {"d":"2026-12-29","t":"16:44","s":"nieuw","r":"jelle","w":"Bij Weerwolven wordt het deck vanzelf gemaakt naar het aantal spelers in de lobby. Je kunt ook zelf kiezen hoeveel weerwolven er zijn en welke rollen meedoen: Ziener, Heks, Jager, Beschermer, Cupido en Dorpsgek."},
 {"d":"2026-12-29","t":"16:44","s":"beter","r":"jelle","w":"Elk partygame heeft nu een eigen omgeving op de stream: een neonboog met lampjes, theaterdoeken, een quizstudio met spots, het kantoor van de speurder, een fabriek met een ketting van tekeningen en een schuine meetlat. Naast de tijdbalk staan de seconden, ook op de telefoon."},
