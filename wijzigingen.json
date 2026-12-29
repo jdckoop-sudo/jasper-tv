@@ -1,6 +1,7 @@
 {
 "uitleg":"Overzicht van wat wanneer is veranderd. Voeg bij elke nieuwe versie bovenaan een regel toe. s: nieuw, beter of fix. r (route): jasper = feedback van Jasper, jelle = via de Claude-chat van Jelle, claude = zelf gevonden bij het testen.",
 "wijzigingen":[
+{"d":"2026-12-29","t":"22:58","s":"nieuw","r":"jelle","w":"Versierde randen om je webcam, teksten en andere blokken. Er zijn er vijftien, zoals vuur, bliksem, ijspegels en lampjes, en per rand stel je kleur, dikte, snelheid, gloed en meer in."},
 {"d":"2026-12-29","t":"22:49","s":"beter","r":"jelle","w":"22 losse achtergronden van Kerst, Dark Souls, GTA, Rocket League en League of Legends hebben een nieuw decor dat beweegt, zoals een draak die vliegt en een snelweg die rijdt."},
 {"d":"2026-12-29","t":"22:12","s":"nieuw","r":"jelle","w":"Vijftien thema's hebben een nieuw geschilderd decor dat beweegt, van kampvuur en waterval tot dansend publiek. Neongolven en Rustig wit zijn opnieuw getekend. De oude achtergronden kun je nog kiezen."},
 {"d":"2026-12-29","t":"21:40","s":"beter","r":"jelle","w":"Alle spellen tekenen lichter, ook Zeeslag, Weerwolven en de tekenspellen. Op een trage computer schakelt het streambeeld bij spellen vanzelf naar een zuinige stand."},

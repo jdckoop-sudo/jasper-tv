@@ -2634,4 +2634,27 @@ Meer bij maanlicht|Moonlit lake
 Gloeiend moeras|Glowing swamp
 Neonstraat in de regen|Neon street in the rain
 Keuken vol knoflook|Kitchen full of garlic
+Versierde rand|Decorated border
+Neonbuis|Neon tube
+Kleurloop|Colour loop
+Bliksem|Lightning
+IJspegels|Icicles
+Bloemenranken|Flower vines
+Lampjes|Fairy lights
+Sterren|Stars
+Techniek|Tech
+Bubbels|Bubbles
+Pixels|Pixels
+Gouden lijst|Golden frame
+Hartjes|Hearts
+Slijm|Slime
+Krijt|Chalk
+Snelheid van de beweging|Movement speed
+Gloed|Glow
+Hoeveelheid|Amount
+Ruimte tussen blok en rand|Space between block and border
+Vlak achter de tekst|Panel behind the text
+Kleur van het vlak|Panel colour
+Kleuren van het thema|Theme colours
+Standaard voor deze rand|Reset this border
 `;
