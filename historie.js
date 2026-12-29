@@ -3,7 +3,7 @@
    Er worden geen namen of berichten van kijkers bewaard, alleen aantallen. */
 "use strict";
 const HIS={MAX:400,DOOR:18e4,r:null,t:0,op:0,wie:new Set(),
- mag:()=>!KIJK&&!asleep&&!regie&&!ontw&&(isBig||document.body.classList.contains('live')),
+ mag:()=>!KIJK&&!voor&&!asleep&&!regie&&!ontw&&(isBig||document.body.classList.contains('live')),
  stand(){let d=0,b=0;for(const[k,v]of Object.entries(S.games)){const nu=k===S.game,L=nu?S.bosses:v.bosses,m=nu?S.mode:v.mode;for(const x of L||[]){if(m==='boss'){d+=x.d||0;if(x.done)b++}else if(x.b==='*')d+=x.d||0}}return[d,b]},
  start(){const n=Date.now(),l=S.his.at(-1);if(l&&n-l.e<HIS.DOOR)HIS.r=JSON.parse(JSON.stringify(l));else{S.his=S.his.filter(x=>x.ms>=6e4||x.n);HIS.r={id:uid(),s:n,e:n,ms:0,pz:0,g:{},d:0,b:0,c:0,w:0,k:0,snd:0,bin:0,kl:0,n:''};HIS.wie.clear()}
   try{const o=JSON.parse(localStorage.getItem('jaspertv.hiswie')||'[]');if(o[0]===HIS.r.id)HIS.wie=new Set(o[1])}catch{}HIS.t=n;HIS.st=HIS.stand();HIS.schrijf(true)},

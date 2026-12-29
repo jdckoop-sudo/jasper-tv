@@ -3,7 +3,7 @@ from playwright.sync_api import sync_playwright
 shutil.rmtree("/tmp/pcs",True)
 with sync_playwright() as p:
     c=p.chromium.launch_persistent_context("/tmp/pcs",channel="chrome",viewport={"width":1600,"height":900},args=["--autoplay-policy=no-user-gesture-required","--use-fake-device-for-media-stream"]); c.route_web_socket(re.compile("wss://"),lambda w:None); c.on("page",lambda q:(q.on("pageerror",lambda e:print("ERR",q.url[-20:],e.stack[:500])),q.on("console",lambda m:print("CON",m.text[:300]) if m.type=="error" and "ERR_" not in m.text else None)))
-    g=c.new_page(); g.goto("http://localhost:8123/"); g.evaluate("naar('Chatspellen')"); g.wait_for_timeout(300); g.locator("[data-b=classics] .spt").nth(0).click(); print("zonder stream:",g.inner_text("#cs-st"))
+    g=c.new_page(); g.goto("http://localhost:8123/"); g.evaluate("naar('Chatspellen')"); g.wait_for_timeout(300); g.locator("[data-b=classics] .spt").nth(0).click(); g.wait_for_selector("#stopv"); print("zonder stream:",g.inner_text("#stopv h2")); g.locator("#stopv button",has_text="Niet nu").click()
     with c.expect_page() as z: g.keyboard.press("f")
     w=z.value; w.wait_for_timeout(2500); w.evaluate("CB.zetAan(false)")
     M=lambda t,u="1",n="Bas":w.evaluate("([t,u,n])=>{const d={id:Math.random()+'',author:{id:u,username:n},content:t};if(!vote(d)&&!CS.chat(d)){CB.binnen(d);return false}return true}",[t,u,n])

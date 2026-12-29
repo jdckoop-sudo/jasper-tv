@@ -1,6 +1,11 @@
 {
 "uitleg":"Overzicht van wat wanneer is veranderd. Voeg bij elke nieuwe versie bovenaan een regel toe. s: nieuw, beter of fix. r (route): jasper = feedback van Jasper, jelle = via de Claude-chat van Jelle, claude = zelf gevonden bij het testen.",
 "wijzigingen":[
+{"d": "2026-12-29", "t": "15:20", "s": "nieuw", "r": "jelle", "w": "Speellobby voor de partygames: code, spelers die binnenkomen en spelkeuze op één scherm, in het paneel en op de stream."},
+{"d": "2026-12-29", "t": "15:20", "s": "nieuw", "r": "jelle", "w": "Battle royale (drie levens) en team battle voor de Geografiequiz, Snelle quiz en Schatting. Bij team battle overleg je in een teamchat op je telefoon die alleen je eigen team ziet."},
+{"d": "2026-12-29", "t": "15:20", "s": "nieuw", "r": "jelle", "w": "Staat je stream nog niet open als je een spel kiest, dan vraagt een melding of je hem wilt openen. Eerst voorbereiden kan ook: hetzelfde venster zonder live te zijn, met een knop om er je stream van te maken."},
+{"d": "2026-12-29", "t": "15:20", "s": "beter", "r": "jelle", "w": "De lobby verhuist mee: telefoons blijven verbonden en gaan bij een spelcomputer vanzelf naar de knoppen en daarna terug."},
+{"d": "2026-12-29", "t": "15:20", "s": "beter", "r": "jelle", "w": "De Geografiequiz staat los van de partygames, met een eigen lobby en het nieuwe onderwerp Gek maar waar."},
 {"d": "2026-12-29", "t": "15:01", "s": "nieuw", "r": "jelle", "w": "Geografiequiz als partygame: ruim 8.000 vragen in negen onderwerpen en drie niveaus, per werelddeel te kiezen, met een kaart waarop je op je telefoon een speld zet."},
 {"d": "2026-12-29", "t": "14:40", "s": "nieuw", "r": "jelle", "w": "Proefspelers voor de partygames: drie spelers die vanzelf meespelen, zodat je elk spel alleen kunt proberen. Meespelen kan ook in een venster op je computer."},
 {"d": "2026-12-29", "t": "14:40", "s": "beter", "r": "jelle", "w": "Spelicoontjes in het verloop van het logo en nette kaarten met een getekend apparaat bij Consoles."},

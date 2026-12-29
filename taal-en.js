@@ -2276,4 +2276,75 @@ Hier is het|It is here
 Verstuurd|Sent
 Kaart|Map
 Vlag|Flag
+Ieder voor zich|Free for all
+Battle royale|Battle royale
+Team battle|Team battle
+Wie de meeste punten haalt, wint.|Whoever scores the most points wins.
+Drie levens. Fout is een leven kwijt, en de tijd wordt steeds korter. De laatste die overblijft, wint.|Three lives. A wrong answer costs one, and time keeps getting shorter. The last one standing wins.
+Twee teams tegen elkaar. Overleg in de teamchat op je telefoon.|Two teams against each other. Discuss in the team chat on your phone.
+Team Roze|Team Pink
+Team Blauw|Team Blue
+Team Roze wint!|Team Pink wins!
+Team Blauw wint!|Team Blue wins!
+Beide teams hebben minstens één speler nodig.|Both teams need at least one player.
+De streamer kiest nu een spel.|The streamer is choosing a game.
+Je team heeft gewonnen!|Your team won!
+Je ligt eruit!|You're out!
+Kijk op de stream wie er wint.|Watch the stream to see who wins.
+Je bent een leven kwijt.|You lost a life.
+Scan de code of ga naar|Scan the code or go to
+Wie doet er mee?|Who's playing?
+1 speler in de lobby|1 player in the lobby
+{0} spelers in de lobby|{0} players in the lobby
+Iedereen die meedoet, verschijnt hier|Everyone who joins appears here
+Welk spel gaan we spelen?|Which game shall we play?
+Laatste overlevende|Last one standing
+Nog {0} over|{0} left
+Levens|Lives
+Eruit|Out
+eruit|out
+Kijkt mee|Watching
+1 leven|1 life
+{0} levens|{0} lives
+Speellobby openen|Open game lobby
+Eerst spelers verzamelen, daarna een spel kiezen|Gather players first, then choose a game
+Ander team|Other team
+Deze code staat ook op je stream.|This code is also on your stream.
+Speellobby|Game lobby
+Het spel is afgelopen. Speel nog een keer of kies een ander spel. Iedereen blijft verbonden.|The game is over. Play again or choose another game. Everyone stays connected.
+Het spel is afgelopen. Speel nog een keer of ga naar de partygames. Iedereen blijft verbonden.|The game is over. Play again or go to the party games. Everyone stays connected.
+Laat iedereen meedoen met de code en kies intussen een spel.|Let everyone join with the code while you choose a game.
+Laat iedereen meedoen met de code en kies intussen de onderwerpen.|Let everyone join with the code while you choose the topics.
+Lobby sluiten|Close lobby
+Vanaf 1 speler|From 1 player
+Vanaf {0} spelers|From {0} players
+Kies een spel|Choose a game
+Spelvorm|Game mode
+Terug naar de lobby|Back to the lobby
+Naar de partygames|To the party games
+Naar de geografiequiz|To the geography quiz
+Alle spelers gaan mee|All players come along
+Kaarten, vlaggen, hoofdsteden en gekke feiten. Iedereen antwoordt op zijn eigen telefoon.|Maps, flags, capitals and odd facts. Everyone answers on their own phone.
+Ieder voor zich, battle royale of team battle|Free for all, battle royale or team battle
+Kies zelf je onderwerpen, niveau en gebied.|Choose your own topics, level and area.
+Niet nu|Not now
+Je stream staat nog niet open|Your stream isn't open yet
+De lobby en het spel verschijnen op je stream. Zullen we die nu openen? Daarna kom je vanzelf in de lobby.|The lobby and the game appear on your stream. Shall we open it now? You'll go to the lobby automatically.
+Het spel verschijnt op je stream. Zullen we die nu openen? Daarna start je spel vanzelf.|The game appears on your stream. Shall we open it now? Your game then starts automatically.
+Chrome blokkeert het venster. Klik rechts in de adresbalk en sta pop-ups toe voor deze site. Probeer het daarna nog eens.|Chrome is blocking the window. Click on the right of the address bar and allow pop-ups for this site. Then try again.
+Venster wordt geopend…|Opening window…
+Het streamvenster reageert nog niet. Kijk of het open staat en klik er één keer in.|The stream window isn't responding yet. Check that it's open and click in it once.
+Teamchat. Alleen je eigen team kan dit lezen.|Team chat. Only your own team can read this.
+Overleg met je team|Discuss with your team
+Naar het andere team|Switch to the other team
+Gek maar waar|Strange but true
+De streamer doet even iets anders. Blijf hier, dan ga je vanzelf mee naar het volgende spel.|The streamer is doing something else for a moment. Stay here and you'll come along to the next game automatically.
+Stream openen|Open stream
+Voorbereiden|Preparing
+Maak hier je stream van|Make this your stream
+Maak er je stream van|Make it your stream
+Je bent nog niet live. Deze balk verdwijnt als je begint.|You're not live yet. This bar disappears when you begin.
+Je bent klaar om te streamen. Deel dit venster in Discord.|You're ready to stream. Share this window in Discord.
+Eerst voorbereiden|Prepare first
+Nog niet live? Kies Eerst voorbereiden. Je speelt dan in hetzelfde venster en maakt er later met één klik je stream van.|Not live yet? Choose Prepare first. You play in the same window and turn it into your stream later with one click.
 `;

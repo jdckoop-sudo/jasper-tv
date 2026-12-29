@@ -2,7 +2,7 @@
    Een vraag heeft een vaste sleutel (soort:onderwerp). Gespeelde sleutels worden onthouden, zodat elk spel nieuwe vragen heeft. */
 "use strict";
 const GQ={
- CAT:{kaart:'Wijs aan op de kaart',landen:'Landen herkennen',vlaggen:'Vlaggen',hoofdsteden:'Hoofdsteden',steden:'Steden',natuur:'Rivieren, bergen en zeeën',regio:'Provincies en staten',nl:'Nederland',weetjes:'Weetjes en cijfers'},
+ CAT:{kaart:'Wijs aan op de kaart',landen:'Landen herkennen',vlaggen:'Vlaggen',hoofdsteden:'Hoofdsteden',steden:'Steden',natuur:'Rivieren, bergen en zeeën',regio:'Provincies en staten',nl:'Nederland',weetjes:'Weetjes en cijfers',gek:'Gek maar waar'},
  NIV:{0:'Steeds moeilijker',1:'Makkelijk',2:'Gemiddeld',3:'Moeilijk'},
  GEB:{'':'Hele wereld',EU:'Europa',AS:'Azië',AF:'Afrika',NA:'Noord- en Midden-Amerika',ZA:'Zuid-Amerika',OC:'Oceanië'},
  klaar:()=>GK.klaar()&&typeof GEOF!=='undefined',
@@ -88,7 +88,7 @@ const GQ={
   T('ps','nl',()=>PL,i=>{const p=GEOW.nl[i],K=GEOW.nl.filter(q=>q!==p&&q[4]<=Math.max(2,p[4])&&Math.hypot((q[2]-p[2])*.62,q[1]-p[1])>.14);return{t:L('Welke plaats ligt hier?','Which place is here?'),b:`punt:${p[2]},${p[1]},1.6,.0`,goed:plek(p),o:GQ.mix(plek(p),PY.schud(K).map(plek)),uit:plek(p)+L(' ligt in ',' is in ')+pn('NL-'+p[3])}});
   const eigen=(k,c,t)=>{const R=t.split('\n').map(r=>r.split('||'));T(k,c,()=>R.map((r,i)=>[i,+r[0][0],c==='nl'?'EU':'-']),i=>{const[v,g,...f]=GQ.en()?R[i][1].split('|'):R[i][0].split('|').slice(1);return{t:v,goed:g,o:PY.schud([g,...f]),uit:''}})};eigen('pv','nl',GEOW.nlv);
   /* ---- weetjes ---- */
-  eigen('we','weetjes',GEOW.weet);const geld=i=>GQ.tr(F[i].m[0]),taal=i=>GQ.lijst(F[i].l.slice(0,3).map(GQ.tr));
+  eigen('we','weetjes',GEOW.weet);eigen('gk','gek',GEOW.gek);const geld=i=>GQ.tr(F[i].m[0]),taal=i=>GQ.lijst(F[i].l.slice(0,3).map(GQ.tr));
   T('wm','weetjes',()=>van(i=>F[i].m&&!GQ.lek(F[i].m[0],i)&&!GQ.lek(GEOW.en[F[i].m[0]]||'',i),i=>plus(i,F[i].m[0]==='euro'?0:1)),i=>({t:L('Waarmee betaal je in ','What do you pay with in ')+zin(i)+'?',goed:geld(i),o:GQ.mix(geld(i),GQ.af(i,14,j=>F[j].m&&!F[j].m.some(m=>F[i].m.includes(m))).map(geld).filter(g=>g!==geld(i))),b2:'land:'+i,uit:''}));
   T('wt','weetjes',()=>van(i=>F[i].l&&F[i].l.slice(0,3).every(t=>!GQ.lek(t,i)&&!GQ.lek(GEOW.en[t]||'',i))),i=>({t:L('Welke officiële taal hoort bij ','Which official language belongs to ')+zin(i)+'?',goed:taal(i),o:GQ.mix(taal(i),GQ.af(i,20,j=>F[j].l&&F[j].l.every(m=>!F[i].l.includes(m))&&!GQ.lek(taal(i),j)).map(taal)),b2:'land:'+i,uit:''}));
   T('wi','weetjes',()=>van(i=>F[i].p>2e6),i=>{const p=F[i].p,K=GQ.af(i,40,j=>F[j].p<p*.8&&F[j].p>p/12).slice(0,3);if(K.length<3)return null;return{t:L('In welk land wonen de meeste mensen?','Which country has the most people?'),goed:nm(i),o:PY.schud([i,...K].map(nm)),b2:'land:'+i,uit:[i,...K].sort((a,b)=>F[b].p-F[a].p).map(j=>`${nm(j)} ${GQ.mens(F[j].p)}`).join(', ')}});
@@ -108,19 +108,21 @@ const GQ={
  op(){try{const L=JSON.parse(localStorage.getItem('jaspertv.geoop')||'[]');return Array.isArray(L)?L:[]}catch{return[]}},
  tel(){const s=GQ.inst(),op=new Set(GQ.op());let n=0,o=0;for(const c of s.cat.length?s.cat:Object.keys(GQ.CAT))for(const[k,i]of GQ.poel(c,s.niv,s.geb)){n++;if(op.has(k+i))o++}return[n,o]},
  /* kiest de vragen voor een spel: om de beurt uit elke categorie, en binnen een categorie steeds een andere soort */
- kies(){const s=GQ.inst(),C=PY.schud(s.cat.length?s.cat:Object.keys(GQ.CAT)),op=GQ.op(),O=new Set(op),uit=[],nu=new Set();let vor='';
-  for(let r=0;uit.length<s.n&&r<s.n*6;r++){const c=C[r%C.length],v=s.niv||Math.min(3,1+Math.floor(uit.length*3/s.n));let P=GQ.poel(c,v,s.geb).filter(q=>!nu.has(q[0]+q[1]));if(P.length<4&&r>=C.length)P=[...P,...GQ.poel(c,0,s.geb).filter(q=>!nu.has(q[0]+q[1]))];if(!P.length&&r>=C.length*2)P=GQ.poel(s.geb==='EU'||!s.geb?c:'landen',0,s.geb).filter(q=>!nu.has(q[0]+q[1]));if(!P.length)continue;
-   let V=P.filter(q=>!O.has(q[0]+q[1]));if(!V.length){for(const q of P)O.delete(q[0]+q[1]);V=P}const K=[...new Set(V.map(q=>q[0]))],k=GQ.een(K.length>1?K.filter(x=>x!==vor):K),q=GQ.een(V.filter(x=>x[0]===k));nu.add(q[0]+q[1]);const x=GQ.vraag(...q);if(!x)continue;vor=k;uit.push(x);O.delete(q[0]+q[1]);O.add(q[0]+q[1])}
+ kies(n,min=1){const s=GQ.inst();if(n)s.n=n;const C=PY.schud(s.cat.length?s.cat:Object.keys(GQ.CAT)),op=GQ.op(),O=new Set(op),uit=[],nu=new Set();let vor='';
+  for(let r=0;uit.length<s.n&&r<s.n*6;r++){const c=C[r%C.length],v=s.niv||Math.min(3,min+Math.floor(uit.length*3/s.n));let P=GQ.poel(c,v,s.geb).filter(q=>!nu.has(q[0]+q[1]));if(P.length<4&&r>=C.length)P=[...P,...GQ.poel(c,0,s.geb).filter(q=>!nu.has(q[0]+q[1]))];if(!P.length&&r>=C.length*2)P=GQ.poel(s.geb==='EU'||!s.geb?c:'landen',0,s.geb).filter(q=>!nu.has(q[0]+q[1]));if(!P.length)continue;
+   let V=P.filter(q=>!O.has(q[0]+q[1]));if(!V.length){for(const q of P)O.delete(q[0]+q[1]);V=P}const K=[...new Set(V.map(q=>q[0]))],k=GQ.soortje(K.length>1?K.filter(x=>x!==vor):K),q=GQ.een(V.filter(x=>x[0]===k));nu.add(q[0]+q[1]);const x=GQ.vraag(...q);if(!x)continue;vor=k;uit.push(x);O.delete(q[0]+q[1]);O.add(q[0]+q[1])}
   try{localStorage.setItem('jaspertv.geoop',JSON.stringify([...O].slice(-9000)))}catch{}return uit},
+ /* droge soorten komen minder vaak, zelf bedachte vragen vaker */
+ soortje(K){const w=k=>'wd wf wj nm wp'.includes(k)?.25:k==='wr'?.5:/^(we|pv)$/.test(k)?3:1;let t=Math.random()*K.reduce((a,k)=>a+w(k),0);for(const k of K)if((t-=w(k))<=0)return k;return K.at(-1)},
  vraag(k,i){const t=GQ.T[k],q=t.q(i);if(!q)return null;q.cat=t.cat;if(!q.kaart&&(!q.o.includes(q.goed)||new Set(q.o).size!==q.o.length||q.o.some(x=>!x)||q.o.length<(k==='wr'?2:3)))return null;delete q.f;return q},
  /* ---- op de stream: kaarten worden één keer getekend en daarna hergebruikt ---- */
  doek(k,w,h,f){if(GQ._k!==k){const c=GQ._d??=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'));GQ._k=k}return GQ._d},
  plaatje(b,x,y,w,h){const c=CS.x;if(b.startsWith('vlag:')){const u=GK.vlag(b.slice(5)),p=GQ._v?.u===u?GQ._v:(GQ._v={u,i:Object.assign(new Image(),{src:u})}),i=p.i;if(i.complete&&i.naturalWidth){const s=Math.min(w/i.naturalWidth,h*1.25/i.naturalHeight);c.drawImage(i,x+w/2-i.naturalWidth*s/2,y+h/2-i.naturalHeight*s/2,i.naturalWidth*s,i.naturalHeight*s)}return}
   const q=GK.beeld(b);c.save();c.beginPath();c.roundRect(x,y,w,h,18);if(q.o.omtrek){c.fillStyle='#ffffff0d';c.fill()}c.clip();c.drawImage(GQ.doek(b,w*2,h*2,g=>{g.scale(2,2);GK.teken(g,w,h,GK.pas(q.v,w,h,q.o.omtrek?16:0),q.o)}),x,y,w,h);c.restore()}
 };
-PG.geo={n:'Geografiequiz',min:1,u:'Landen, vlaggen, hoofdsteden en de wereldkaart. Kies zelf onderwerpen en niveau, elk spel heeft nieuwe vragen.',
+PG.geo={n:'Geografiequiz',min:1,mod:1,meer:()=>GQ.kies(6,2),veilig(G){const d=G.d,q=d.q;return q.kaart?d.k.filter((x,i,L)=>i<Math.ceil(L.length/2)||x[2]===0).map(x=>x[0]):d.k.filter(x=>q.o[x[1]]===q.goed).map(x=>x[0])},u:'Landen, vlaggen, hoofdsteden en de wereldkaart. Kies zelf onderwerpen en niveau, elk spel heeft nieuwe vragen.',
  start(G){if(!GQ.klaar()||!GQ.al){GQ.laad().catch(()=>{});G.rn=0;return G.ga('laad',20,{plus:{}})}G.d={L:GQ.kies(),i:-1};G.rn=G.d.L.length;this.volgende(G)},
- volgende(G){const d=G.d;if(++d.i>=d.L.length)return G.eind();G.r=d.i+1;const q=d.L[d.i];G.ga('vraag',q.kaart?35:20,{q,k:[],plus:{},tt:{}})},
+ volgende(G){const d=G.d;if(++d.i>=d.L.length)return G.eind();G.r=d.i+1;const q=d.L[d.i];G.ga('vraag',G.tijd(q.kaart?35:20),{q,k:[],plus:{},tt:{}})},
  door(G){const d=G.d;if(G.fase==='laad')return GQ.al?this.start(G):G.lobby();if(G.fase==='vraag'){const q=d.q;
    if(q.kaart){d.k=[...G.a].map(([u,p])=>[u,p,Math.max(0,GK.afstand(q.doel,p)-q.goed)]).sort((a,b)=>a[2]-b[2]);d.k.forEach(([u,,a],i)=>G.punt(u,(a===0?100:Math.max(0,Math.round(9*Math.exp(-a/q.schaal))*10))+(i===0&&a>0&&a<q.schaal*2?10:0)))}
    else{for(const[u,i]of G.a)if(q.o[i]===q.goed)G.punt(u,50+Math.round(5*(d.tt[u]||0))*10);d.k=[...G.a]}return G.ga('uit',q.kaart?10:8)}this.volgende(G)},
