@@ -1667,7 +1667,7 @@ Thema's naast het soundboard: met één klik wisselen|Themes next to the soundbo
 Launch Jasper.tv|Launch Jasper.tv
 Welkom bij Jasper.tv|Welcome to Jasper.tv
 Welkom terug, {0}|Welcome back, {0}
-Je streamscherm opent in een eigen venster en dit wordt je regiepaneel. Je bent pas live als je dat venster in Discord deelt.|Your stream screen opens in its own window and this becomes your control panel. You are only live once you share that window in Discord.
+Je komt eerst in je regiepaneel. Daar zet je alles klaar en start je de stream wanneer jij wilt.|First you get your control panel. Get everything ready there and start the stream whenever you want.
 Scènes|Scenes
 Scène|Scene
 Klik en hij staat in beeld|One click puts it on screen
