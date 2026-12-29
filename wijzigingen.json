@@ -1,6 +1,10 @@
 {
 "uitleg":"Overzicht van wat wanneer is veranderd. Voeg bij elke nieuwe versie bovenaan een regel toe. s: nieuw, beter of fix. r (route): jasper = feedback van Jasper, jelle = via de Claude-chat van Jelle, claude = zelf gevonden bij het testen.",
 "wijzigingen":[
+{"d": "2026-12-29", "t": "13:34", "s": "fix", "r": "claude", "w": "De webcam blijft zichtbaar in Camera en Muziek als je hem in een spelscène had verborgen"},
+{"d": "2026-12-29", "t": "13:33", "s": "nieuw", "r": "jelle", "w": "Overgang tussen scènes in de stijl van Jasper.tv. Vorm, kleuren, tempo en logo of tekst pas je zelf aan"},
+{"d": "2026-12-29", "t": "13:32", "s": "nieuw", "r": "jelle", "w": "Scènes in vijf groepen: intro, hoofdactiviteit, camera, pauze en einde. Per groep voeg je met één klik een kant-en-klare scène toe"},
+{"d": "2026-12-29", "t": "13:20", "s": "nieuw", "r": "jelle", "w": "Bingokaart op je stream: vul je eigen vakjes in en streep ze zelf af, in het voorbeeld, bij Snel doen of op je telefoon"},
 {"d": "2026-12-29", "t": "12:40", "s": "beter", "r": "jelle", "w": "Bovenbalk en zijbalk zijn één rustig geheel, zonder rand langs het logo en met overal dezelfde marges"},
 {"d": "2026-12-29", "t": "12:39", "s": "nieuw", "r": "jelle", "w": "Eigen achtergrond uploaden, direct in de editor bij Thema en bovenaan in de themamaker. Slepen mag ook"},
 {"d": "2026-12-29", "t": "12:29", "s": "beter", "r": "jelle", "w": "Nieuwe icoontjes op het soundboard, getekend in de stijl van het logo"},

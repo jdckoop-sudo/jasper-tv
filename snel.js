@@ -8,9 +8,10 @@ const SD={el:null,j:'',
  poll(q){$('p-q').value=q;$('p-o').value=[TL('Ja'),TL('Nee')].join('\n');$('p-go').onclick()},
  krant(t){const L=(S.x.tk||'').split('\n').map(x=>x.trim()).filter(Boolean);KR.zet([t,...L.filter(x=>x!==t)].slice(0,30));if(P(item('ticker')).off)flip('ticker')()},
  ui(){const E=SD.el;if(!E||KIJK||!document.body.classList.contains('pan')||document.hidden)return;
-  const p=S.poll,c=p&&(p.uit||telPoll()),V=S.vz.L.filter(x=>!x.s).slice(0,3),aan=!P(item('ticker')).off,clip=regie?!/aanzetten/.test($('t-clip').getAttribute('aria-label')||$('t-clip').textContent):clipKan(),j=JSON.stringify([S.taal,p&&[p.id,p.q,p.o,c,!!p.klaar],S.af.aan,S.af.op,V.map(x=>x.id),aan,clip]);
+  const p=S.poll,c=p&&(p.uit||telPoll()),V=S.vz.L.filter(x=>!x.s).slice(0,3),aan=!P(item('ticker')).off,clip=regie?!/aanzetten/.test($('t-clip').getAttribute('aria-label')||$('t-clip').textContent):clipKan(),j=JSON.stringify([S.taal,p&&[p.id,p.q,p.o,c,!!p.klaar],S.af.aan,S.af.op,V.map(x=>x.id),aan,clip,BIN.aan()&&[S.bin.k,S.bin.n]]);
   if(j!==SD.j&&!(E.contains(document.activeElement)&&document.activeElement.value)){SD.j=j;const tot=c?c.reduce((a,x)=>a+x,0):0,L=[el('h3','','Snel doen')];
    L.push(SD.deel('Clip',SD.knop(clip?'Laatste 30 seconden bewaren':'Clips aanzetten',()=>$('t-clip').click(),'vol')));
+   if(BIN.aan()&&S.bin.k.length)L.push(SD.deel('Bingo',S.bin.n===3?BIN.rooster():SD.knop('Bingokaart openen',()=>popSec('Bingo'),'vol')));
    if(p){const u=el('div','sdp'),t=el('p','',p.q);t.dataset.eigen='';u.append(t,...p.o.map((o,k)=>{const d=el('div'),a=el('span','',o),n=el('b','',c[k]),i=el('i');a.dataset.eigen='';i.style.width=(tot?100*c[k]/tot:0)+'%';d.append(a,n,i);return d}));L.push(SD.deel('Poll',u,SD.rij(p.klaar?SD.knop('Weghalen',()=>$('p-go').onclick()):SD.knop('Stemmen sluiten',()=>$('p-nu').click()))))}
    else L.push(SD.deel('Poll',SD.veld('Ja/nee-vraag','Start',SD.poll,100)));
    L.push(SD.deel('Timer',S.af.aan?SD.rij(el('b','sdt'),SD.knop('Stoppen',afUit)):SD.rij(...[2,5,10,15].map(m=>SD.knop(m+' min',()=>{S.af.op=false;afStart(m)})))));

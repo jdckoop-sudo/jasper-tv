@@ -26,7 +26,9 @@ with sync_playwright() as p:
     g.evaluate("()=>{setGame('ds3');S.cur=1;S.bosses[1].done=false;beat()}"); W(900); ok("balk bij verslagen boss",w.locator(".ban.ds.zege").count()==1); W(4600); g.evaluate("speel('vuur')"); W(700); ok("balk bij bonfire",w.locator(".ban.ds.vuur").count()==1)
     # Engels
     g.evaluate("()=>{$('taal').value='en';$('taal').onchange({target:$('taal')})}"); W(500); r=set(g.evaluate(OOGST,NL)); g.evaluate("SC.menu(S.scn)"); W(200); r|=set(g.evaluate(OOGST,NL)); g.keyboard.press("Escape")
-    g.evaluate("naar('Koppelingen')"); W(900); r|=set(g.evaluate(OOGST,NL)); g.evaluate("SC.wijzig('break')"); W(500); r|=set(g.evaluate(OOGST,NL)); g.evaluate("ED.annuleer()"); W(500)
+    g.evaluate("naar('Koppelingen')"); W(900); r|=set(g.evaluate(OOGST,NL)); [(g.evaluate("k=>{SC.gr=k;SC.teken(true)}",k),W(120),r.update(g.evaluate(OOGST,NL))) for k in ("intro","main","cam","break","end")]; g.evaluate("BIN.zet(true)")
+    for n in ("Overgang","Bingo"): g.evaluate("n=>popSec(n)",n); W(400); r|=set(g.evaluate(OOGST,NL))
+    g.evaluate("()=>{popDicht();BIN.zet(false)}"); g.evaluate("SC.wijzig('break')"); W(500); r|=set(g.evaluate(OOGST,NL)); g.evaluate("ED.annuleer()"); W(500)
     for i in range(6): g.evaluate("i=>scene(S.scs[i].id)",i); W(700); r|=set(g.evaluate(OOGST,NL))
     g.click("#t-bew"); W(500); r|=set(g.evaluate(OOGST,NL))
     for i in (0,1,2): g.locator(".etabs button").nth(i).click(); W(300); r|=set(g.evaluate(OOGST,NL))

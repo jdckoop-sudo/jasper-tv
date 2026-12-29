@@ -1252,8 +1252,6 @@ Achtergrond verwijderen|Remove background
 Geluid 1 en schermgeluid uit tijdens de pauze|Sound 1 and screen sound off during the break
 Spellen en schermen|Games and screens
 Thema dat nu in beeld is|Theme that is on screen now
-Overgang tussen schermen|Transition between screens
-Kleurige veeg|Colourful wipe
 Vervagen|Fade
 Emotes uit de chat laten opstijgen|Let emotes from chat float up
 Kijkers kunnen eenden sturen: typ "eend" of "kill" in de chat, of klik op Eend bij de controller in Discord|Viewers can send ducks: type "duck" or "kill" in chat, or click Duck on the controller in Discord
@@ -1822,4 +1820,106 @@ Kies een afbeelding, zoals een jpg of png.|Choose an image, such as a jpg or png
 Deze afbeelding kan niet worden geopend. Probeer een jpg of png.|This image can't be opened. Try a jpg or png.
 In een gamescène zie je de achtergrond alleen naast je beeld.|In a game scene you only see the background next to your picture.
 Even laden...|Loading...
+Valt van een klif|Falls off a cliff
+"Nog één keer dan"|"One more try"
+Vergeet te healen|Forgets to heal
+Geeft de controller de schuld|Blames the controller
+Boss bijna dood, toch verloren|Boss almost dead, still lost
+Drie keer dood in één minuut|Dies three times in a minute
+Mic staat nog uit|Mic is still off
+Chat geeft een slechte tip|Chat gives bad advice
+Loopt de verkeerde kant op|Goes the wrong way
+Lacht om een eigen grap|Laughs at own joke
+Huisdier in beeld|Pet on camera
+Praat tegen een vijand|Talks to an enemy
+"Dit is echt de laatste"|"This is really the last one"
+Schrikt hardop|Gets startled out loud
+Zoekt iets op|Looks something up
+Pakt wat te eten|Grabs a snack
+Zingt mee|Sings along
+Telefoon gaat af|Phone goes off
+Klaagt over de camera|Complains about the camera
+Vindt een geheime plek|Finds a secret spot
+Menu open op het slechtste moment|Menu open at the worst moment
+Valt stil van de spanning|Goes silent from tension
+Iemand komt binnen|Someone walks in
+"Dat was lag"|"That was lag"
+Juicht te vroeg|Celebrates too early
+Leest een bericht verkeerd voor|Misreads a message
+Verslaat iets in één keer|Beats something first try
+Drinken bijna om|Almost spills a drink
+Vergeet op te slaan|Forgets to save
+Doet een stemmetje|Does a silly voice
+Bingo|Bingo
+BINGO!|BINGO!
+VOLLE KAART!|FULL CARD!
+VRIJ|FREE
+Kaart weghalen|Remove card
+Kaart op je stream zetten|Put card on your stream
+Bingokaart openen|Open bingo card
+Klik op een vakje als het is gebeurd. Nog een klik haalt de streep weer weg.|Click a square when it has happened. Click again to undo it.
+Nieuwe kaart husselen|Shuffle a new card
+Strepen wissen|Clear marks
+Grootte|Size
+3 bij 3|3 by 3
+4 bij 4|4 by 4
+5 bij 5|5 by 5
+Middelste vakje is vrij|Middle square is free
+Geluid en vuurwerk bij bingo|Sound and fireworks on bingo
+Je eigen vakjes, elk op een eigen regel|Your own squares, one per line
+Kaart maken met deze vakjes|Make a card with these squares
+{0} vakjes. Bij husselen worden er {1} gekozen.|{0} squares. Shuffling picks {1} of them.
+{0} van de {1} vakjes. De rest wordt aangevuld met voorbeelden.|{0} of {1} squares. The rest is filled in with examples.
+Intro|Intro
+Hoofdactiviteit|Main activity
+Camera|Camera
+Hoort bij|Belongs to
+Nu in beeld|On screen now
+Overgang|Transition
+Overgang tussen scènes aanpassen|Change the transition between scenes
+Zo beginnen we|Starting soon
+Aftellen tot je begint|Countdown until you start
+Pak vast wat te drinken|Grab a drink
+Webcam vooraf|Webcam before the show
+Jij groot in beeld met de chat|You full screen with chat
+Muziek vooraf|Music before the show
+Webcam, muziek en chat|Webcam, music and chat
+Zonder webcam|Without webcam
+Je spel, zonder jezelf in beeld|Your game, without you on screen
+Alleen webcam|Webcam only
+Verder niets in beeld|Nothing else on screen
+Webcam en chat|Webcam and chat
+Chat groot naast je webcam|Large chat next to your webcam
+Webcam naast beeld|Webcam next to picture
+Voor samen kijken of reageren|For watching together or reacting
+Even eten|Food break
+Pauze met een eigen tekst|Break with its own text
+Eet smakelijk, zo terug|Enjoy your meal, back soon
+Even bijvullen|Refill
+Even wat te drinken halen|Getting a drink
+Muziek in de pauze|Music during the break
+Afscheid met webcam|Goodbye with webcam
+Tweede eindscherm|Second end screen
+Met een eigen indeling|With its own layout
+De scène staat erbij.|The scene has been added.
+Golven|Waves
+Schuine strepen|Slanted stripes
+Cirkel|Circle
+Blokjes|Blocks
+Geen overgang|No transition
+Voorbeeld afspelen|Play preview
+Dit voorbeeld zie jij alleen. Op je stream speelt de overgang als je van scène wisselt.|Only you see this preview. On your stream the transition plays when you switch scenes.
+In het midden|In the centre
+Logo van Jasper.tv|Jasper.tv logo
+Eigen tekst|Your own text
+Niets|Nothing
+Vul eerst je streamnaam in bij Profiel.|Enter your stream name under Profile first.
+Kleuren|Colours
+Roze, paars en cyaan|Pink, purple and cyan
+Van je thema|From your theme
+Eigen kleuren|Your own colours
+Kleur 1|Colour 1
+Kleur 2|Colour 2
+Kleur 3|Colour 3
+Tempo|Speed
 `;
