@@ -2,12 +2,14 @@
    Het decor is een plaatje van 1280 bij 720; alles wat beweegt, wordt daar hier bovenop getekend of ermee verbogen.
    Zolang het plaatje laadt, of als dat niet lukt, zie je de oude getekende achtergrond. */
 "use strict";
-const DC={P:{},M:{},wacht:[],
+const DC={P:{},M:{},L:{},wacht:[],
  /* roept f aan zodra het decor van deze achtergrond er is; geeft false als er niets te wachten valt */
- later(id,f){const k=id.startsWith('decor')&&id.slice(5);if(!k||DC.beeld(k))return false;DC.wacht.push(f);return true},
+ later(id,f){const k=id.startsWith('decor')?id.slice(5):DC.L[id]&&'l-'+id;if(!k||DC.beeld(k))return false;DC.wacht.push(f);return true},
  doek(w=1280,h=720){const q=document.createElement('canvas');q.width=w;q.height=h;return q},
  /* het plaatje één keer laden en als canvas bewaren; na een fout pas een halve minuut later opnieuw */
- beeld(k){const p=DC.P[k];if(p?.c)return p.c;if(!p||p.fout&&performance.now()-p.fout>3e4){const i=new Image(),q=DC.P[k]={};i.onload=()=>{const c=DC.doek();c.getContext('2d').drawImage(i,0,0,1280,720);q.c=c;const L=DC.wacht;DC.wacht=[];for(const f of L)f()};i.onerror=()=>q.fout=performance.now();i.src=`decor/${k}.webp?v=1`}return null},
+ beeld(k){const p=DC.P[k];if(p?.c){p.n=performance.now();return p.c}if(!p||p.fout&&performance.now()-p.fout>3e4){const i=new Image(),q=DC.P[k]={};i.onload=()=>{const c=DC.doek();c.getContext('2d').drawImage(i,0,0,1280,720);q.c=c;q.n=performance.now();DC.ruim();const L=DC.wacht;DC.wacht=[];for(const f of L)f()};i.onerror=()=>q.fout=performance.now();i.src=`decor/${k}.webp?v=1`}return null},
+ /* geheugen: van meer dan twaalf decors gaan de decors weg die al een halve minuut niet in beeld waren */
+ ruim(){const n=performance.now(),L=Object.keys(DC.P).filter(k=>DC.P[k].c);if(L.length>12)for(const k of L)if(n-DC.P[k].n>3e4){delete DC.P[k];const v=k.replace(/^l-/,'');for(const m of Object.keys(DC.M))if(DC.M[m].c&&m.startsWith(v))delete DC.M[m]}},
  /* zachte lichtvlek, per kleur één keer getekend */
  vlek(k){return DC.M['v'+k]??=(()=>{const q=DC.doek(64,64),x=q.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,k);g.addColorStop(.35,k+'88');g.addColorStop(1,k+'00');x.fillStyle=g;x.fillRect(0,0,64,64);return q})()},
  licht(c,k,x,y,r,a,ry=r){if(a<=0)return;c.globalAlpha=Math.min(1,a);c.drawImage(DC.vlek(k),x-r,y-ry,2*r,2*ry)},
