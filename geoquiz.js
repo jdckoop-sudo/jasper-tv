@@ -7,7 +7,7 @@ const GQ={
  GEB:{'':'Hele wereld',EU:'Europa',AS:'Azië',AF:'Afrika',NA:'Noord- en Midden-Amerika',ZA:'Zuid-Amerika',OC:'Oceanië'},
  klaar:()=>GK.klaar()&&typeof GEOF!=='undefined',
  laad:()=>Promise.all([GK.laad(),GK.haal('geofeiten.js')]).then(()=>GQ.bouw()),
- en:()=>S.taal==='en',L:(a,b)=>GQ.en()?b:a,
+ en:()=>PY.taal()==='en',L:(a,b)=>GQ.en()?b:a,
  nm:i=>GQ.L(GEOF.land[i]?.n,GEOF.land[i]?.e),
  /* naam midden in een zin */
  zin:i=>GQ.L((i==='GB'?'het ':'US AE PH CF DO MV SC KM SB MH BS'.includes(i)?'de ':''),('GB US AE PH CF DO MV SC KM SB MH BS NL GM CD CG CZ'.includes(i)?'the ':''))+GQ.nm(i),
@@ -116,11 +116,11 @@ const GQ={
  soortje(K){const w=k=>'wd wf wj nm wp'.includes(k)?.25:k==='wr'?.5:/^(we|pv)$/.test(k)?3:1;let t=Math.random()*K.reduce((a,k)=>a+w(k),0);for(const k of K)if((t-=w(k))<=0)return k;return K.at(-1)},
  vraag(k,i){const t=GQ.T[k],q=t.q(i);if(!q)return null;q.cat=t.cat;if(!q.kaart&&(!q.o.includes(q.goed)||new Set(q.o).size!==q.o.length||q.o.some(x=>!x)||q.o.length<(k==='wr'?2:3)))return null;delete q.f;return q},
  /* ---- op de stream: kaarten worden één keer getekend en daarna hergebruikt ---- */
- doek(k,w,h,f){if(GQ._k!==k){const c=GQ._d??=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'));GQ._k=k}return GQ._d},
+ doek(k,w,h,f){k+=TAAL.nu;if(GQ._k!==k){const c=GQ._d??=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'));GQ._k=k}return GQ._d},
  plaatje(b,x,y,w,h){const c=CS.x;if(b.startsWith('vlag:')){const u=GK.vlag(b.slice(5)),p=GQ._v?.u===u?GQ._v:(GQ._v={u,i:Object.assign(new Image(),{src:u})}),i=p.i;if(i.complete&&i.naturalWidth){const s=Math.min(w/i.naturalWidth,h*1.25/i.naturalHeight);c.drawImage(i,x+w/2-i.naturalWidth*s/2,y+h/2-i.naturalHeight*s/2,i.naturalWidth*s,i.naturalHeight*s)}return}
   const q=GK.beeld(b);c.save();c.beginPath();c.roundRect(x,y,w,h,18);if(q.o.omtrek){c.fillStyle='#ffffff0d';c.fill()}c.clip();c.drawImage(GQ.doek(b,w*2,h*2,g=>{g.scale(2,2);GK.teken(g,w,h,GK.pas(q.v,w,h,q.o.omtrek?16:0),q.o)}),x,y,w,h);c.restore()}
 };
-PG.geo={n:'Geografiequiz',min:1,mod:1,meer:()=>GQ.kies(6,2),veilig(G){const d=G.d,q=d.q;return q.kaart?d.k.filter((x,i,L)=>i<Math.ceil(L.length/2)||x[2]===0).map(x=>x[0]):d.k.filter(x=>q.o[x[1]]===q.goed).map(x=>x[0])},u:'Landen, vlaggen, hoofdsteden en de wereldkaart. Kies zelf onderwerpen en niveau, elk spel heeft nieuwe vragen.',
+PG.geo={n:'Geografiequiz',min:1,mod:1,meer:()=>GQ.kies(6,2),veilig(G){const d=G.d,q=d.q;return q.kaart?d.k.filter((x,i,L)=>(L.length>1?i<Math.ceil(L.length/2):x[2]<q.schaal)||x[2]===0).map(x=>x[0]):d.k.filter(x=>q.o[x[1]]===q.goed).map(x=>x[0])},u:'Landen, vlaggen, hoofdsteden en de wereldkaart. Kies zelf onderwerpen en niveau, elk spel heeft nieuwe vragen.',
  start(G){if(!GQ.klaar()||!GQ.al){GQ.laad().catch(()=>{});G.rn=0;return G.ga('laad',20,{plus:{}})}G.d={L:GQ.kies(),i:-1};G.rn=G.d.L.length;this.volgende(G)},
  volgende(G){const d=G.d;if(++d.i>=d.L.length)return G.eind();G.r=d.i+1;const q=d.L[d.i];G.ga('vraag',G.tijd(q.kaart?35:20),{q,k:[],plus:{},tt:{}})},
  door(G){const d=G.d;if(G.fase==='laad')return GQ.al?this.start(G):G.lobby();if(G.fase==='vraag'){const q=d.q;

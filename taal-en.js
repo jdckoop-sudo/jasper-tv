@@ -1165,7 +1165,7 @@ Maak in Discord een webhook in het kanaal waar de melding moet komen en plak de 
 Webhook-URL|Webhook URL
 Bewaren en link kopiëren|Save and copy link
 Spellen op je stream waarin de chat meespeelt. Je webcam en de chat blijven gewoon in beeld.|Games on your stream that chat can play. Your webcam and chat stay on screen.
-Start eerst je stream en kies dan een spel.|Start your stream first, then choose a game.
+Kies hierboven wat je wilt spelen.|Choose what you want to play above.
 Bijv. Versla 3 bosses|E.g. Beat 3 bosses
 Aantal, mag leeg|Number, may be empty
 Vul een aantal in als je wilt meetellen, zoals 0/3. Laat het leeg voor een gewoon vinkje.|Enter a number if you want to count along, like 0/3. Leave it empty for a simple tick.
@@ -2347,4 +2347,111 @@ Je bent nog niet live. Deze balk verdwijnt als je begint.|You're not live yet. T
 Je bent klaar om te streamen. Deel dit venster in Discord.|You're ready to stream. Share this window in Discord.
 Eerst voorbereiden|Prepare first
 Nog niet live? Kies Eerst voorbereiden. Je speelt dan in hetzelfde venster en maakt er later met één klik je stream van.|Not live yet? Choose Prepare first. You play in the same window and turn it into your stream later with one click.
+De chat tegen jou: zeeslag, schaken, dammen, go en boter-kaas-en-eieren.|Chat against you: battleships, chess, draughts, go and tic-tac-toe.
+Kijkers typen in Discord|Viewers type in Discord
+Verzamel spelers in de lobby en kies samen een spel.|Gather players in the lobby and pick a game together.
+Iedereen op zijn eigen telefoon, tot {0} spelers|Everyone on their own phone, up to {0} players
+Kaarten, vlaggen, hoofdsteden en gekke feiten.|Maps, flags, capitals and odd facts.
+Alleen, battle royale of team battle|Solo, battle royale or team battle
+Kies je console, je game en waar je verder wilt spelen.|Pick your console, your game and where to continue.
+Kijkers klikken in Discord of op hun telefoon|Viewers click in Discord or on their phone
+Mijn games toevoegen en beheren|Add and manage my games
+Speler|Player
+Taal van het spel|Game language
+1 stem|1 vote
+{0} stemmen|{0} votes
+In je eentje spelen|Play solo
+Je speelt in een klein venster op deze computer. Het spel begint zodra je binnen bent. Of scan de code met je telefoon en klik daarna op starten.|You play in a small window on this computer. The game starts as soon as you are in. Or scan the code with your phone and then click start.
+Je spellen verschijnen op je stream. Zullen we die nu openen? Daarna ga je vanzelf verder.|Your games appear on your stream. Shall we open it now? You then continue automatically.
+Scan de code en doe mee|Scan the code and join in
+Geen hoedje|No hat
+Feesthoed|Party hat
+Strik|Bow
+Tovenaarshoed|Wizard hat
+Antennes|Antennae
+Springen|Jump
+Dansen|Dance
+Zwaaien|Wave
+Juichen|Cheer
+Eén speler kiest een woord en tekent het op de telefoon.|One player picks a word and draws it on their phone.
+De rest typt wat het is. Je mag zo vaak raden als je wilt.|The others type what it is. You can guess as often as you like.
+Hoe sneller je het raadt, hoe meer punten. De tekenaar verdient mee.|The faster you guess, the more points. The artist earns points too.
+Je krijgt een vreemd feit waar een stukje mist.|You get a strange fact with a piece missing.
+Verzin een nepantwoord dat echt klinkt.|Make up a fake answer that sounds real.
+Kies daarna het echte antwoord. Punten voor goed kiezen, en voor iedereen die in jouw leugen trapt.|Then pick the real answer. Points for picking right, and for everyone who falls for your lie.
+Iedereen maakt dezelfde zin af, zo grappig mogelijk.|Everyone finishes the same sentence, as funny as possible.
+Daarna stem je op het leukste antwoord. Op jezelf stemmen kan niet.|Then you vote for the funniest answer. You cannot vote for yourself.
+Elke stem levert punten op.|Every vote earns points.
+Op de stream staat een vraag, zoals: wie komt altijd te laat?|The stream shows a question, such as: who is always late?
+Kies stiekem wie van de spelers er het beste bij past.|Secretly pick the player who fits best.
+Je krijgt punten als je met de meesten meestemt.|You get points if you vote with the majority.
+Iedereen krijgt hetzelfde geheime woord, behalve de bedrieger.|Everyone gets the same secret word, except the impostor.
+Geef om de beurt een hint. Niet te duidelijk, want de bedrieger leest mee.|Take turns giving a hint. Not too obvious, because the impostor reads along.
+Stem daarna wie de bedrieger is. Wordt die betrapt, dan mag die het woord nog raden.|Then vote who the impostor is. If caught, they may still guess the word.
+Schrijf een zin. De volgende speler tekent hem.|Write a sentence. The next player draws it.
+Wie daarna komt, schrijft op wat er getekend is. Zo gaat het door.|The one after that writes down what was drawn. And so on.
+Aan het einde zie je op de stream wat ervan is geworden.|At the end the stream shows what became of it.
+Op de stream en op je telefoon staat een vraag met vier antwoorden.|The stream and your phone show a question with four answers.
+Tik op het goede antwoord. Je kunt maar één keer kiezen.|Tap the right answer. You can only choose once.
+Hoe sneller je goed zit, hoe meer punten.|The faster you get it right, the more points.
+Je krijgt een vraag met een getal als antwoord.|You get a question with a number as the answer.
+Typ wat je denkt. Precies weten hoeft niet.|Type what you think. No need to know exactly.
+Wie er het dichtst bij zit, krijgt de meeste punten.|Whoever is closest gets the most points.
+Beantwoord vragen over landen, vlaggen, hoofdsteden en meer.|Answer questions about countries, flags, capitals and more.
+Bij een kaart zet je zelf een speld. Hoe dichterbij, hoe meer punten.|On a map you place a pin. The closer, the more points.
+Bij de andere vragen telt ook hoe snel je bent.|For the other questions your speed counts too.
+Battle royale: je hebt drie levens. Fout is een leven kwijt en de tijd wordt steeds korter. De laatste die overblijft, wint.|Battle royale: you have three lives. A wrong answer costs a life and time keeps getting shorter. The last one standing wins.
+Team battle: je speelt met je team tegen het andere team. Overleg onderin in de teamchat. De punten van je team worden gemiddeld.|Team battle: you play with your team against the other team. Talk it over in the team chat below. Your team's points are averaged.
+Deze zet kan nu niet.|That move is not possible now.
+Geen zet meer mogelijk|No moves left
+Alle schijven geslagen|All pieces captured
+25 zetten zonder slag of schijf|25 moves without a capture or a man moving
+Slaan is verplicht|Capturing is mandatory
+Kies een zet uit de lijst.|Pick a move from the list.
+Kies een zet|Pick a move
+Passen: {0}|Pass: {0}
+Er is gepast. Past de ander ook, dan tellen we.|Someone passed. If the other side passes too, we count.
+Geslagen: zwart {0}, wit {1}|Captured: black {0}, white {1}
+Kies een letter en dan een cijfer.|Pick a letter and then a number.
+Typ een punt, zoals D4, of typ pas.|Type a point, such as D4, or type pas to pass.
+Kies eerst een letter|Pick a letter first
+Kies daarna een cijfer|Then pick a number
+Passen|Pass
+Vind de schepen voordat de ander dat doet.|Find the ships before the other side does.
+Stem samen op de beste zet.|Vote together for the best move.
+Dammen|Draughts
+Internationaal dammen op 10 bij 10. Slaan is verplicht.|International draughts on 10 by 10. Capturing is mandatory.
+Stem samen op een zet. Slaan is verplicht.|Vote together for a move. Capturing is mandatory.
+Bouw gebied en sluit stenen in, op 9 bij 9 of 13 bij 13.|Build territory and surround stones, on 9 by 9 or 13 by 13.
+Sluit stenen in en bouw het grootste gebied.|Surround stones and build the largest territory.
+Drie op een rij wint.|Three in a row wins.
+De chat tegen {0}. Welk spel wordt het?|Chat against {0}. Which game will it be?
+Kies een console|Pick a console
+Kies een game|Pick a game
+Nog geen games voor deze console|No games for this console yet
+Opgeslagen spellen|Saved games
+Nieuw spel|New game
+Vanaf het begin|From the start
+Leeg|Empty
+Slaan is verplicht, en je moet zo veel mogelijk stukken slaan.|Capturing is mandatory, and you must capture as many pieces as possible.
+Zwart {0}, wit {1}. Wit krijgt 6,5 punt extra omdat zwart begint.|Black {0}, white {1}. White gets 6.5 extra points because black starts.
+Nieuw potje op 13 bij 13|New game on 13 by 13
+Nieuw potje op 9 bij 9|New game on 9 by 9
+Sluit stenen helemaal in om ze te slaan. Passen jullie allebei, dan tellen we wie het meeste gebied en de meeste stenen heeft. Sla stenen die niet meer te redden zijn dus eerst.|Surround stones completely to capture them. If you both pass, we count who has the most territory and stones. So capture stones that cannot be saved first.
+Je kijkers zien dit menu op je stream.|Your viewers see this menu on your stream.
+Naar Classics|To Classics
+Naar Consoles|To Consoles
+Menu sluiten|Close menu
+1 game|1 game
+{0} games|{0} games
+1. Kies een console|1. Pick a console
+2. Kies een game|2. Pick a game
+3. Opgeslagen spellen|3. Saved games
+{0} spelen|Play {0}
+Jouw poppetje|Your character
+Vorige hoedje|Previous hat
+Volgende hoedje|Next hat
+Stem op het volgende spel|Vote for the next game
+Een spel|A game
+Typ je zet in de chat, zoals {0}.|Type your move in chat, such as {0}.
 `;

@@ -1,6 +1,13 @@
 {
 "uitleg":"Overzicht van wat wanneer is veranderd. Voeg bij elke nieuwe versie bovenaan een regel toe. s: nieuw, beter of fix. r (route): jasper = feedback van Jasper, jelle = via de Claude-chat van Jelle, claude = zelf gevonden bij het testen.",
 "wijzigingen":[
+{"d": "2026-12-29", "t": "15:38", "s": "nieuw", "r": "jelle", "w": "Lobby's in 3D: een podium met poppetjes, draaiende spelkaarten en een wereldbol bij de Geografiequiz. Spelers kiezen op hun telefoon een hoedje, springen, dansen en stemmen op het volgende spel."},
+{"d": "2026-12-29", "t": "15:38", "s": "nieuw", "r": "jelle", "w": "Knop Uitleg op de telefoon, met de regels van het gekozen spel."},
+{"d": "2026-12-29", "t": "15:38", "s": "nieuw", "r": "jelle", "w": "Kies in de lobby of het spel Nederlands of Engels is. Dat staat los van de taal van je paneel."},
+{"d": "2026-12-29", "t": "15:38", "s": "fix", "r": "jelle", "w": "De Geografiequiz en de Snelle quiz kun je nu in je eentje starten, met één knop."},
+{"d": "2026-12-29", "t": "15:38", "s": "nieuw", "r": "jelle", "w": "Classics en Consoles hebben een eigen menu dat je kijkers op de stream zien: eerst de console, dan de game, dan waar je verdergaat. Games toevoegen kan alleen in het paneel."},
+{"d": "2026-12-29", "t": "15:38", "s": "nieuw", "r": "jelle", "w": "Dammen en Go tegen de chat."},
+{"d": "2026-12-29", "t": "15:38", "s": "fix", "r": "jelle", "w": "Dark Souls III staat niet meer vanzelf aan. Een nieuw dashboard begint neutraal."},
 {"d": "2026-12-29", "t": "15:20", "s": "nieuw", "r": "jelle", "w": "Speellobby voor de partygames: code, spelers die binnenkomen en spelkeuze op één scherm, in het paneel en op de stream."},
 {"d": "2026-12-29", "t": "15:20", "s": "nieuw", "r": "jelle", "w": "Battle royale (drie levens) en team battle voor de Geografiequiz, Snelle quiz en Schatting. Bij team battle overleg je in een teamchat op je telefoon die alleen je eigen team ziet."},
 {"d": "2026-12-29", "t": "15:20", "s": "nieuw", "r": "jelle", "w": "Staat je stream nog niet open als je een spel kiest, dan vraagt een melding of je hem wilt openen. Eerst voorbereiden kan ook: hetzelfde venster zonder live te zijn, met een knop om er je stream van te maken."},
