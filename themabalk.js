@@ -2,7 +2,7 @@
 "use strict";
 const THG=[['Spellen',['as','gta','rl','lol','wow']],['Sfeer',['kerst','dj','girly','voetbal','darten','knoflook']],['Rustig',['golf','bloed','maan','moeras','neon','kaal']]];
 /* voorbeeld van een thema: de bewegende achtergrond, of de eigen afbeelding als die er is */
-function thBeeld(c,q){kunst(c,q,300);achPak(achKey(q,S.scene)).then(a=>{if(!a)return;const g=new Image();g.onload=()=>{const m=Math.max(c.width/g.width,c.height/g.height);c.getContext('2d').drawImage(g,(c.width-g.width*m)/2,(c.height-g.height*m)/2,g.width*m,g.height*m)};g.src=a})}
+function thBeeld(c,q){c._eigen=0;kunst(c,q,300);achPak(achKey(q,S.scene)).then(a=>{if(!a)return;const g=new Image();g.onload=()=>{c._eigen=1;const m=Math.max(c.width/g.width,c.height/g.height);c.getContext('2d').drawImage(g,(c.width-g.width*m)/2,(c.height-g.height*m)/2,g.width*m,g.height*m)};g.src=a})}
 function thOpen(id){editUit();oId=id;oSc='game';$('ontwerp').hidden=false;bibTab('th');$('o-ed').scrollIntoView({block:'start'})}
 /* nieuw thema begint als kopie van wat nu in beeld is; de stream verandert pas als je het aanklikt */
 function thNieuw(){const q=thema(S.style.id),n=uid(),L=new Set(Object.values(S.themas).map(t=>t.n));let k=1;while(L.has('Mijn thema '+k))k++;S.themas[n]={...q,bg:{},id:n,n:'Mijn thema '+k};save();editor.t=1;thOpen(n)}

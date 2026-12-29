@@ -2619,4 +2619,19 @@ Dammen op 10 bij 10|Draughts on 10 by 10
 Zo gaan we verder|We'll be right back
 Chat is het rondje, {0} het kruis.|Chat is the circle, {0} is the cross.
 vak {0}|square {0}
+Kathedraal onder de eclips|Cathedral under the eclipse
+Boulevard bij zonsondergang|Boulevard at sunset
+Raketstadion|Rocket stadium
+Kristalpoort|Crystal gate
+Zwevend kasteel bij dageraad|Floating castle at dawn
+Volle club|Packed club
+Roze wolken|Pink clouds
+Voetbalavond|Football night
+Dartavond|Darts night
+Kerstdorp|Christmas village
+Kasteel bij de bloedmaan|Castle under the blood moon
+Meer bij maanlicht|Moonlit lake
+Gloeiend moeras|Glowing swamp
+Neonstraat in de regen|Neon street in the rain
+Keuken vol knoflook|Kitchen full of garlic
 `;
