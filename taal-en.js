@@ -2727,4 +2727,128 @@ Matglas|Frosted glass
 Retro bogen|Retro arches
 Schuine banen|Diagonal bars
 Glasvezels|Fibre optics
+Casino|Casino
+Jouw fiches|Your chips
+Fiches|Chips
+Roulette, blackjack, poker, paardenraces en de raket, met nepfiches.|Roulette, blackjack, poker, horse races and the rocket, with play chips.
+Samen aan tafel, op je eigen telefoon|At the table together, on your own phone
+Laat iedereen meedoen met de code en kies intussen een tafel. Er wordt gespeeld met nepfiches, nooit om echt geld.|Let everyone join with the code and pick a table in the meantime. You play with play chips, never for real money.
+Naar het casino|To the casino
+Kies een tafel|Pick a table
+Iedereen begint met 1.000 nepfiches en houdt ze zolang de lobby open is. Wie blut is, krijgt nieuwe van de bank.|Everyone starts with 1,000 play chips and keeps them while the lobby is open. If you go broke, the bank gives you new ones.
+Welkom in het casino|Welcome to the casino
+Kies een fiche en tik op een getal, een kleur of een vak. Je mag op meer plekken inzetten.|Pick a chip and tap a number, a colour or a box. You can bet on several spots.
+Een getal betaalt 36 keer je inzet, een rij of twaalftal 3 keer, en rood, zwart, even of oneven 2 keer.|A number pays 36 times your bet, a column or dozen 3 times, and red, black, even or odd 2 times.
+Valt het balletje op 0, dan wint alleen wie op 0 zette. Fiches zijn nep en nooit echt geld waard.|If the ball lands on 0, only bets on 0 win. Chips are play chips and never worth real money.
+Probeer dichter bij 21 te komen dan de bank, maar ga er niet overheen.|Try to get closer to 21 than the bank, but don't go over it.
+Plaatjes tellen als 10, een aas als 1 of 11. Kaart erbij is er nog een, Passen is stoppen.|Face cards count as 10, an ace as 1 or 11. Hit takes a card, Pass stops.
+Verdubbelen is dubbele inzet en precies één kaart erbij. Twee kaarten die samen 21 zijn, is blackjack en betaalt extra.|Double is twice the bet and exactly one more card. Two cards that make 21 are a blackjack and pay extra.
+Je krijgt twee kaarten die alleen jij ziet. Op de stream komen er vijf voor iedereen.|You get two cards that only you can see. Five more for everyone appear on the stream.
+Wie de beste vijf kaarten heeft, wint de pot. Ga mee, verhoog of pas als het je te gek wordt.|The best five cards win the pot. Call, raise, or pass if it gets too wild.
+Van laag naar hoog: paar, twee paar, drie gelijke, straat, flush, full house, vier gelijke, straight flush.|From low to high: pair, two pair, three of a kind, straight, flush, full house, four of a kind, straight flush.
+Zet fiches op één of meer paarden voordat de race begint.|Bet chips on one or more horses before the race starts.
+Het getal achter de naam is hoe vaak je je inzet terugkrijgt als dat paard wint.|The number after the name is how many times you get your bet back if that horse wins.
+Een laag getal is een favoriet, een hoog getal is een gok.|A low number is a favourite, a high number is a gamble.
+Zet fiches in voordat de raket vertrekt.|Bet your chips before the rocket leaves.
+Hoe hoger hij komt, hoe meer je inzet waard wordt.|The higher it goes, the more your bet is worth.
+Tik op Uitstappen voordat hij ontploft. Ben je te laat, dan ben je je inzet kwijt.|Tap Bail out before it explodes. If you are too late, you lose your bet.
+Je deed deze ronde niet mee|You sat out this round
+Gewonnen!|You won!
+Je krijgt je inzet terug|You get your bet back
+Helaas, verloren|Too bad, you lost
+De bank geeft je nieuwe fiches.|The bank gives you new chips.
+Hoge kaart|High card
+Paar|Pair
+Twee paar|Two pair
+Drie gelijke|Three of a kind
+Straat|Straight
+Flush|Flush
+Full house|Full house
+Vier gelijke|Four of a kind
+Straight flush|Straight flush
+Royal flush|Royal flush
+Roulette|Roulette
+Blackjack|Blackjack
+Poker|Poker
+Paardenrace|Horse race
+Raket|Rocket
+Zet fiches op een getal, een kleur of een vak. Waar valt het balletje?|Bet chips on a number, a colour or a box. Where will the ball land?
+Waar zet je op in?|Where do you bet?
+Het balletje rolt|The ball is rolling
+Je kijkt deze ronde mee|You are watching this round
+Kom zo dicht mogelijk bij 21, en dichter dan de bank. Iedereen speelt tegelijk.|Get as close to 21 as you can, and closer than the bank. Everyone plays at once.
+Hoeveel zet je in?|How much do you bet?
+Zet de volgende ronde weer in.|Bet again next round.
+De bank is aan de beurt|The bank's turn
+Blackjack!|Blackjack!
+Meer dan 21, helaas|Over 21, too bad
+Wacht op de rest|Wait for the others
+Kaart of passen?|Hit or pass?
+Je doet mee vanaf de volgende hand|You join from the next hand
+Jij wint de pot!|You win the pot!
+Je had gepast|You had passed
+Je hebt gepast|You passed
+Je bent all-in|You are all in
+Even wachten|One moment
+Kies je paard. Hoe kleiner de kans, hoe meer je wint.|Pick your horse. The smaller the chance, the more you win.
+Kies je paard|Pick your horse
+Juich voor je paard!|Cheer for your horse!
+De race is begonnen|The race has started
+De raket stijgt en je winst groeit mee. Stap op tijd uit, want hij kan elk moment ontploffen.|The rocket climbs and your winnings grow with it. Bail out in time, because it can explode at any moment.
+Hoeveel gaat er mee?|How much goes along?
+Veilig geland!|Landed safely!
+Stap op tijd uit|Bail out in time
+Verhogen tot|Raise to
+Ingezet! Wacht op de rest|Bet placed! Wait for the others
+Jouw inzet|Your bet
+Pot|Pot
+is aan de beurt|is up
+Meegaan|Call
+Checken|Check
+Inzet weghalen|Clear bet
+Even|Even
+Oneven|Odd
+Fiche erbij|Add chip
+Alles inzetten|Bet it all
+Winst is je inzet keer het getal achter de naam.|You win your bet times the number after the name.
+Bank|Bank
+Verdubbelen|Double
+Verhogen|Raise
+Uitstappen|Bail out
+Jouw kaarten|Your cards
+Slaat over|Sits out
+Hoeveel zet jij in?|How much do you bet?
+Gelijk|Tie
+Te veel|Bust
+Verdubbeld|Doubled
+Past|Passes
+Inzet|Bet
+Hoeveel gaat er mee de ruimte in?|How much goes into space?
+Zet je fiches in op je telefoon|Place your chips on your phone
+Rood, zwart of nul?|Red, black or zero?
+Kaart of passen? Kies op je telefoon|Hit or pass? Choose on your phone
+De bank heeft te veel!|The bank is bust!
+De pot wordt gedeeld|The pot is split
+De pot is binnen!|The pot is won!
+Je kaarten staan op je telefoon|Your cards are on your phone
+Nog geen inzet|No bets yet
+Klaar voor de start|Ready to start
+Winnaar|Winner
+De finish is bereikt|They crossed the line
+En ze zijn weg!|And they're off!
+Vorige vluchten|Previous flights
+Ontploft!|Exploded!
+Stap uit op je telefoon|Bail out on your phone
+De raket is ontploft|The rocket exploded
+Nog heel even|Almost there
+Hoe lang durf jij?|How long do you dare?
+Kaart erbij|Hit
+De bank heeft {0}|The bank has {0}
+Kleine blind|Small blind
+Grote blind|Big blind
+Checkt|Checks
+Gaat mee|Calls
+Verhoogt|Raises
+All-in|All in
+{0} fiches|{0} chips
 `;

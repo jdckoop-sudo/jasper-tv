@@ -32,6 +32,11 @@ const PP={
   door:['Schrijf een zin. De volgende speler tekent hem.','Wie daarna komt, schrijft op wat er getekend is. Zo gaat het door.','Aan het einde zie je op de stream wat ervan is geworden.'],
   quiz:['Op de stream en op je telefoon staat een vraag met vier antwoorden.','Tik op het goede antwoord. Je kunt maar één keer kiezen.','Hoe sneller je goed zit, hoe meer punten.'],
   schat:['Je krijgt een vraag met een getal als antwoord.','Typ wat je denkt. Precies weten hoeft niet.','Wie er het dichtst bij zit, krijgt de meeste punten.'],
-  geo:['Beantwoord vragen over landen, vlaggen, hoofdsteden en meer.','Bij een kaart zet je zelf een speld. Hoe dichterbij, hoe meer punten.','Bij de andere vragen telt ook hoe snel je bent.']},
+  geo:['Beantwoord vragen over landen, vlaggen, hoofdsteden en meer.','Bij een kaart zet je zelf een speld. Hoe dichterbij, hoe meer punten.','Bij de andere vragen telt ook hoe snel je bent.'],
+  roul:['Kies een fiche en tik op een getal, een kleur of een vak. Je mag op meer plekken inzetten.','Een getal betaalt 36 keer je inzet, een rij of twaalftal 3 keer, en rood, zwart, even of oneven 2 keer.','Valt het balletje op 0, dan wint alleen wie op 0 zette. Fiches zijn nep en nooit echt geld waard.'],
+  bj:['Probeer dichter bij 21 te komen dan de bank, maar ga er niet overheen.','Plaatjes tellen als 10, een aas als 1 of 11. Kaart erbij is er nog een, Passen is stoppen.','Verdubbelen is dubbele inzet en precies één kaart erbij. Twee kaarten die samen 21 zijn, is blackjack en betaalt extra.'],
+  poker:['Je krijgt twee kaarten die alleen jij ziet. Op de stream komen er vijf voor iedereen.','Wie de beste vijf kaarten heeft, wint de pot. Ga mee, verhoog of pas als het je te gek wordt.','Van laag naar hoog: paar, twee paar, drie gelijke, straat, flush, full house, vier gelijke, straight flush.'],
+  race:['Zet fiches op één of meer paarden voordat de race begint.','Het getal achter de naam is hoe vaak je je inzet terugkrijgt als dat paard wint.','Een laag getal is een favoriet, een hoog getal is een gok.'],
+  raket:['Zet fiches in voordat de raket vertrekt.','Hoe hoger hij komt, hoe meer je inzet waard wordt.','Tik op Uitstappen voordat hij ontploft. Ben je te laat, dan ben je je inzet kwijt.']},
  ULM:{br:'Battle royale: je hebt drie levens. Fout is een leven kwijt en de tijd wordt steeds korter. De laatste die overblijft, wint.',tm:'Team battle: je speelt met je team tegen het andere team. Overleg onderin in de teamchat. De punten van je team worden gemiddeld.'}
 };
