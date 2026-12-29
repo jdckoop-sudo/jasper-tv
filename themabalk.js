@@ -1,15 +1,11 @@
-/* Thema's naast het soundboard: met één klik wisselen, zelf kiezen welke je ziet, en direct naar de ontwerper. */
+/* Thema's in de editor: in groepen, je eigen thema's bovenaan. Aanklikken zet het thema bij de scène die in beeld is. */
 "use strict";
-let thWijzig=false,thSig='';const thBlok=document.createElement('div');thBlok.id='rth';
+const THG=[['Spellen',['as','gta','rl','lol','wow']],['Sfeer',['kerst','dj','girly','voetbal','darten','knoflook']],['Rustig',['golf','bloed','maan','moeras','neon','kaal']]];
 /* voorbeeld van een thema: de bewegende achtergrond, of de eigen afbeelding als die er is */
 function thBeeld(c,q){kunst(c,q,300);achPak(achKey(q,'game')).then(a=>{if(!a)return;const g=new Image();g.onload=()=>{const m=Math.max(c.width/g.width,c.height/g.height);c.getContext('2d').drawImage(g,(c.width-g.width*m)/2,(c.height-g.height*m)/2,g.width*m,g.height*m)};g.src=a})}
-function thOpen(id){oId=id;oSc='game';$('ontwerp').hidden=false;bibTab('th');$('o-ed').scrollIntoView({block:'start'})}
+function thOpen(id){editUit();oId=id;oSc='game';$('ontwerp').hidden=false;bibTab('th');$('o-ed').scrollIntoView({block:'start'})}
 /* nieuw thema begint als kopie van wat nu in beeld is; de stream verandert pas als je het aanklikt */
-function thNieuw(){const q=thema(S.style.id),n=uid();S.themas[n]={...q,bg:{},id:n,n:'Nieuw thema'};save();editor.t=1;thOpen(n)}
-function thBalk(){if(!thBlok.isConnected||!thBlok.offsetParent&&thSig)return;const weg=new Set(S.thu),A=alleTh(),j=JSON.stringify([A,S.themas,S.style.id,S.thu,thWijzig]);if(j===thSig)return;thSig=j;
- const kop=el('div','skop'),kn=(t,f,c='')=>{const b=el('button',c,t);b.type='button';b.onclick=()=>{b.blur();f();thBalk()};return b},a=kn('Thema toevoegen',thNieuw),k=kn(thWijzig?'Klaar':"Thema's kiezen",()=>{thWijzig=!thWijzig},thWijzig?'go':'');kop.append(el('b','',"Thema's"),a,k);a.title='Thema toevoegen';if(!thWijzig)k.title="Kiezen welke thema's je hier ziet";icoon(a,'plus');if(!thWijzig)icoon(k,'oog');
- const g=el('div','thg');for(const[id,n]of A){if(!thWijzig&&weg.has(id)&&id!==S.style.id)continue;const q=thema(id),b=el('button','tht'),c=el('canvas');b.type='button';b.title=thWijzig?(weg.has(id)?'Tonen: ':'Verbergen: ')+n:n;b.append(c,el('span','',n));thBeeld(c,q);
-  if(!thWijzig){b.setAttribute('aria-pressed',id===S.style.id);b.onclick=()=>{b.blur();setTheme(id);save();thBalk()};g.append(b);continue}
-  b.setAttribute('aria-pressed',!weg.has(id));b.classList.toggle('uit',weg.has(id));b.onclick=()=>{S.thu=weg.has(id)?S.thu.filter(x=>x!==id):[...S.thu,id];save();thBalk()};const d=el('div','thw');d.append(b,kn('Bewerken',()=>thOpen(id)));g.append(d)}
- thBlok.replaceChildren(kop,...(thWijzig?[el('p','note','Klik aan welke je hier wilt zien.')]:[]),g)}
-function thStart(){setInterval(()=>{if(document.body.classList.contains('pan')&&!KIJK)thBalk()},500)}
+function thNieuw(){const q=thema(S.style.id),n=uid(),L=new Set(Object.values(S.themas).map(t=>t.n));let k=1;while(L.has('Mijn thema '+k))k++;S.themas[n]={...q,bg:{},id:n,n:'Mijn thema '+k};save();editor.t=1;thOpen(n)}
+function thTab(){const bekend=new Set(THG.flatMap(x=>x[1])),G=[["Mijn thema's",Object.keys(S.themas)],...THG,['Meer',Object.keys(THEMES).filter(k=>!bekend.has(k))]],kn=(t,f,c='')=>{const b=el('button',c,t);b.type='button';b.onclick=()=>{b.blur();f()};return b},nu=S.style.id,uit=[],r=el('div','row');
+ r.append(kn(S.themas[nu]?'Dit thema aanpassen':'Eigen versie maken',()=>{if(S.themas[nu])thOpen(nu);else{const q=thema(nu),n=uid();S.themas[n]={...q,bg:{...q.bg},id:n,n:(TL(q.n)+TL(' van mij')).slice(0,40)};setTheme(n);save();thOpen(n)}},'go'),kn('Nieuw thema',thNieuw));uit.push(r);
+ for(const[t,L]of G){if(!L.length)continue;const g=el('div','thg');for(const id of L){const q=thema(id);if(!q)continue;const b=el('button','tht'),c=el('canvas'),s=el('span','',q.n);b.type='button';b.title=q.n;if(S.themas[id])s.dataset.eigen=b.dataset.eigen='';b.append(c,s);thBeeld(c,q);b.setAttribute('aria-pressed',id===nu);b.onclick=()=>{b.blur();setTheme(id);save();const y=$('epan').scrollTop;editVul(edit);$('epan').scrollTop=y};g.append(b)}uit.push(el('h2','',t),g)}return uit}

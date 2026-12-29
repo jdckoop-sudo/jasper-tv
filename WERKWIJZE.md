@@ -25,6 +25,9 @@ Browserprogramma om te streamen via Discord. Statische site op GitHub Pages, zon
 | --- | --- |
 | `index.html` | streamvenster en regiepaneel |
 | `chatspel.js`, `chatkast.js`, `chatui.js`, `schaak.js` | chatspellen, spelcomputers, Discord-controller, schaken |
+| `scenes.js` | scènes (beeld, indeling en thema samen), startscherm, mixer, balk en tabbladen van de editor |
+| `themabalk.js` | thema's in de editor, in groepen |
+| `bewaar.js` | bewaren als bestand en in Google Drive (alleen de verborgen map van de app) |
 | `effecten.js` | schermeffecten van het soundboard |
 | `krant.js`, `radio.js`, `clips.js`, `verzoek.js`, `chatterbox.js` | lichtkrant, Top 2000, clips, verzoeknummers, voorlezen |
 | `profiel.js`, `icoontjes.js`, `taal.js`, `taal-en.js` | poppetje, icoontjes, taal |

@@ -15,7 +15,7 @@ with sync_playwright() as p:
         # volgorde
         R=lambda:g.locator("#elijst .elr button:first-child").all_inner_texts(); print("  lagen:",R()); g.locator("#elijst .elr",has_text="Teller").drag_to(g.locator("#elijst .elr").first); g.wait_for_timeout(200); print("  versleept:",R()[:3],g.evaluate("lagen().at(-1).id")); g.locator("#elijst .elr button",has_text="Webcam").first.click(); g.click("#l-vv"); print("  vooraan:",R()[0]); g.click("#l-a"); print("  een terug:",R()[:2]); g.click("#l-aa"); print("  achteraan:",R()[-2:])
         g.locator(".enieuw button",has_text="Poll").click(); g.wait_for_timeout(200); print("  poll:",g.is_visible("#esel #p-q"),g.is_visible("#main .poll")); g.screenshot(path="/tmp/nv2.png"); g.locator(".enieuw button",has_text="Timer").click(); g.wait_for_timeout(200); print("  timer:",g.is_visible("#esel #af-go"),g.is_visible("#main .aftel"),g.evaluate("secs.get('Poll').parentNode.id"))
-        g.mouse.click(B()[0]+300,20); g.wait_for_timeout(300); print("  ernaast geklikt:",B()==k,g.evaluate("[edit,sel,secs.get('Timer').parentNode.id]"))
+        g.click("#ebalk .klaar"); g.wait_for_timeout(300); print("  Klaar:",B()==k,g.evaluate("[edit,sel,secs.get('Timer').parentNode.id]"))
     zelfde("los tabblad")
     def zoek(t): g.keyboard.press("/"); g.fill("#zq",t); g.wait_for_timeout(100); return g.locator("#zl button").evaluate_all("L=>L.slice(0,3).map(b=>b.children[1].textContent+' ['+b.children[2].textContent+']')")
     for t in ("volume","kleur","microfoon","dood","opnemen","kijk","letter","lichtkrant","xqz"): print("zoek",t,zoek(t)); g.keyboard.press("Escape")

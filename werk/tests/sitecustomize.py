@@ -9,6 +9,14 @@ def nc(self,*a,**k):
 Browser.new_context=nc
 q=Browser.new_page
 Browser.new_page=lambda self,*a,**k: self.new_context(*a,**k).new_page()
+# het startscherm is al weggeklikt, behalve in tests die het zelf bekijken (context met locale 'nl-BE')
+_ow=Browser.new_context
+_ST="addEventListener('load',()=>{try{SC.start=()=>{};SC.startWeg()}catch{}})"
+def _nw(self,*a,**k):
+    c=_ow(self,*a,**k)
+    if k.get('locale')!='nl-BE': c.add_init_script(_ST)
+    return c
+Browser.new_context=_nw
 # een onderdeel zit in een venster: open dat eerst, en sluit het venster voor knoppen op het dashboard
 from playwright.sync_api import Page,Locator
 _J="""s=>{try{const e=typeof s==='string'?document.querySelector(s):s;if(!e||document.body.classList.contains('live')||document.body.classList.contains('edit')||!document.getElementById('inh'))return;const x=[...secs].find(([n,q])=>q.contains(e)),v=e.getClientRects().length;if(x){if(!v||x[1].parentNode.id==='secs'&&!document.body.classList.contains('venster'))naar(x[0]);let d=e.closest('details');if(d)d.open=true}else if(document.body.classList.contains('venster')&&!$('inh').contains(e)&&!e.closest('#nav,#naamb,#zoek,#ontwerp,#ged,#dev,#toast'))menuDicht()}catch(q){}}"""
@@ -35,5 +43,5 @@ for n in ("click","fill","select_option","check","scroll_into_view_if_needed","d
 from playwright.sync_api import BrowserType
 _lp=BrowserType.launch_persistent_context
 def _p(self,*a,**k):
-    c=_lp(self,*a,**k); c.route(_R(r'^http://localhost:8123/(index\.html)?(\?[^#]*)?(#.*)?$'),lambda r:(lambda q:r.fulfill(response=q,body=q.text().replace("naam:'',taal:'en'","naam:'',taal:'nl'")))(r.fetch())); return c
+    c=_lp(self,*a,**k); c.add_init_script(_ST); c.route(_R(r'^http://localhost:8123/(index\.html)?(\?[^#]*)?(#.*)?$'),lambda r:(lambda q:r.fulfill(response=q,body=q.text().replace("naam:'',taal:'en'","naam:'',taal:'nl'")))(r.fetch())); return c
 BrowserType.launch_persistent_context=_p

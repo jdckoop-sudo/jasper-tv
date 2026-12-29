@@ -12,4 +12,5 @@ substantial portions of the Software. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT 
 schot (Desert Eagle, freesound_community, 90136) en dreun (vine boom, bithuh, 392646) zijn aangeleverd door de gebruiker, met bestandsnamen van
 Pixabay (Pixabay Content License). Alleen de stilte aan het begin is weggehaald en het volume is aangepast.
 
-laser en alle andere geluiden zijn speciaal voor Jasper.tv gemaakt.
+laser en alle andere geluiden zijn speciaal voor Jasper.tv gemaakt. Dat geldt ook voor Boss verslagen (zege) en Bonfire (vuur): die maakt
+de browser zelf met code in index.html. Er zit geen geluid uit een spel in.

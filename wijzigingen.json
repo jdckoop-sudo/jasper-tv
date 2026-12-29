@@ -1,6 +1,13 @@
 {
 "uitleg":"Overzicht van wat wanneer is veranderd. Voeg bij elke nieuwe versie bovenaan een regel toe. s: nieuw, beter of fix. r (route): jasper = feedback van Jasper, jelle = via de Claude-chat van Jelle, claude = zelf gevonden bij het testen.",
 "wijzigingen":[
+{"d": "2026-12-29", "t": "12:15", "s": "nieuw", "r": "jasper", "w": "Scènes op je dashboard: met één klik wissel je van beeld, indeling en thema, bijvoorbeeld van je spel naar je beeldscherm en terug"},
+{"d": "2026-12-29", "t": "12:15", "s": "nieuw", "r": "jelle", "w": "Zelf scènes maken van wat nu in beeld is of met een ander scherm, en ze een naam geven, verslepen en op je telefoon gebruiken"},
+{"d": "2026-12-29", "t": "12:15", "s": "nieuw", "r": "jelle", "w": "Startscherm met Launch Jasper.tv: pas daarna openen je streamvenster en je regiepaneel"},
+{"d": "2026-12-29", "t": "12:15", "s": "beter", "r": "jelle", "w": "Thema's staan nu in de editor, netjes in groepen, en bovenin staat altijd een knop om te stoppen met bewerken"},
+{"d": "2026-12-29", "t": "12:15", "s": "beter", "r": "jelle", "w": "Linksonder staan nu een mixer met volumes en de knoppen die bij de scène van nu horen"},
+{"d": "2026-12-29", "t": "12:15", "s": "nieuw", "r": "jasper", "w": "Brede balk met geluid als je een boss verslaat, en een balk met bonfire-geluid als je een bonfire aansteekt (toets N)"},
+{"d": "2026-12-29", "t": "12:15", "s": "fix", "r": "claude", "w": "Het geluidsmetertje boven het voorbeeld beweegt weer mee"},
 {"d": "2026-12-27", "t": "20:30", "s": "fix", "r": "jelle", "w": "Minder haperen: de bewegende achtergrond kost bijna niets meer als je spel het scherm (bijna) vult"},
 {"d": "2026-12-27", "t": "16:00", "s": "nieuw", "r": "jasper", "w": "Tweede scherm: een eigen blok met een ander scherm of tabblad, bijvoorbeeld darts naast je spel, met eigen volume"},
 {"d": "2026-12-27", "t": "00:10", "s": "nieuw", "r": "jelle", "w": "Je eigen telefoon als spelcomputer: met een privécode speel je onderweg verder, met beeld en geluid"},
@@ -130,6 +137,8 @@
 {"d": "2026-12-24", "t": "16:37", "s": "nieuw", "r": "jelle", "w": "Eerste versie van Jasper.tv"}
 ],
 "feedback":[
+{"o": "29-12 01:19", "w": "Een balk als je een boss verslaat", "k": "29-12 12:15"},
+{"o": "29-12 01:19", "w": "Een balk voor de bonfire, met geluid", "k": "29-12 12:15", "n": "Het geluid is zelf gemaakt, omdat het geluid uit het spel beschermd is"},
 {"o": "25-12 00:50", "w": "Berichten op de lichtkrant dichter op elkaar, niet maar één tegelijk", "k": "25-12 01:40"},
 {"o": "24-12 17:51", "w": "Webcam in verhouding houden bij vergroten en verkleinen", "k": "24-12 17:24"},
 {"o": "24-12 17:51", "w": "Doorzichtigheid van de randen van webcam en teller aanpassen", "k": "24-12 17:24"},

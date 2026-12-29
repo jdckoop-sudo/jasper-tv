@@ -1664,4 +1664,77 @@ Scherm wordt gedeeld, zonder geluid. Vink in het keuzevenster geluid delen aan, 
 Iedereen met de link kan kijken; een nieuwe link maakt de oude ongeldig. Kijkers maken direct verbinding met jouw computer en kunnen je IP-adres zien.|Anyone with the link can watch; a new link disables the old one. Viewers connect directly to your computer and can see your IP address.
 Thema's naast het soundboard: met één klik wisselen|Themes next to the soundboard: switch with one click
 {0} toegevoegd|{0} added
+Launch Jasper.tv|Launch Jasper.tv
+Welkom bij Jasper.tv|Welcome to Jasper.tv
+Welkom terug, {0}|Welcome back, {0}
+Je streamscherm opent in een eigen venster en dit wordt je regiepaneel. Je bent pas live als je dat venster in Discord deelt.|Your stream screen opens in its own window and this becomes your control panel. You are only live once you share that window in Discord.
+Scènes|Scenes
+Scène|Scene
+Klik en hij staat in beeld|One click puts it on screen
+Scène van nu|Current scene
+Bewaart wat nu in beeld is|Saves what is on screen now
+Nieuwe scène met een ander beeld|New scene with a different picture
+Opnieuw koppelen|Pick it again
+Webcam groot|Large webcam
+Muziek en chat|Music and chat
+Zonder beeld|No picture
+Klik en kies het scherm of de app opnieuw|Click and pick the screen or app again
+{0} aanpassen|Edit {0}
+Aanpassen|Edit
+Scène aanpassen|Edit scene
+Laat het beeld zoals het is|Keep the picture as it is
+Geen beeld|No picture
+{0} (niet gekoppeld)|{0} (not linked)
+Scherm of app kiezen...|Pick a screen or app...
+Indeling en thema bewerken|Edit layout and theme
+Een scherm of app moet je na het opnieuw openen van Jasper.tv één keer opnieuw kiezen. Dat vraagt de browser voor je veiligheid.|After reopening Jasper.tv you have to pick a screen or app once more. The browser asks this for your safety.
+{0} is niet aangesloten. Sluit het aan, of kies een ander beeld bij deze scène.|{0} is not connected. Connect it, or pick a different picture for this scene.
+Het apparaat|The device
+Je hebt al 24 scènes. Verwijder er eerst een.|You already have 24 scenes. Delete one first.
+Mixer|Mixer
+{0} instellen|Set up {0}
+Volume {0}|{0} volume
+Alle geluidsinstellingen|All sound settings
+Bij deze scène|For this scene
+Niet spiegelen|Don't mirror
+Spiegelen|Mirror
+Je kijkers zien het overzicht van je stream.|Your viewers see the summary of your stream.
+Eindscherm instellen|Set up end screen
+Bonfire aangestoken|Bonfire lit
+Bonfire|Bonfire
+BONFIRE AANGESTOKEN|BONFIRE LIT
+Je ontwerpt:|You are designing:
+Je tekent op:|You are drawing on:
+Je bewerkt:|You are editing:
+✕ Klaar|✕ Done
+Kijkers zien dit nog niet|Viewers can't see this yet
+Alles wordt vanzelf bewaard|Everything is saved automatically
+Beeld van deze scène|Picture of this scene
+Kies je hier een ander beeld, dan onthoudt deze scène dat.|Pick a different picture here and this scene remembers it.
+Dit thema aanpassen|Edit this theme
+Mijn thema's|My themes
+Sfeer|Mood
+Google is nu niet bereikbaar.|Google can't be reached right now.
+Google gaf geen toestemming.|Google did not give permission.
+Het venster van Google is gesloten.|The Google window was closed.
+Het venster van Google kon niet openen. Sta pop-ups toe voor deze site.|The Google window could not open. Allow pop-ups for this site.
+Zet bij Google het vinkje aan, anders kan Jasper.tv niets bewaren.|Tick the box at Google, otherwise Jasper.tv can't save anything.
+Log opnieuw in bij Google.|Sign in to Google again.
+Google Drive gaf een fout ({0}).|Google Drive returned an error ({0}).
+Je eigen plaatjes en geluiden zijn samen te groot voor Google. De rest is wel bewaard.|Your own pictures and sounds together are too big for Google. The rest is saved.
+De versie op Google is beschadigd.|The version on Google is damaged.
+Op Google staat een versie van {0}. Welke wil je houden?|Google has a version from {0}. Which one do you want to keep?
+Die van Google gebruiken|Use the one from Google
+Die van deze computer|Keep this computer's
+Bewaard in je Google Drive, {0}|Saved in your Google Drive, {0}
+Verbonden met Google|Connected to Google
+Google loskoppelen|Disconnect Google
+Log opnieuw in om verder te bewaren.|Sign in again to keep saving.
+Bewaar je scènes en instellingen in je eigen Google Drive, ook voor een andere computer.|Save your scenes and settings in your own Google Drive, also for another computer.
+Verder met Google|Continue with Google
+Inloggen met Google|Sign in with Google
+Kijkers zien wat je verandert direct.|Viewers see your changes right away.
+Sleep een blok in het beeld; het klikt vast op gelijke hoogte met andere blokken. Houd Option (Alt) ingedrukt om vrij te slepen. Sleep in de lijst om iets voor of achter iets anders te leggen.|Drag a block in the picture; it snaps to the same height as other blocks. Hold Option (Alt) to drag freely. Drag in the list to put something in front of or behind something else.
+Verberg {0}|Hide {0}
+Toon {0}|Show {0}
 `;

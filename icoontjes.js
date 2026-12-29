@@ -30,7 +30,7 @@ const ICN=(()=>{const g='#ffd166',o='#ff8a3d',r='#ff4d5e',p='#ff62d2',v='#8b5cff
  feest:P('M3 29l7-17 10 10z',v)+L('M7 20l6 6M9 15l9 8',g,2)+C(20,6,1.7,p)+C(27,12,1.7,c)+C(26,21,1.7,g)+L('M15 11c0-4 2-5 1-9M20 15c4-1 5-4 9-3M18 13l6-7',o,2),
  schrik:gez+E(11,14,3,3.5,w)+E(21,14,3,3.5,w)+C(11,14,1.3,d)+C(21,14,1.3,d)+E(16,22.5,3.4,4.5,'#7a2410')+P('M5 9c3-6 8-7 11-7s8 1 11 7c-6-4-16-4-22 0z','#8fb5ff'),
  boom:P('M16 2l7 9h-4l6 8h-4l6 7H5l6-7H7l6-8H9z','#3fbf7a')+R(14,26,4,4,1,'#9a5f2e')+C(13,16,1.6,p)+C(19,21,1.6,g)+C(12,23,1.6,c)+C(17,10,1.5,r)+P('M16 0l1 2.2 2.3.2-1.7 1.5.5 2.3-2.1-1.2-2.1 1.2.5-2.3L12.7 2.4l2.3-.2z',g)}})();
-ICN.vlam=ICN.vuurbom;
+ICN.vlam=ICN.vuur=ICN.vuurbom;ICN.zege=ICN.winst;
 /* de acht vaste reacties worden verstuurd als teken, maar overal zelf getekend */
 const REACTIE={'🔥':['vlam','Vuur'],'💀':['schedel','Schedel'],'😂':['lach','Lachen'],'❤️':['hart','Hart'],'👏':['applaus','Applaus'],'🎉':['feest','Feest'],'😱':['schrik','Schrik'],'🎄':['boom','Kerstboom']};
 function icn(k){const s=document.createElement('span');s.className='icn';s.setAttribute('aria-hidden','true');s.innerHTML=`<svg viewBox="0 0 32 32">${ICN[k]||ICN.eigen}</svg>`;return s}

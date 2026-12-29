@@ -69,6 +69,7 @@ input[type=range]{appearance:none;-webkit-appearance:none;background:none;border
 <div id="nieuw" hidden><p><b>Er is een nieuwe versie van Jasper.tv.</b> De stream valt heel even weg als je ververst. Je teller blijft staan.</p><button id="vv">Computer en telefoon verversen</button></div>
 <h2 data-p="live">Scherm</h2>
 <div class="g d3"><button data-a="game">Game/activiteit</button><button data-a="cam">Camera groot</button><button data-a="pause">Pauze</button><button data-a="end">Einde</button><button data-a="muz">Muziek</button></div>
+<div class="g gap d3" id="esc" hidden></div>
 <div class="g gap d3"><button data-a="camoff" id="camoff"></button><button data-a="micuit">Mic aan/uit</button><button data-a="mute" id="mute"></button></div>
 <h2 data-p="live">Teller</h2>
 <div id="boss"><p class="score"><b id="n"></b><span id="bn"></span></p><button class="big" data-a="death">+1 death</button>
@@ -126,7 +127,7 @@ input[type=range]{appearance:none;-webkit-appearance:none;background:none;border
 <div id="ctl" hidden role="dialog" aria-label="Controller"><div class="ck1"><b id="ctn"></b><button id="ctd">Sluiten</button></div><canvas id="cts" width="256" height="192" hidden></canvas><div id="ctk"><div id="ctp"></div><div id="ctb"></div></div><div id="ctm"></div></div>
 <div id="pad" hidden role="dialog" aria-label="Tekenen op de stream"><div class="bar kl" id="kl"></div><canvas id="vel" width="960" height="540"></canvas>
 <div class="bar"><button id="dik"></button><button id="gum">Gum</button><button id="terug">Terug</button><button id="wis">Wissen</button><select id="fade" aria-label="Hoe lang blijft het staan"><option value="0">Blijft</option><option value="5">5 sec.</option><option value="15">15 sec.</option><option value="30">30 sec.</option></select><button id="pd">Klaar</button></div></div>
-<script src="taal-en.js?v=20261227201652"></script><script src="taal.js?v=20261227201652"></script><script src="icoontjes.js?v=20261227201652"></script><script src="profiel.js?v=20261227201652"></script><script src="koppeling.js?v=20261227201652"></script>
+<script src="taal-en.js?v=20261229105312"></script><script src="taal.js?v=20261229105312"></script><script src="icoontjes.js?v=20261229105312"></script><script src="profiel.js?v=20261229105312"></script><script src="koppeling.js?v=20261229105312"></script>
 <script>
 "use strict";
 const $=i=>document.getElementById(i),el=(t,x)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;return e};
@@ -157,7 +158,8 @@ document.querySelectorAll('[data-af]').forEach(b=>b.onclick=()=>doe({af:+b.datas
 function teken(){TAAL.zet(S.taal);beelden();if(anders('prof',[S.prof,S.naam])){$('wi').innerHTML=PR.teken();$('wn').textContent=S.naam||''}ctUi();const j=JSON.stringify([S.snd,S.ems]);if(j!==sj){sj=j;const k=(L,f)=>L.map(x=>{const b=el('button',f(x)[0]);if(Array.isArray(x)){b.textContent='';b.append(icn(x[0]),el('span',x[1]))}else reactie(b,x);b.onclick=()=>doe(f(x)[1]);return b});$('snd').replaceChildren(...k(S.snd,x=>[x[1],{snd:x[0]}]));$('ems').replaceChildren(...k(S.ems,x=>[x,{emo:x}]))}pzEind=S.scene==='break'?Date.now()+S.pz.l:0;if(!vuil&&!$('pzf').contains(document.activeElement)){$('pzt').value=S.pz.t.replace(/\n/g,' ');$('pzs').value=S.pz.s}pzKlok();$('nieuw').hidden=!(S.nieuw||(laatst&&S.v!==laatst));const lg=$('chat').querySelector('.leeg');if(lg)lg.textContent='Nog geen berichten.';$('dcx').hidden=S.dc;$('dcb').hidden=!S.dt;$('dct').textContent=S.dt?'De Discord-chat is nu niet verbonden.':'De Discord-chat staat nog niet ingesteld op je computer. Open daar de privélink met de botcode.';const b=S.mode==='boss';$('boss').hidden=!b;$('tel').hidden=b;
  if(b){const c=S.rows[S.cur];$('n').textContent=c[1];$('bn').textContent=c[0]+', '+S.rows.reduce((a,x)=>a+x[1],0)+' totaal';$('beat').textContent=c[2]?'Niet verslagen':'Verslagen';opts($('bs'),S.rows.map((x,k)=>[k,(x[2]?'✓ ':'')+x[0]+(x[1]?` (${x[1]})`:'')]),S.cur)}
  else $('tel').replaceChildren(...S.rows.map((x,k)=>rij(x[1],x[0],'+1',d=>({tel:[k,d]}))));
- document.querySelectorAll('[data-a]').forEach(x=>{const m={game:'game',cam:'cam',pause:'break',end:'end',muz:'muz'}[x.dataset.a];if(m)x.setAttribute('aria-pressed',S.scene===m)});
+ document.querySelectorAll('[data-a]').forEach(x=>{const m={game:'game',cam:'cam',pause:'break',end:'end',muz:'muz'}[x.dataset.a];if(m)x.setAttribute('aria-pressed',S.scene===m&&!(S.scs||[]).some(q=>q[2]&&!q[3]))});
+ {const E=(S.scs||[]).filter(q=>!q[3]);if(anders('scs',E)){$('esc').hidden=!E.length;$('esc').replaceChildren(...E.map(([id,n,nu])=>{const x=el('button',n);x.dataset.eigen='';x.setAttribute('aria-pressed',!!nu);x.onclick=()=>doe({sn:id});return x}))}}
  $('cb').textContent=S.cb?'Voorlezen uitzetten':'Voorlezen aanzetten';$('cb').setAttribute('aria-pressed',!!S.cb);$('clip').disabled=!S.clip;$('clip').textContent=S.clip?'Clip van de laatste 30 seconden':'Clips staan uit op de computer';$('camoff').textContent=S.camOff?'Camera aanzetten':'Camera uitzetten';$('camoff').setAttribute('aria-pressed',S.camOff);$('mute').textContent=S.muted?'Geluid aanzetten':'Geluid uitzetten';$('mute').setAttribute('aria-pressed',S.muted);
  $('goals').replaceChildren(...S.goals.map((g,k)=>rij('',g.t+(g.n>1?` (${g.v}/${g.n})`:''),g.n>1?'+1':'✓',d=>({goal:[k,d]}),g.v>=g.n?'ok2':'')));
  opts($('game'),S.games,S.game);
