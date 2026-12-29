@@ -1954,4 +1954,15 @@ Pauze (min)|Break (min)
 {0} min|{0} min
 {0} uur|{0} h
 {0} uur en {1} min|{0} h {1} min
+Meepraten in de chat|Talk in the chat
+Praat mee in de chat|Talk in the chat
+Meepraten instellen|Set up talking in chat
+Stuur|Send
+Typ onder de chat en je bericht staat in Discord. Maak in Discord een webhook in je chatkanaal: Kanaal bewerken, Integraties, Webhooks. Plak de URL hier.|Type below the chat and your message appears in Discord. In Discord, create a webhook in your chat channel: Edit Channel, Integrations, Webhooks. Paste the URL here.
+Deze webhook bestaat niet meer.|This webhook no longer exists.
+Deze webhook bestaat niet meer. Stel hem opnieuw in bij Koppelingen.|This webhook no longer exists. Set it up again under Connections.
+Let op: deze webhook hoort bij een ander kanaal dan je chat.|Note: this webhook belongs to a different channel than your chat.
+Te veel berichten achter elkaar. Wacht even.|Too many messages in a row. Wait a moment.
+Versturen lukt niet, Discord geeft fout {0}.|Sending failed, Discord returned error {0}.
+Versturen lukt niet: geen verbinding. Je bericht staat er nog.|Sending failed: no connection. Your message is still here.
 `;

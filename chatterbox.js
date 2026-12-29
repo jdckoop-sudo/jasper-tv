@@ -11,7 +11,7 @@ const CB={W:null,n:0,wacht:new Map(),rij:[],bezig:false,wie:new Map(),g:null,nu:
   t=t.replace(/(^|[^\p{L}])(gg|wp|lol|omg|wtf|afk|brb|idd|ff|wss|mss|iig)(?=$|[^\p{L}])/giu,(_,a,w)=>a+({gg:'gee gee',wp:'wel gespeeld',lol:'lol',omg:'oh mijn god',wtf:'wat de fak',afk:'even weg',brb:'zo terug',idd:'inderdaad',ff:'effe',wss:'waarschijnlijk',mss:'misschien',iig:'in ieder geval'})[w.toLowerCase()]);
   if(t.length>CB.MAXTEKST)t=t.slice(0,CB.MAXTEKST).replace(/\s+\S*$/,'')+'.';return/[\p{L}\d]/u.test(t)?t:''},
  /* alleen in het streamvenster, en alleen als het bericht daar ook echt te zien is */
- bericht(m){if(!S.cb.aan||!isBig||asleep||KIJK||!nodes.chat?.offsetWidth)return;if(CB.straf(m.author.id))return;CB.check();const t=CB.tekst(m);if(!t)return;CB.zet({id:m.id,t,i:CB.stem(m.author.id)})},
+ bericht(m){if(m.author.id==='0'||!S.cb.aan||!isBig||asleep||KIJK||!nodes.chat?.offsetWidth)return;if(CB.straf(m.author.id))return;CB.check();const t=CB.tekst(m);if(!t)return;CB.zet({id:m.id,t,i:CB.stem(m.author.id)})},
  zet(x){x.at=Date.now();CB.rij.push(x);while(CB.rij.length>CB.MAXRIJ)CB.rij.shift();CB.maak(CB.rij[0]);CB.volgende()},
  maak(x){if(!x||x.p)return x?.p;const[k,wie,toon]=CB.ST[x.i];return x.p=CB.delen(x,k,wie,toon)},
  /* een verboden woord knipt de zin in stukken met een piep ertussen */
@@ -38,7 +38,7 @@ const CB={W:null,n:0,wacht:new Map(),rij:[],bezig:false,wie:new Map(),g:null,nu:
   [...box().children].find(n=>n.dataset.id===id)?.remove();chatPas();remote?.send({weg:id});chats=chats.filter(c=>c.id!==id);bewaar();if(KBUS)kPost({m:{weg:id}});CB.merk(id,'geweerd');tell({cbw:id});CB.zeg('Bericht gecensureerd.','ok')},
  merk(id,k){for(const p of $('rchat').children){if(k==='leest')p.classList.toggle(k,!!id&&p.dataset.id===id);else if(p.dataset.id===id)p.classList.add(k)}},
  merkNu(id){CB.merk(id,'leest');tell({cbnu:id})},
- knoppen(p,c){if(KIJK)return;const d=el('span','cbk'),k=(t,a,f)=>{const b=el('button','',t);b.type='button';b.title=a;b.onclick=()=>{b.blur();f()};return b};d.append(k('Censureren','Haal dit bericht van de stream en lees het niet voor',()=>CB.censuur(c.id)));if(c.u)d.append(k('Time-out','Geef '+c.n+' een time-out',()=>CB.kiesTijd(c.u,c.n)));p.append(d)},
+ knoppen(p,c){if(KIJK)return;const d=el('span','cbk'),k=(t,a,f)=>{const b=el('button','',t);b.type='button';b.title=a;b.onclick=()=>{b.blur();f()};return b};d.append(k('Censureren','Haal dit bericht van de stream en lees het niet voor',()=>CB.censuur(c.id)));if(c.u&&c.u!=='0')d.append(k('Time-out','Geef '+c.n+' een time-out',()=>CB.kiesTijd(c.u,c.n)));p.append(d)},
  /* time-out: s is 'stem' (alleen niet voorlezen) of 'alles' (ook niet op de stream); tot 0 is oneindig */
  straf(u){const d=S.cb.demp.find(q=>q.u===u);return d&&(!d.tot||d.tot>Date.now())?d:null},
  duur:m=>!m?'tot je hem opheft':m<60?m+(m===1?' minuut':' minuten'):m===60?'1 uur':m/60+' uur',

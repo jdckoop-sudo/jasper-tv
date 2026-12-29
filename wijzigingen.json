@@ -1,6 +1,9 @@
 {
 "uitleg":"Overzicht van wat wanneer is veranderd. Voeg bij elke nieuwe versie bovenaan een regel toe. s: nieuw, beter of fix. r (route): jasper = feedback van Jasper, jelle = via de Claude-chat van Jelle, claude = zelf gevonden bij het testen.",
 "wijzigingen":[
+{"d": "2026-12-29", "t": "13:51", "s": "nieuw", "r": "jelle", "w": "De streamer kan onder de chat typen en zo meepraten in het Discord-kanaal en op de stream"},
+{"d": "2026-12-29", "t": "13:51", "s": "beter", "r": "jelle", "w": "Bij verversen zie je een laadscherm van Jasper.tv in plaats van losse knoppen en tekst"},
+{"d": "2026-12-29", "t": "13:48", "s": "beter", "r": "jelle", "w": "Vensters zoals Overgang, Bingo, Timer en Historie openen nu midden op het scherm"},
 {"d": "2026-12-29", "t": "13:41", "s": "nieuw", "r": "jelle", "w": "Historie: elke stream met dag, duur, spellen, deaths, chat en clips, een grafiek per week, eigen notities en export voor Excel. De streamtijd loopt bovenin mee"},
 {"d": "2026-12-29", "t": "13:38", "s": "nieuw", "r": "jelle", "w": "Nieuw bewegend thema Neonzon: zon met strepen, bergen, rijdend raster en vallende sterren. De kleuren zijn aan te passen"},
 {"d": "2026-12-29", "t": "13:38", "s": "beter", "r": "jelle", "w": "Regiepaneel in een nieuwe donkere stijl met dunne randen. Soundboardicoontjes krijgen pas neonkleuren als je ze aanwijst of aanklikt"},

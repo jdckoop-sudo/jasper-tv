@@ -12,7 +12,7 @@ const HIS={MAX:400,DOOR:18e4,r:null,t:0,op:0,wie:new Set(),
   const s=HIS.stand();for(const[i,k]of[[0,'d'],[1,'b']]){const v=s[i]-HIS.st[i];if(v>-20&&v<200)R[k]=Math.max(0,R[k]+v)}HIS.st=s;try{R.kl=Math.max(R.kl,KPEER.size)}catch{}if(n-HIS.op>3e4)HIS.schrijf(true)},
  schrijf(ook){const R=HIS.r;if(!R)return;HIS.op=Date.now();const i=S.his.findIndex(x=>x.id===R.id);if(i<0)S.his=[...S.his,{...R,g:{...R.g}}].slice(-HIS.MAX);else{R.n=S.his[i].n||'';S.his[i]={...R,g:{...R.g}}}try{localStorage.setItem('jaspertv.hiswie',JSON.stringify([R.id,[...HIS.wie]]))}catch{}if(ook)save()},
  tel(k){if(HIS.mag()){if(HIS.r&&k in HIS.r)HIS.r[k]++}else if(regie)tell({hist:k})},
- chat(c){if(!HIS.mag()||!HIS.r)return;HIS.r.c++;let h=7;for(const x of String(c.n))h=(h*31+x.codePointAt(0))|0;if(HIS.wie.size<5000)HIS.wie.add(h);HIS.r.w=HIS.wie.size},
+ chat(c){if(!HIS.mag()||!HIS.r||c.u==='0')return;HIS.r.c++;let h=7;for(const x of String(c.n))h=(h*31+x.codePointAt(0))|0;if(HIS.wie.size<5000)HIS.wie.add(h);HIS.r.w=HIS.wie.size},
  samen(a,b){const M=new Map();for(const x of[...(a||[]),...(b||[])]){const o=M.get(x.id);if(!o||x.ms>=o.ms)M.set(x.id,{...x,n:x.n||o?.n||''})}return[...M.values()].sort((x,y)=>x.s-y.s).slice(-HIS.MAX)},
  heel:L=>(Array.isArray(L)?L:[]).filter(x=>x&&typeof x.id==='string'&&x.s>0&&x.e>=x.s&&x.ms>=0).map(x=>({pz:0,d:0,b:0,c:0,w:0,k:0,snd:0,bin:0,kl:0,n:'',...x,g:x.g&&typeof x.g==='object'?x.g:{}})),
 
