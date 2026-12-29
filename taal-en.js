@@ -2458,4 +2458,8 @@ Gekozen|Chosen
 {0} vragen|{0} questions
 3 levens|3 lives
 Alle onderwerpen|All topics
+Retrokast|Retro shelf
+Nu aan de beurt|Up now
+Kijkers spelen mee via de chat|Viewers join in through chat
+De chat speelt samen met {0}|Chat plays together with {0}
 `;
