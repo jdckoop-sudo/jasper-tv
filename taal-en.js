@@ -224,7 +224,6 @@ Clips staan aan. Je kunt nu ook iets over het streamvenster heen zetten.|Clips a
 onbekend bestand|unknown file
 er is geen ruimte meer in de browser|there is no space left in the browser
 Clip van {0} seconden bewaard.{1}|Clip of {0} seconds saved.{1}
-Clip van {0} seconden bewaard. Je vindt hem bij Clips.|Clip of {0} seconds saved. You'll find it under Clips.
 Clip maken lukt niet: {0}|Making a clip failed: {0}
 Er is nog geen Discord-kanaal ingesteld. Dat doe je bij Kijkers > Live-melding.|No Discord channel has been set yet. Do that under Viewers > Live notification.
 Clip wordt naar Discord gestuurd…|Sending clip to Discord…
@@ -1284,7 +1283,7 @@ Rand van dit blok|Edge of this block
 Standaardinstelling herstellen|Restore default
 Bewaar een mooi moment achteraf. Zet clips aan het begin van je stream aan, dan staat de laatste halve minuut altijd klaar. Zolang ze aanstaan, loopt je stream ook door als er een venster overheen ligt.|Save a great moment afterwards. Turn on clips at the start of your stream, then the last half minute is always ready. While they are on, your stream also keeps running when a window covers it.
 Automatisch een clip als een boss verslagen is|Automatic clip when a boss is beaten
-Nog geen clips. De laatste 12 blijven in deze browser bewaard; download wat je wilt houden.|No clips yet. The last 12 are kept in this browser; download what you want to keep.
+Nog geen clips. De laatste 50 blijven in deze browser bewaard; download wat je wilt houden.|No clips yet. The last 50 are kept in this browser; download what you want to keep.
 Je eigen stem komt mee als je bij Opnemen een microfoon hebt gekozen. Muziek uit andere programma's hoor je alleen als die via Jasper.tv loopt.|Your own voice is included if you chose a microphone under Record. Music from other apps is only included if it runs through Jasper.tv.
 Wat wil je opnemen?|What do you want to record?
 Beeld en geluid (video)|Picture and sound (video)
@@ -2206,4 +2205,23 @@ Code op de stream|Code on the stream
 Vul eerst je naam in.|Enter your name first.
 Opnieuw proberen|Try again
 Jasper.tv partygame|Jasper.tv party game
+Stream stoppen|Stop stream
+Stream stoppen?|Stop the stream?
+Doorgaan|Continue
+Je opname wordt eerst afgerond.|Your recording is finished first.
+Je voortgang in het spel wordt bewaard.|Your progress in the game is saved.
+Het spel op je stream stopt ook.|The game on your stream stops too.
+Je streamvenster gaat dicht en kijkers zien niets meer. Je instellingen, clips en historie blijven bewaard.|Your stream window closes and viewers no longer see anything. Your settings, clips and history are kept.
+Stream wordt gestopt…|Stopping the stream…
+Het streamvenster reageert niet. Sluit het zelf met het kruisje.|The stream window is not responding. Close it yourself with the cross.
+Je stream is gestopt. Je was live:|Your stream has stopped. You were live for:
+Je stream is gestopt.|Your stream has stopped.
+Streams|Streams
+Clips ({0})|Clips ({0})
+Clip bekijken|Watch clip
+{0} clips bekijken|Watch {0} clips
+Nog geen clips. Zet clips aan het begin van je stream aan. Daarna bewaar je met één klik de laatste 30 seconden en staat de clip hier.|No clips yet. Turn clips on at the start of your stream. After that, one click saves the last 30 seconds and the clip appears here.
+De laatste 50 clips blijven in deze browser bewaard. Download wat je zeker wilt houden.|The last 50 clips are kept in this browser. Download what you want to keep for sure.
+Clip van {0} seconden bewaard. Je vindt hem bij Historie.|Clip of {0} seconds saved. You'll find it under History.
+Clip maken|Make clip
 `;
