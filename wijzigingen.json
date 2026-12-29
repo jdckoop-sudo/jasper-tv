@@ -1,6 +1,9 @@
 {
 "uitleg":"Overzicht van wat wanneer is veranderd. Voeg bij elke nieuwe versie bovenaan een regel toe. s: nieuw, beter of fix. r (route): jasper = feedback van Jasper, jelle = via de Claude-chat van Jelle, claude = zelf gevonden bij het testen.",
 "wijzigingen":[
+{"d":"2026-12-29","t":"23:18","s":"nieuw","r":"jelle","w":"Macro's: één toets doet meerdere dingen na elkaar, zoals een geluid, een dood erbij en een andere scène. Per stap kies je de wachttijd."},
+{"d":"2026-12-29","t":"23:18","s":"fix","r":"jelle","w":"Het spellenmenu en de lobby staan ook in smalle vensters netjes onder elkaar."},
+{"d":"2026-12-29","t":"23:18","s":"beter","r":"jelle","w":"Heeft je streamvenster nog een oude versie, dan zegt het paneel dat bij de versierde randen, met een knop om het te herstarten."},
 {"d":"2026-12-29","t":"22:58","s":"nieuw","r":"jelle","w":"Versierde randen om je webcam, teksten en andere blokken. Er zijn er vijftien, zoals vuur, bliksem, ijspegels en lampjes, en per rand stel je kleur, dikte, snelheid, gloed en meer in."},
 {"d":"2026-12-29","t":"22:49","s":"beter","r":"jelle","w":"22 losse achtergronden van Kerst, Dark Souls, GTA, Rocket League en League of Legends hebben een nieuw decor dat beweegt, zoals een draak die vliegt en een snelweg die rijdt."},
 {"d":"2026-12-29","t":"22:12","s":"nieuw","r":"jelle","w":"Vijftien thema's hebben een nieuw geschilderd decor dat beweegt, van kampvuur en waterval tot dansend publiek. Neongolven en Rustig wit zijn opnieuw getekend. De oude achtergronden kun je nog kiezen."},

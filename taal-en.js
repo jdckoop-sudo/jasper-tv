@@ -2657,4 +2657,38 @@ Vlak achter de tekst|Panel behind the text
 Kleur van het vlak|Panel colour
 Kleuren van het thema|Theme colours
 Standaard voor deze rand|Reset this border
+Macro's|Macros
+Eén toets doet meerdere dingen na elkaar. Jij kiest de stappen en de tijd ertussen. Druk nog een keer om te stoppen.|One key does several things in a row. You choose the steps and the time between them. Press again to stop.
+Nieuwe macro|New macro
+Voorbeeld toevoegen|Add example
+Afspelen gebeurt echt op je stream.|Playing really happens on your stream.
+De toets werkt als het regiepaneel of het streamvenster actief is. Zit je in een game, gebruik dan een tweede scherm.|The key works when the control panel or the stream window is active. If you are in a game, use a second screen.
+Kies een toets|Choose a key
+1 stap|1 step
+Nog geen stappen. Kies hieronder wat er als eerste gebeurt.|No steps yet. Choose below what happens first.
+Stap erbij:|Add step:
+Naar scène|Go to scene
+Actie|Action
+Effect|Effect
+Begin na|Start after
+keer|times
+sec|sec
+Toets weghalen|Remove key
+Macro verwijderen|Delete macro
+De macro is verwijderd. |The macro has been deleted. 
+Bestaat niet meer|No longer exists
+Stap omhoog|Move step up
+Stap omlaag|Move step down
+Stap verwijderen|Delete step
+Wachttijd in seconden|Wait time in seconds
+Soort stap|Type of step
+Wat gebeurt er|What happens
+Hoe vaak|How often
+Een macro heeft hoogstens 20 stappen.|A macro has at most 20 steps.
+Je hebt al 24 macro's. Verwijder er eerst een.|You already have 24 macros. Delete one first.
+Voorbeeld: geluid, dood, geluid|Example: sound, death, sound
+Je streamvenster heeft nog de vorige versie. Daarom zie je de rand daar nog niet.|Your stream window still has the previous version. That is why you don't see the border there yet.
+Daarna na|Then after
+{0} stappen|{0} steps
+Afspelen|Play
 `;
