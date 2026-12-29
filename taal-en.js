@@ -1922,4 +1922,5 @@ Kleur 1|Colour 1
 Kleur 2|Colour 2
 Kleur 3|Colour 3
 Tempo|Speed
+Neonzon|Neon sun
 `;

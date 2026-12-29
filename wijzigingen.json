@@ -1,6 +1,8 @@
 {
 "uitleg":"Overzicht van wat wanneer is veranderd. Voeg bij elke nieuwe versie bovenaan een regel toe. s: nieuw, beter of fix. r (route): jasper = feedback van Jasper, jelle = via de Claude-chat van Jelle, claude = zelf gevonden bij het testen.",
 "wijzigingen":[
+{"d": "2026-12-29", "t": "13:38", "s": "nieuw", "r": "jelle", "w": "Nieuw bewegend thema Neonzon: zon met strepen, bergen, rijdend raster en vallende sterren. De kleuren zijn aan te passen"},
+{"d": "2026-12-29", "t": "13:38", "s": "beter", "r": "jelle", "w": "Regiepaneel in een nieuwe donkere stijl met dunne randen. Soundboardicoontjes krijgen pas neonkleuren als je ze aanwijst of aanklikt"},
 {"d": "2026-12-29", "t": "13:34", "s": "fix", "r": "claude", "w": "De webcam blijft zichtbaar in Camera en Muziek als je hem in een spelscène had verborgen"},
 {"d": "2026-12-29", "t": "13:33", "s": "nieuw", "r": "jelle", "w": "Overgang tussen scènes in de stijl van Jasper.tv. Vorm, kleuren, tempo en logo of tekst pas je zelf aan"},
 {"d": "2026-12-29", "t": "13:32", "s": "nieuw", "r": "jelle", "w": "Scènes in vijf groepen: intro, hoofdactiviteit, camera, pauze en einde. Per groep voeg je met één klik een kant-en-klare scène toe"},

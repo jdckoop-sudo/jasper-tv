@@ -72,3 +72,34 @@ for(const[g,L]of Object.entries({
 'Voetbal':{spelerstunnel:'Spelerstunnel',fanvak:'Fanvak',straatvoetbal:'Straatvoetbal'},
 'Darten':{dartpodium:'Dartpodium',kroeg:'Kroeg',neondart:'Neon dartbord'}}))for(const[k,n]of Object.entries(L)){BGL[k]=[n,g];BGD.add(k)}
 BGK.add('neondart');
+
+/* neonzon: zon met strepen achter de bergen, een raster dat naar je toe rijdt, sterren en af en toe een vallende ster.
+   Lucht en bergen staan stil en worden één keer getekend; alleen wat beweegt wordt elk beeld opnieuw gedaan. */
+Object.assign(BGX,{neonzon(c,t,q){const h=BGH,H=404,sl=q.join(),paars=h.mix(q[1],'#3412b4',.62),k=[q[0],q[1],paars,q[2]];let L=h.nz;
+ if(!L||L.sl!==sl){const doek=()=>{const q=document.createElement('canvas');q.width=1280;q.height=720;return q},a=doek(),b=doek(),x=a.getContext('2d'),y=b.getContext('2d'),g=x.createLinearGradient(0,0,0,H);
+  for(const[o,q]of[[0,h.mix(k[0],'#000000',.35)],[.4,h.mix(k[0],k[2],.3)],[.75,h.mix(k[0],k[2],.55)],[1,h.mix(k[0],k[1],.52)]])g.addColorStop(o,q);x.fillStyle=g;x.fillRect(0,0,1280,H+2);
+  h.gloed(x,30,400,330,k[1],.3);h.gloed(x,1260,390,260,k[1],.22);h.gloed(x,640,330,300,k[1],.28);
+  const v=x.createLinearGradient(0,H,0,720);v.addColorStop(0,h.mix(k[0],k[2],.26));v.addColorStop(1,h.mix(k[0],'#000000',.25));x.fillStyle=v;x.fillRect(0,H,1280,316);h.gloed(x,250,560,520,k[1],.2);h.gloed(x,1060,540,460,k[3],.12);h.gloed(x,640,500,210,k[1],.22);
+  /* bergen: achterste rij lichter, voorste bijna zwart, met een lichte rand aan de kant van de zon */
+  const berg=(P,ka,kb,rand)=>{const q=y.createLinearGradient(0,300,0,H);q.addColorStop(0,ka);q.addColorStop(1,kb);y.beginPath();y.moveTo(P[0][0],H);for(const p of P)y.lineTo(...p);y.lineTo(P.at(-1)[0],H);y.closePath();y.fillStyle=q;y.fill();if(rand){y.beginPath();P.forEach((p,i)=>i?y.lineTo(...p):y.moveTo(...p));y.strokeStyle=rand;y.lineWidth=1.6;y.globalAlpha=.55;y.stroke();y.globalAlpha=1}},
+   ver=h.mix(k[0],k[3],.36),vm=h.mix(k[0],k[3],.5),dicht=h.mix(k[0],'#000000',.12),dm=h.mix(k[0],k[1],.3),dc=h.mix(k[0],k[3],.28);
+  berg([[-10,320],[14,315],[54,328],[100,372],[140,H]],h.mix(k[0],k[1],.3),dm);berg([[120,322],[160,315],[215,342],[250,350],[330,H]],ver,dm);
+  berg([[225,340],[278,328],[340,336],[362,306],[385,318],[420,340],[470,352],[520,372],[600,H]],ver,vm,k[3]);berg([[440,350],[490,333],[508,338],[540,338],[590,362],[640,380],[668,H]],h.mix(k[0],k[3],.42),vm,k[3]);
+  berg([[620,H],[668,372],[720,345],[752,338],[775,340],[835,364],[900,H]],h.mix(k[0],k[3],.42),vm,k[3]);berg([[735,H],[790,345],[832,329],[880,348],[925,330],[965,326],[1002,307],[1060,340],[1120,H]],ver,vm,k[3]);
+  berg([[-10,350],[60,322],[100,312],[128,318],[158,314],[200,340],[270,362],[380,392],[430,H]],dicht,dm);berg([[170,H],[205,366],[290,330],[352,305],[400,332],[455,356],[540,384],[600,H]],dicht,dc);
+  berg([[690,H],[760,364],[832,330],[868,345],[905,356],[960,H]],dicht,dc);berg([[840,H],[900,384],[960,346],[1002,307],[1050,328],[1102,342],[1140,330],[1194,310],[1235,324],[1290,334]],dicht,dc);
+  y.globalCompositeOperation='source-atop';const w=y.createLinearGradient(0,0,1280,0);w.addColorStop(0,k[1]);w.addColorStop(.3,k[1]);w.addColorStop(.5,k[3]);w.addColorStop(1,k[3]);y.fillStyle=w;for(let i=0;i<32;i++){y.globalAlpha=.017;y.fillRect(0,336+i*2.1,1280,H)}y.globalAlpha=1;L=h.nz={sl,a,b}}
+ c.drawImage(L.a,0,0);
+ for(let i=0;i<150;i++){const y=h.r(i,2)*330,q=h.r(i,3);c.globalAlpha=(.25+.65*Math.abs(Math.sin(t*(.3+q)+i)))*(1-y/390);c.fillStyle=q>.8?h.mix(k[3],'#ffffff',.6):'#ffffff';const g=q>.94?2.6:q>.6?1.7:1.1;c.fillRect(h.r(i,1)*1280,y,g,g)}c.globalAlpha=1;
+ /* vallende ster, ongeveer elke zes seconden op een andere plek */
+ {const n=Math.floor(t/6.3),u=(t-n*6.3)/1.15;if(u<1){const X=1180-h.r(n,7)*820-u*210,Y=50+h.r(n,8)*90+u*132,g=c.createLinearGradient(X,Y,X+150,Y-94);g.addColorStop(0,'#ffffff');g.addColorStop(.15,'#cfd4ffb0');g.addColorStop(1,'#cfd4ff00');c.globalAlpha=Math.sin(u*Math.PI);c.strokeStyle=g;c.lineWidth=2.6;c.lineCap='round';c.beginPath();c.moveTo(X,Y);c.lineTo(X+150,Y-94);c.stroke();h.gloed(c,X,Y,14,'#ffffff',.8);c.globalAlpha=1;c.lineCap='butt'}}
+ /* de zon ademt rustig; de strepen zakken langzaam */
+ const X=640,Y=297,R=133;c.save();c.beginPath();c.rect(0,0,1280,H);c.clip();h.gloed(c,X,Y,212+7*Math.sin(t*.8),k[1],.95);c.beginPath();c.arc(X,Y,R,0,7);c.clip();const z=c.createLinearGradient(0,Y-R,0,Y+R);z.addColorStop(0,'#ffc06a');z.addColorStop(.35,'#ff9f7c');z.addColorStop(.62,h.mix(k[1],'#ff7a8a',.4));z.addColorStop(1,k[1]);c.fillStyle=z;c.fillRect(X-R,Y-R,2*R,2*R);c.fillStyle=h.mix(k[1],k[0],.55);for(let i=0;i<10;i++){const u=(i+t*.12%1)/10,y=Y-52+u*188;c.globalAlpha=Math.min(1,u*5);c.fillRect(X-R,y,2*R,2.5+u*7)}c.restore();c.globalAlpha=1;
+ c.drawImage(L.b,0,0);
+ /* raster: roze links, paars in het midden, blauw rechts */
+ const G=c.createLinearGradient(0,0,1280,0);G.addColorStop(0,k[1]);G.addColorStop(.38,k[1]);G.addColorStop(.52,h.mix(k[1],k[3],.45));G.addColorStop(.66,k[3]);G.addColorStop(1,k[3]);c.strokeStyle=G;c.save();c.beginPath();c.rect(0,H,1280,316);c.clip();
+ for(const[br,al]of[[7,.12],[2.1,.8]]){c.globalAlpha=al;c.lineWidth=br;c.beginPath();for(let i=-24;i<=24;i++){c.moveTo(640+i*38,H);c.lineTo(640+i*166,720)}c.stroke();const u=t*.55%1;for(let i=0;i<(br>3?24:90);i++){const d=1+(i-u)*.145,y=H+316/d;if(y>724)continue;c.globalAlpha=al*Math.min(1,1.3/d+.05)*Math.min(1,(17-d)/5);c.lineWidth=Math.max(.7,br/Math.sqrt(d));c.beginPath();c.moveTo(0,y);c.lineTo(1280,y);c.stroke()}}
+ c.restore();
+ /* gloed op de horizon */
+ const n=.75+.12*Math.sin(t*.9);for(const[d,a]of[[34,.3],[10,.55]]){c.save();c.beginPath();c.rect(0,H-d,1280,2*d);c.clip();for(let i=0;i<8;i++){c.globalAlpha=a*n/8;c.fillStyle=G;const q=d*(1-i/8);c.fillRect(0,H-q,1280,2*q)}c.restore()}c.globalAlpha=.85*n;c.fillStyle=G;c.fillRect(0,H-1.2,1280,2.4);c.globalAlpha=.5*n;c.fillStyle='#ffffff';c.fillRect(320,H-.7,640,1.4);c.globalAlpha=1}});
+BGL.neonzon=['Neonzon','Abstract'];BGK.add('neonzon');

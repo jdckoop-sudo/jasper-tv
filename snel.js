@@ -25,4 +25,7 @@ const SD={el:null,j:'',
   const a=el('button','go','Installeren als app'),b=el('button','','Niet meer tonen');a.type=b.type='button';a.onclick=()=>{a.blur();const p=!!prompt0;$('inst').onclick();if(!p)u.textContent=TL($('instn').textContent)};b.onclick=()=>{try{localStorage.setItem('jaspertv.appk','1')}catch{}d.remove()};d.append(t,a,b);$('rtop').append(d)},
  /* het blok rechts: chat boven, muziek eronder */
  splits(){const R=$('regie'),c=el('div'),m=el('div');c.id='chatk';m.id='muziek';const z=['vzwrap','rad-k','rspot'].map($).filter(Boolean);m.append(el('h2','','Muziek'),...z);c.append(...R.childNodes);R.append(c,m)},
- begin(){if(KIJK)return;SD.splits();if(isBig)return;setTimeout(achRuim,20000);const E=SD.el=el('div');E.id='snel';$('rsnd').append(E);SD.ui();setInterval(()=>{if(!asleep){SD.ui();SD.adres()}},500)}};
+ /* schuiven kleuren tot de knop; een geluid dat je start blijft even in neon staan */
+ glans(){const L=()=>[...document.querySelectorAll('input[type=range]')],zet=e=>{const a=+e.min||0,b=+e.max||100,p=b>a?Math.round((e.value-a)/(b-a)*1000)/10+'%':'0%';if(e.dp!==p){e.dp=p;(e.closest('.mxv')||e).style.setProperty('--p',p)}};addEventListener('input',e=>{if(e.target.type==='range')zet(e.target)},true);setInterval(()=>{if(!document.hidden&&!isBig)L().forEach(e=>{if(e.offsetParent)zet(e)})},400);
+  addEventListener('click',e=>{const b=e.target.closest?.('#rsnd .hg3 button,#snds button');if(!b)return;b.classList.add('klinkt');clearTimeout(b.kt);b.kt=setTimeout(()=>b.classList.remove('klinkt'),1400)},true)},
+ begin(){SD.glans();if(KIJK)return;SD.splits();if(isBig)return;setTimeout(achRuim,20000);const E=SD.el=el('div');E.id='snel';$('rsnd').append(E);SD.ui();setInterval(()=>{if(!asleep){SD.ui();SD.adres()}},500)}};
