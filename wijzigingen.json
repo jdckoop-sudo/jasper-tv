@@ -1,6 +1,8 @@
 {
 "uitleg":"Overzicht van wat wanneer is veranderd. Voeg bij elke nieuwe versie bovenaan een regel toe. s: nieuw, beter of fix. r (route): jasper = feedback van Jasper, jelle = via de Claude-chat van Jelle, claude = zelf gevonden bij het testen.",
 "wijzigingen":[
+{"d":"2026-12-30","t":"00:51","s":"beter","r":"jelle","w":"Tijdens een chatspel krijgt alles vanzelf een nette plek links en rechts van het spel: je teksten, webcam, chat, teller en Top 2000. Niets staat meer over het spel heen en je gewone indeling blijft zoals hij was."},
+{"d":"2026-12-30","t":"00:51","s":"fix","r":"jelle","w":"Het spel vult altijd het hele beeld, dus de rand van je achtergrond is weg. De balk bij Voorbereiden staat nu onder het beeld in plaats van erover."},
 {"d":"2026-12-30","t":"00:43","s":"fix","r":"jelle","w":"Consolespellen zijn ook bij dubbele en vierdubbele snelheid te horen, en een nieuw gestart spel begint altijd op normale snelheid. In de mixer staat het spel met zijn eigen naam."},
 {"d":"2026-12-30","t":"00:43","s":"fix","r":"jelle","w":"Tijdens het voorbereiden gaat er geen controller meer naar Discord. Die komt pas als je klaar bent om te streamen."},
 {"d":"2026-12-30","t":"00:43","s":"fix","r":"jelle","w":"Meldingen van de emulator zelf, zoals Fast-Forward, staan niet meer in beeld."},
