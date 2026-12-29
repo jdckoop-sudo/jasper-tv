@@ -9,7 +9,7 @@ async function bundelLaad(o,alles){if(o?.app!=='jasper.tv'||!Array.isArray(o.sta
  const nieuw=merge({...o.state,dev:S.dev,lab:S.lab,chan:S.chan});await idb('readwrite',s=>s.delete('pausebg'));for(const[id,d]of Object.entries(o.img||{})){const[h,b]=d.split(','),u=Uint8Array.from(atob(b),c=>c.charCodeAt(0));await idb('readwrite',s=>s.put(new Blob([u],{type:h.slice(5).split(';')[0]}),id))}
  park();if(!alles&&(S.log.length||Object.values(S.games).some(v=>v.bosses.some(b=>b.d))))Object.assign(nieuw,{bosses:S.bosses,cur:S.cur,log:S.log,ses:S.ses,tm:S.tm,game:S.game,gname:S.gname,mode:S.mode,games:S.games});
  S=nieuw;flush();tell({herlaad:1});asleep=true;location.reload()}
-const GB={id:'',SCOPE:'https://www.googleapis.com/auth/drive.appdata',NM:'jasper-tv.json',MED:'jasper-tv-media.json',LS:'jaspertv.google',tok:'',tot:0,bezig:false,fout:'',vraag:null,
+const GB={id:'1022387118109-fs3cvbvl1sf09onh20pgb7go2rimtu0p.apps.googleusercontent.com',SCOPE:'https://www.googleapis.com/auth/drive.appdata',NM:'jasper-tv.json',MED:'jasper-tv-media.json',LS:'jaspertv.google',tok:'',tot:0,bezig:false,fout:'',vraag:null,
  st(){try{return JSON.parse(localStorage.getItem(GB.LS))||{}}catch{return{}}},zet(o){try{localStorage.setItem(GB.LS,JSON.stringify({...GB.st(),...o}))}catch{}},
  in:()=>!!GB.tok&&Date.now()<GB.tot,
  gis:()=>GB._gis??=new Promise((ok,nee)=>{const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;s.onload=ok;s.onerror=()=>{GB._gis=null;s.remove();nee(new Error('Google is nu niet bereikbaar.'))};document.head.append(s)}),
@@ -29,6 +29,6 @@ const GB={id:'',SCOPE:'https://www.googleapis.com/auth/drive.appdata',NM:'jasper
  ui(){for(const p of document.querySelectorAll('.gbplek')){if(!GB.id){p.replaceChildren();continue}const s=GB.st(),kn=(t,f,k='')=>{const b=el('button',k,t);b.type='button';b.disabled=GB.bezig;b.onclick=()=>{b.blur();f()};return b},r=el('div','gbr'),L=[],tijd=t=>new Date(t).toLocaleString(TAAL.lok(),{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
    if(GB.vraag){L.push(el('p','',`Op Google staat een versie van ${tijd(GB.vraag[0].modifiedTime)}. Welke wil je houden?`));r.append(kn('Die van Google gebruiken',()=>GB.kies(true),'go'),kn('Die van deze computer',()=>GB.kies(false)))}
    else if(GB.in()){L.push(el('p','',s.op?`Bewaard in je Google Drive, ${tijd(s.op)}`:'Verbonden met Google'));r.append(kn('Google loskoppelen',GB.uit))}
-   else{L.push(el('p','',s.aan?'Log opnieuw in om verder te bewaren.':'Bewaar je scènes en instellingen in je eigen Google Drive, ook voor een andere computer.'));r.append(kn(s.aan?'Verder met Google':'Inloggen met Google',GB.login))}
+   else{L.push(el('p','',s.aan?'Log opnieuw in om verder te bewaren.':'Bewaar je scènes en instellingen in je eigen Google Drive, ook voor een andere computer.'));r.append(kn(s.aan?'Verder met Google':'Inloggen met Google',GB.login));const a=el('a','','Privacy');a.href='privacy.html';a.target='_blank';a.rel='noopener';r.append(a)}
    if(GB.fout)L.push(el('p','fout',GB.fout));const j=[...L,r].map(x=>x.outerHTML).join('');if(p.dataset.j===j)continue;p.dataset.j=j;p.replaceChildren(...L,r)}},
  begin(){if(isBig||KIJK)return;GB.ui();if(GB.id&&GB.st().aan)GB.gis().catch(()=>{});setInterval(GB.tik,30000)}};

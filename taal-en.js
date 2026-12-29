@@ -1737,4 +1737,5 @@ Kijkers zien wat je verandert direct.|Viewers see your changes right away.
 Sleep een blok in het beeld; het klikt vast op gelijke hoogte met andere blokken. Houd Option (Alt) ingedrukt om vrij te slepen. Sleep in de lijst om iets voor of achter iets anders te leggen.|Drag a block in the picture; it snaps to the same height as other blocks. Hold Option (Alt) to drag freely. Drag in the list to put something in front of or behind something else.
 Verberg {0}|Hide {0}
 Toon {0}|Show {0}
+Privacy|Privacy
 `;
