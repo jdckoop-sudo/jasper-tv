@@ -1,6 +1,7 @@
 {
 "uitleg":"Overzicht van wat wanneer is veranderd. Voeg bij elke nieuwe versie bovenaan een regel toe. s: nieuw, beter of fix. r (route): jasper = feedback van Jasper, jelle = via de Claude-chat van Jelle, claude = zelf gevonden bij het testen.",
 "wijzigingen":[
+{"d": "2026-12-29", "t": "15:01", "s": "nieuw", "r": "jelle", "w": "Geografiequiz als partygame: ruim 8.000 vragen in negen onderwerpen en drie niveaus, per werelddeel te kiezen, met een kaart waarop je op je telefoon een speld zet."},
 {"d": "2026-12-29", "t": "14:40", "s": "nieuw", "r": "jelle", "w": "Proefspelers voor de partygames: drie spelers die vanzelf meespelen, zodat je elk spel alleen kunt proberen. Meespelen kan ook in een venster op je computer."},
 {"d": "2026-12-29", "t": "14:40", "s": "beter", "r": "jelle", "w": "Spelicoontjes in het verloop van het logo en nette kaarten met een getekend apparaat bij Consoles."},
 {"d": "2026-12-29", "t": "14:34", "s": "nieuw", "r": "jelle", "w": "Knop naast de Live-klok om je stream te stoppen, met bevestiging. Een lopend spel of een opname wordt eerst netjes afgesloten."},

@@ -6,3 +6,14 @@ De letters in logo-naam.svg zijn zelf getekende vormen; er zit geen lettertype i
 Geluiden: zie geluid/HERKOMST.md.
 
 Partygames (partyvragen.js, partyspel.js, partyproef.js, partyui.js, party.html): code, iconen, vragen, woorden en zinnen zijn voor Jasper.tv zelf geschreven en getekend.
+
+## Geografiequiz (geovormen.js, geofeiten.js, geokaart.js, geovragen.js, geoquiz.js)
+
+De gegevens komen uit "Wegwijs geografie", een eigen app van de maker van dit project. Code, plaatsenlijst van Nederland en losse vragen zijn zelf geschreven. Bronnen van de gegevens:
+- Kaarten, rivieren, bergen, zeeën, provincies en steden: Natural Earth (publiek domein), vereenvoudigd.
+- Inwoners, oppervlakte, export en andere cijfers: CIA World Factbook (publiek domein).
+- Namen, munten, buurlanden en landnummers: github.com/mledoze/countries (Open Database License 1.0). geofeiten.js is daarvan afgeleid en valt daarom ook onder de ODbL 1.0 (https://opendatacommons.org/licenses/odbl/1-0/).
+- Nederlandse namen en hoofdsteden van provincies: Wikidata (CC0). Rijrichting: Wikipedia.
+- Vlaggen: Twemoji in de map vlaggen (CC BY 4.0).
+
+De 'Langs de weg'-aanwijzingen zijn uit algemene kennis geschreven. Van Israël en Palestina wordt de hoofdstad niet gevraagd, omdat die omstreden is. Opnieuw maken kan met werk/geo.py.

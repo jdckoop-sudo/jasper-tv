@@ -2233,4 +2233,47 @@ Drie proefspelers toevoegen|Add three test players
 Proefspelers weghalen|Remove test players
 Zelf hier meedoen|Join in here
 Niemand om mee te testen? Proefspelers spelen vanzelf mee. Ze staan wel op je stream, dus haal ze weg als er kijkers meedoen.|Nobody to test with? Test players play along by themselves. They do show on your stream, so remove them when viewers join.
+Geografiequiz|Geography quiz
+Landen, vlaggen, hoofdsteden en de wereldkaart. Kies zelf onderwerpen en niveau, elk spel heeft nieuwe vragen.|Countries, flags, capitals and the world map. Pick topics and a level, every game has new questions.
+Wijs aan op de kaart|Point it out on the map
+Landen herkennen|Recognise countries
+Vlaggen|Flags
+Hoofdsteden|Capitals
+Steden|Cities
+Rivieren, bergen en zeeën|Rivers, mountains and seas
+Provincies en staten|Provinces and states
+Nederland|Netherlands
+Weetjes en cijfers|Facts and figures
+Steeds moeilijker|Getting harder
+Makkelijk|Easy
+Gemiddeld|Medium
+Moeilijk|Hard
+Hele wereld|Whole world
+Europa|Europe
+Azië|Asia
+Afrika|Africa
+Noord- en Midden-Amerika|North and Central America
+Zuid-Amerika|South America
+Oceanië|Oceania
+Onderwerpen|Topics
+Niveau|Level
+Gebied|Region
+Aantal vragen|Number of questions
+Alles door elkaar|Everything mixed
+{0} vragen in deze keuze, {1} al gespeeld.|{0} questions in this selection, {1} already played.
+Hier zijn geen vragen voor. Kies een ander gebied of onderwerp.|There are no questions for this. Pick another region or topic.
+Vragen tellen...|Counting questions...
+De kaarten konden niet laden. Controleer je internet.|The maps could not load. Check your internet.
+De vragen worden klaargezet|Getting the questions ready
+Geen prik gezet|No pin placed
+Precies goed!|Spot on!
+Zo ver zat je ernaast|This is how far off you were
+Zet je speld op je telefoon|Place your pin on your phone
+Raak!|Hit!
+Niemand zette een speld|Nobody placed a pin
+Tik op de kaart|Tap the map
+Hier is het|It is here
+Verstuurd|Sent
+Kaart|Map
+Vlag|Flag
 `;
