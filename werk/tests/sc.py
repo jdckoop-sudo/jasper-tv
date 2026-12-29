@@ -27,6 +27,7 @@ with sync_playwright() as p:
     # Engels
     g.evaluate("()=>{$('taal').value='en';$('taal').onchange({target:$('taal')})}"); W(500); r=set(g.evaluate(OOGST,NL)); g.evaluate("SC.menu(S.scn)"); W(200); r|=set(g.evaluate(OOGST,NL)); g.keyboard.press("Escape")
     g.evaluate("naar('Koppelingen')"); W(900); r|=set(g.evaluate(OOGST,NL)); [(g.evaluate("k=>{SC.gr=k;SC.teken(true)}",k),W(120),r.update(g.evaluate(OOGST,NL))) for k in ("intro","main","cam","break","end")]; g.evaluate("BIN.zet(true)")
+    g.evaluate("()=>{HIS.open=S.his.at(-1)?.id;naar('Historie')}"); W(1300); r|=set(g.evaluate(OOGST,NL)); g.evaluate("menuDicht()")
     for n in ("Overgang","Bingo"): g.evaluate("n=>popSec(n)",n); W(400); r|=set(g.evaluate(OOGST,NL))
     g.evaluate("()=>{popDicht();BIN.zet(false)}"); g.evaluate("SC.wijzig('break')"); W(500); r|=set(g.evaluate(OOGST,NL)); g.evaluate("ED.annuleer()"); W(500)
     for i in range(6): g.evaluate("i=>scene(S.scs[i].id)",i); W(700); r|=set(g.evaluate(OOGST,NL))

@@ -13,7 +13,7 @@ const BIN={
  zorg(){if(!KIJK&&!asleep&&S.bin.k.length!==S.bin.n*S.bin.n)BIN.nieuw()},
  lijnen(){const n=S.bin.n,L=[],r=[...Array(n).keys()];for(const a of r){L.push(r.map(b=>a*n+b),r.map(b=>b*n+a))}L.push(r.map(a=>a*n+a),r.map(a=>a*n+n-1-a));return L.filter(l=>l.every(i=>S.bin.k[i]?.x))},
  klaar(){BIN.teken();BIN.ui();save()},
- tik(i){const c=S.bin.k[i];if(!c||i===BIN.mid())return;const v=BIN.lijnen().length;c.x=c.x?0:1;const nu=BIN.lijnen().length;BIN.klaar();if(c.x&&nu>v){const vol=S.bin.k.every(q=>q.x);banner(vol?'VOLLE KAART!':'BINGO!','var(--ember)');if(S.bin.fx)speel('vuurwerk')}},
+ tik(i){const c=S.bin.k[i];if(!c||i===BIN.mid())return;const v=BIN.lijnen().length;c.x=c.x?0:1;const nu=BIN.lijnen().length;BIN.klaar();if(c.x&&nu>v){HIS.tel('bin');const vol=S.bin.k.every(q=>q.x);banner(vol?'VOLLE KAART!':'BINGO!','var(--ember)');if(S.bin.fx)speel('vuurwerk')}},
  wis(){const m=BIN.mid();S.bin.k.forEach((c,i)=>{c.x=i===m?1:0});BIN.klaar()},
  zet(aan){const i=BIN.i();W(i).off=!aan;if(aan)BIN.zorg();S.items.forEach(place);layers();extras();BIN.klaar()},
  cel(c,i,knop){const w=BIN.w.has(i),d=el(knop?'button':'div','bcel'+(c.x?' x':'')+(w?' win':'')),s=el('span','',i===BIN.mid()?'':c.t);d.dataset.bi=i;if(i===BIN.mid()){d.classList.add('vrij');s.textContent='VRIJ'}else s.dataset.eigen='';d.append(s);if(knop){d.type='button';d.setAttribute('aria-pressed',!!c.x);d.title=c.t;d.onclick=()=>{d.blur();BIN.tik(i)}}return d},

@@ -1923,4 +1923,35 @@ Kleur 2|Colour 2
 Kleur 3|Colour 3
 Tempo|Speed
 Neonzon|Neon sun
+Historie|History
+Live|Live
+Gestopt|Stopped
+Klik voor je historie|Click for your history
+Zo lang loopt je stream. Klik voor je historie|How long your stream has been running. Click for your history
+Hier komt vanzelf elke stream te staan: de dag, hoe lang je live was, wat je speelde en wat er gebeurde. De tijd loopt zodra je op Stream starten klikt en stopt als je het streamvenster sluit.|Every stream will show up here by itself: the day, how long you were live, what you played and what happened. The clock starts when you click Start stream and stops when you close the stream window.
+Deze week|This week
+Deze maand|This month
+Langste stream|Longest stream
+Uren per week|Hours per week
+{0} streams|{0} streams
+1 stream|1 stream
+nu|now
+Deaths|Deaths
+Chatberichten|Chat messages
+Chatters|Chatters
+Clips|Clips
+Meekijkers via kijklink|Viewers through watch link
+Notitie|Note
+Bijvoorbeeld wat goed ging of wat je volgende keer wilt doen|For example what went well or what to do next time
+Samenvatting kopiëren|Copy summary
+Gekopieerd. Plak het waar je wilt.|Copied. Paste it anywhere you like.
+Kopiëren lukt hier niet.|Copying does not work here.
+Alles opslaan voor Excel|Save everything for Excel
+Een stream die binnen 3 minuten opnieuw start, telt als dezelfde stream. Van kijkers worden alleen aantallen bewaard, geen namen of berichten.|A stream that restarts within 3 minutes counts as the same stream. Only numbers are kept about viewers, no names or messages.
+Stream van|Stream of
+Datum|Date
+Pauze (min)|Break (min)
+{0} min|{0} min
+{0} uur|{0} h
+{0} uur en {1} min|{0} h {1} min
 `;

@@ -1,0 +1,46 @@
+/* Historie: hoe lang je hebt gestreamd en wat er toen gebeurde. S.his = [{id,s,e,ms,pz,g:{spel:ms},d,b,c,w,k,snd,bin,kl,n}]
+   Alleen het streamvenster telt. Het houdt zijn eigen exemplaar bij, zodat een oudere stand uit het paneel nooit tijd kan wissen.
+   Er worden geen namen of berichten van kijkers bewaard, alleen aantallen. */
+"use strict";
+const HIS={MAX:400,DOOR:18e4,r:null,t:0,op:0,wie:new Set(),
+ mag:()=>!KIJK&&!asleep&&!regie&&!ontw&&(isBig||document.body.classList.contains('live')),
+ stand(){let d=0,b=0;for(const[k,v]of Object.entries(S.games)){const nu=k===S.game,L=nu?S.bosses:v.bosses,m=nu?S.mode:v.mode;for(const x of L||[]){if(m==='boss'){d+=x.d||0;if(x.done)b++}else if(x.b==='*')d+=x.d||0}}return[d,b]},
+ start(){const n=Date.now(),l=S.his.at(-1);if(l&&n-l.e<HIS.DOOR)HIS.r=JSON.parse(JSON.stringify(l));else{S.his=S.his.filter(x=>x.ms>=6e4||x.n);HIS.r={id:uid(),s:n,e:n,ms:0,pz:0,g:{},d:0,b:0,c:0,w:0,k:0,snd:0,bin:0,kl:0,n:''};HIS.wie.clear()}
+  try{const o=JSON.parse(localStorage.getItem('jaspertv.hiswie')||'[]');if(o[0]===HIS.r.id)HIS.wie=new Set(o[1])}catch{}HIS.t=n;HIS.st=HIS.stand();HIS.schrijf(true)},
+ /* elke seconde tijd erbij, elke halve minuut bewaren; een laptop die sliep telt niet mee */
+ tik(){if(!HIS.mag()){if(HIS.r&&!ontw){HIS.r=null}return}if(!HIS.r)return HIS.start();const R=HIS.r,n=Date.now(),dt=n-HIS.t;HIS.t=n;if(dt>HIS.DOOR){HIS.schrijf(true);HIS.r=null;return HIS.start()}if(dt>0&&dt<9e4){R.ms+=dt;const q=SC.nu(),gr=q?SC.groep(q):'main';if(gr==='main'||gr==='cam')R.g[S.gname]=(R.g[S.gname]||0)+dt;else if(gr==='break')R.pz+=dt}R.e=n;
+  const s=HIS.stand();for(const[i,k]of[[0,'d'],[1,'b']]){const v=s[i]-HIS.st[i];if(v>-20&&v<200)R[k]=Math.max(0,R[k]+v)}HIS.st=s;try{R.kl=Math.max(R.kl,KPEER.size)}catch{}if(n-HIS.op>3e4)HIS.schrijf(true)},
+ schrijf(ook){const R=HIS.r;if(!R)return;HIS.op=Date.now();const i=S.his.findIndex(x=>x.id===R.id);if(i<0)S.his=[...S.his,{...R,g:{...R.g}}].slice(-HIS.MAX);else{R.n=S.his[i].n||'';S.his[i]={...R,g:{...R.g}}}try{localStorage.setItem('jaspertv.hiswie',JSON.stringify([R.id,[...HIS.wie]]))}catch{}if(ook)save()},
+ tel(k){if(HIS.mag()){if(HIS.r&&k in HIS.r)HIS.r[k]++}else if(regie)tell({hist:k})},
+ chat(c){if(!HIS.mag()||!HIS.r)return;HIS.r.c++;let h=7;for(const x of String(c.n))h=(h*31+x.codePointAt(0))|0;if(HIS.wie.size<5000)HIS.wie.add(h);HIS.r.w=HIS.wie.size},
+ samen(a,b){const M=new Map();for(const x of[...(a||[]),...(b||[])]){const o=M.get(x.id);if(!o||x.ms>=o.ms)M.set(x.id,{...x,n:x.n||o?.n||''})}return[...M.values()].sort((x,y)=>x.s-y.s).slice(-HIS.MAX)},
+ heel:L=>(Array.isArray(L)?L:[]).filter(x=>x&&typeof x.id==='string'&&x.s>0&&x.e>=x.s&&x.ms>=0).map(x=>({pz:0,d:0,b:0,c:0,w:0,k:0,snd:0,bin:0,kl:0,n:'',...x,g:x.g&&typeof x.g==='object'?x.g:{}})),
+
+ /* ---- klok naast de startknop ---- */
+ klok(ms){const t=Math.max(0,Math.floor(ms/1000)),p=x=>String(x).padStart(2,'0');return`${p(t/3600|0)}:${p((t/60|0)%60)}:${p(t%60)}`},
+ nu(aan){const l=S.his.at(-1),n=Date.now();if(aan)return['Live',HIS.klok(l&&n-l.e<9e4?l.ms+n-l.e:0)];if(l&&l.ms>=1e3&&n-l.e<9e5)return['Gestopt',HIS.klok(l.ms)];return['Klaar',HIS.klok(0)]},
+
+ /* ---- de pagina ---- */
+ loopt:r=>r===S.his.at(-1)&&(regie?!hStil:HIS.mag())&&Date.now()-r.e<9e4,
+ dag:(t,o)=>new Date(t).toLocaleDateString(TAAL.lok(),o||{weekday:'long',day:'numeric',month:'long',year:'numeric'}),uur:t=>new Date(t).toLocaleTimeString(TAAL.lok(),{hour:'2-digit',minute:'2-digit'}),
+ week(t){const d=new Date(t);d.setHours(0,0,0,0);d.setDate(d.getDate()-(d.getDay()+6)%7);return d},
+ spel:r=>Object.entries(r.g).filter(x=>x[1]>=3e4).sort((a,b)=>b[1]-a[1]),
+ feiten(r){const F=[[r.d,'Deaths'],[r.b,'Bosses verslagen'],[r.c,'Chatberichten'],[r.w,'Chatters'],[r.k,'Clips'],[r.snd,'Geluiden'],[r.bin,'Bingo'],[r.kl,'Meekijkers via kijklink']].filter(x=>x[0]>0);return F},
+ tekst(r){return[TL('Stream van')+' '+HIS.dag(r.s),`${HIS.uur(r.s)} - ${HIS.uur(r.s+Math.max(r.ms,r.e-r.s))}, ${TL(DUUR(r.ms))}`,...HIS.spel(r).map(([n,m])=>`${n}: ${TL(DUUR(m))}`),...HIS.feiten(r).map(([v,t])=>`${TL(t)}: ${v}`),...(r.n?[r.n]:[])].join('\n')},
+ csv(){const q=x=>{let v=String(x);if(/^[=+\-@\t]/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'},K=['Datum','Start','Einde','Minuten','Pauze (min)','Spellen','Deaths','Bosses verslagen','Chatberichten','Chatters','Clips','Geluiden','Bingo','Meekijkers via kijklink','Notitie'].map(x=>TL(x)),L=S.his.map(r=>[HIS.dag(r.s,{year:'numeric',month:'2-digit',day:'2-digit'}),HIS.uur(r.s),HIS.uur(r.e),Math.round(r.ms/6e4),Math.round(r.pz/6e4),HIS.spel(r).map(x=>x[0]).join(', '),r.d,r.b,r.c,r.w,r.k,r.snd,r.bin,r.kl,r.n]);
+  const a=el('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+[K,...L].map(r=>r.map(q).join(';')).join('\r\n')],{type:'text/csv'}));a.download='jasper-tv-historie.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3)},
+ j:'',open:'',ui(nu){const H=$('hi-in');if(!H||KIJK||!H.offsetParent)return;const L=S.his.filter(r=>r.ms>=1e3),j=JSON.stringify([L.map(r=>[r.id,Math.floor(r.ms/6e4),r.d,r.b,r.c,r.w,r.k,r.snd,r.bin,r.kl,r.n,HIS.loopt(r)]),HIS.open,S.taal,new Date().getDate()]);if((j===HIS.j&&!nu)||(H.contains(document.activeElement)&&document.activeElement.tagName==='TEXTAREA'))return;HIS.j=j;
+  const kn=(t,f,k='')=>{const b=el('button',k,t);b.type='button';b.onclick=()=>{b.blur();f(b)};return b};if(!L.length)return H.replaceChildren(el('p','note','Hier komt vanzelf elke stream te staan: de dag, hoe lang je live was, wat je speelde en wat er gebeurde. De tijd loopt zodra je op Stream starten klikt en stopt als je het streamvenster sluit.'));
+  const n=Date.now(),som=f=>L.filter(f).reduce((a,r)=>a+r.ms,0),w0=+HIS.week(n),m0=+new Date(new Date().getFullYear(),new Date().getMonth(),1),lang=L.reduce((a,r)=>r.ms>a.ms?r:a),tg=el('div','hit');
+  for(const[t,v,u]of[['Deze week',DUUR(som(r=>r.s>=w0)),''],['Deze maand',DUUR(som(r=>r.s>=m0)),''],['Totaal',DUUR(som(()=>true)),L.length===1?'1 stream':L.length+' streams'],['Langste stream',DUUR(lang.ms),HIS.dag(lang.s,{day:'numeric',month:'long'})]]){const d=el('div');d.append(el('span','',t),el('b','',v));const s=el('small','',u);if(t==='Langste stream')s.dataset.eigen='';d.append(s);tg.append(d)}
+  const W=Array.from({length:8},(_,i)=>{const a=HIS.week(n);a.setDate(a.getDate()-7*(7-i));const b=new Date(a);b.setDate(b.getDate()+7);return[a,som(r=>r.s>=+a&&r.s<+b)]}),mx=Math.max(1,...W.map(x=>x[1])),gr=el('div','hiw');gr.setAttribute('role','img');gr.setAttribute('aria-label','Uren per week');for(const[a,ms]of W){const d=el('div'),b=el('i'),x=el('em','',ms?(ms/36e5).toLocaleString(TAAL.lok(),{maximumFractionDigits:1}):''),s=el('span','',HIS.dag(a,{day:'numeric',month:'short'}));x.dataset.eigen=s.dataset.eigen='';b.style.height=Math.max(ms?4:2,ms/mx*72)+'px';if(!ms)b.className='leeg';d.append(x,b,s);gr.append(d)}
+  const uit=[tg,el('h3','','Uren per week'),gr];let mnd='';
+  for(const r of[...L].reverse()){const m=HIS.dag(r.s,{month:'long',year:'numeric'});if(m!==mnd){mnd=m;const h=el('h3','himd',m);h.dataset.eigen='';uit.push(h)}
+   const op=HIS.open===r.id,k=el('article','hik'+(op?' op':'')),b=kn('',()=>{HIS.open=op?'':r.id;HIS.ui(true)},'hib'),dt=el('div','hid'),mi=el('div','him'),lp=HIS.loopt(r);dt.append(el('b','',String(new Date(r.s).getDate())),el('span','',HIS.dag(r.s,{weekday:'short'})));dt.lastChild.dataset.eigen='';
+   const sp=el('b','',HIS.spel(r).map(x=>x[0]).join(', ')||'Stream'),ti=el('span','',`${HIS.uur(r.s)} - ${lp?TL('nu'):HIS.uur(r.e)}`);if(HIS.spel(r).length)sp.dataset.eigen='';ti.dataset.eigen='';mi.append(sp,ti);if(r.n&&!op){const q=el('span','hin',r.n);q.dataset.eigen='';mi.append(q)}
+   b.setAttribute('aria-expanded',op);b.append(dt,mi,...(lp?[el('em','hil','Live')]:[]),el('strong','',DUUR(r.ms)));k.append(b);
+   if(op){const f=el('div','hif'),t=el('textarea'),l=el('label','','Notitie'),ry=el('div','row');for(const[g,q]of HIS.spel(r)){const d=el('div'),x=el('span','',g);x.dataset.eigen='';d.append(el('b','',DUUR(q)),x);f.append(d)}if(r.pz>=3e4){const d=el('div');d.append(el('b','',DUUR(r.pz)),el('span','','Pauze'));f.append(d)}for(const[v,q]of HIS.feiten(r)){const d=el('div');d.append(el('b','',String(v)),el('span','',q));f.append(d)}
+    t.rows=2;t.maxLength=500;t.value=r.n;t.placeholder='Bijvoorbeeld wat goed ging of wat je volgende keer wilt doen';t.oninput=()=>{const x=S.his.find(y=>y.id===r.id);if(x){x.n=t.value;save()}};l.append(t);let z=0;ry.append(kn('Samenvatting kopiëren',async()=>{try{await navigator.clipboard.writeText(HIS.tekst(S.his.find(y=>y.id===r.id)||r));toast('Gekopieerd. Plak het waar je wilt.')}catch{toast('Kopiëren lukt hier niet.')}}));
+    if(!lp)ry.append(kn('Verwijderen',x=>{if(!z){z=1;x.textContent='Zeker? Klik nog een keer';setTimeout(()=>{z=0;x.textContent='Verwijderen'},3000);return}S.his=S.his.filter(y=>y.id!==r.id);save();HIS.ui(true)},'ruim'));k.append(f,l,ry)}uit.push(k)}
+  const v=el('div','row');v.append(kn('Alles opslaan voor Excel',HIS.csv));uit.push(v,el('p','note','Een stream die binnen 3 minuten opnieuw start, telt als dezelfde stream. Van kijkers worden alleen aantallen bewaard, geen namen of berichten.'));H.replaceChildren(...uit)},
+ begin(){if(KIJK)return;setInterval(HIS.tik,1000);setInterval(HIS.ui,1000);addEventListener('pagehide',()=>{if(HIS.r&&HIS.mag()){HIS.tik();HIS.schrijf(false);flush();syncNow(true)}})}};

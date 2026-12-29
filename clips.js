@@ -54,7 +54,7 @@ async function clipMaak(naam){
  try{C.vanaf=C.F.at(-1);await new Promise(z=>{C.wacht=z;setTimeout(z,6000)});C.wacht=null;const E=C.F.at(-1);if(!C.kop||!E)throw Error('er is nog geen beeld. Probeer het over een paar tellen opnieuw');
   const eind=E.t+(C.duur||2),F=C.F.filter(f=>f.t>=eind-CLIPSEC-1.5),b=new Blob(MP4.maak(C.kop,F,eind),{type:'video/mp4'}),D=new Date(),k='clip-'+D.getTime(),x={k,t:D.getTime(),n:(typeof naam==='string'&&naam)||(S.mode==='boss'&&S.bosses[S.cur]?.d?S.bosses[S.cur].n:S.gname)||'Clip',s:Math.round(eind-F[0].t),b:b.size};
   await idb('readwrite',s=>s.put(b,k));if(!await idb('readonly',s=>s.get(k)))throw Error('er is geen ruimte meer in de browser');
-  const L=[x,...clipLijst()];for(const o of L.splice(CLIPMAX))await idb('readwrite',s=>s.delete(o.k));clipBewaar(L);clipZeg(`Clip van ${x.s} seconden bewaard.${C.zonder}`,'ok');toast(`Clip van ${x.s} seconden bewaard. Je vindt hem bij Clips.`);clipTeken()
+  const L=[x,...clipLijst()];for(const o of L.splice(CLIPMAX))await idb('readwrite',s=>s.delete(o.k));clipBewaar(L);HIS.tel('k');clipZeg(`Clip van ${x.s} seconden bewaard.${C.zonder}`,'ok');toast(`Clip van ${x.s} seconden bewaard. Je vindt hem bij Clips.`);clipTeken()
  }catch(e){clipZeg('Clip maken lukt niet: '+e.message+'.','bad');toast('Clip maken lukt niet: '+e.message+'.')}
  clipBezig=false;clipUi()}
 const naarClips=()=>{if($('rtop')){if(popN!=='Clips')popSec('Clips')}else naar('Clips')};

@@ -8,7 +8,7 @@ async function bundel(img=true){return{app:'jasper.tv',state:{...S,dev:{},lab:{}
 async function bundelLaad(o,alles){if(o?.app!=='jasper.tv'||!Array.isArray(o.state?.items)||!o.state.bosses?.length)throw new Error('vorm');
  const nieuw=merge({...o.state,dev:S.dev,lab:S.lab,chan:S.chan});await idb('readwrite',s=>s.delete('pausebg'));for(const[id,d]of Object.entries(o.img||{})){const[h,b]=d.split(','),u=Uint8Array.from(atob(b),c=>c.charCodeAt(0));await idb('readwrite',s=>s.put(new Blob([u],{type:h.slice(5).split(';')[0]}),id))}
  park();if(!alles&&(S.log.length||Object.values(S.games).some(v=>v.bosses.some(b=>b.d))))Object.assign(nieuw,{bosses:S.bosses,cur:S.cur,log:S.log,ses:S.ses,tm:S.tm,game:S.game,gname:S.gname,mode:S.mode,games:S.games});
- S=nieuw;flush();tell({herlaad:1});asleep=true;location.reload()}
+ nieuw.his=HIS.samen(nieuw.his,S.his);S=nieuw;flush();tell({herlaad:1});asleep=true;location.reload()}
 const GB={id:'1022387118109-fs3cvbvl1sf09onh20pgb7go2rimtu0p.apps.googleusercontent.com',SCOPE:'https://www.googleapis.com/auth/drive.appdata',NM:'jasper-tv.json',MED:'jasper-tv-media.json',LS:'jaspertv.google',tok:'',tot:0,bezig:false,fout:'',vraag:null,
  st(){try{return JSON.parse(localStorage.getItem(GB.LS))||{}}catch{return{}}},zet(o){try{localStorage.setItem(GB.LS,JSON.stringify({...GB.st(),...o}))}catch{}},
  in:()=>!!GB.tok&&Date.now()<GB.tot,
@@ -20,7 +20,7 @@ const GB={id:'1022387118109-fs3cvbvl1sf09onh20pgb7go2rimtu0p.apps.googleusercont
  async lijst(){const q=new URLSearchParams({spaces:'appDataFolder',fields:'files(id,name,modifiedTime)',orderBy:'modifiedTime desc',pageSize:'20'}),f=(await(await GB.api('drive/v3/files?'+q)).json()).files||[];return[f.find(x=>x.name===GB.NM),f.find(x=>x.name===GB.MED)]},
  async schrijf(f,naam,tekst){if(f)return(await GB.api(`upload/drive/v3/files/${encodeURIComponent(f.id)}?uploadType=media&fields=id,modifiedTime`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:tekst})).json();const g='jtv'+Math.random().toString(36).slice(2);return(await GB.api('upload/drive/v3/files?uploadType=multipart&fields=id,modifiedTime',{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+g},body:`--${g}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify({name:naam,parents:['appDataFolder']})}\r\n--${g}\r\nContent-Type: application/json\r\n\r\n${tekst}\r\n--${g}--`})).json()},
  /* wat elke halve minuut vanzelf verandert, telt niet als wijziging */
- kern:()=>JSON.stringify({...S,gst:0,tm:0,brk:{...S.brk,end:0},af:0,poll:0,dev:0,lab:0,chan:0}),
+ kern:()=>JSON.stringify({...S,his:S.his.filter(r=>Date.now()-r.e>9e4),gst:0,tm:0,brk:{...S.brk,end:0},af:0,poll:0,dev:0,lab:0,chan:0}),
  async sync(){if(!GB.in()||GB.bezig||GB.vraag)return;GB.bezig=true;try{const[f,m]=await GB.lijst(),s=GB.st();if(f&&f.modifiedTime!==s.t){GB.vraag=[f,m];return}await GB.stuur(f,m)}finally{GB.bezig=false}},
  async stuur(f,m){const k=GB.kern(),ids=mediaIds().join();if(ids!==GB.st().med||!m){const t=JSON.stringify(await mediaPak());if(t.length<4e7){await GB.schrijf(m,GB.MED,t);GB.zet({med:ids})}else GB.fout='Je eigen plaatjes en geluiden zijn samen te groot voor Google. De rest is wel bewaard.'}
   const r=await GB.schrijf(f,GB.NM,JSON.stringify(await bundel(false)));GB.zet({t:r.modifiedTime,op:Date.now()});GB.laatst=k},
