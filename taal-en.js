@@ -307,6 +307,40 @@ Nieuw|New
 Verbeterd|Improved
 Opgelost|Fixed
 Developerdashboard|Developer dashboard
+{0} probleem|{0} problem
+{0} problemen|{0} problems
+{0} goed|{0} OK
+{0} niet actief|{0} not active
+{0} fouten bewaard, zie het tabblad Fouten|{0} errors saved, see the Errors tab
+{0} fout bewaard, zie het tabblad Fouten|{0} error saved, see the Errors tab
+Bezig met controleren|Checking
+{0} in de laatste 24 uur|{0} in the last 24 hours
+Feedbackpunten verwerkt|Feedback points handled
+{0} nog open|{0} still open
+Alles is verwerkt|Everything is handled
+Fouten op deze computer|Errors on this computer
+Laatste: {0}|Latest: {0}
+Iedereen|Everyone
+{0} punt|{0} point
+Aanpassingen per dag|Changes per day
+Alles wat live is gezet, per soort|Everything that went live, by type
+Totaal aantal aanpassingen|Total number of changes
+Hoe het programma groeit|How the app is growing
+Verdeling per soort|Split by type
+Wat voor aanpassingen het waren|What kind of changes they were
+Waar het verzoek vandaan kwam|Where the request came from
+Wie het vroeg of vond|Who asked for it or found it
+Duur per controle|Time per check
+De langzaamste vijf van deze keer|The five slowest this time
+Op welk uur er iets live ging|What time things went live
+Aantal updates per uur van de dag|Number of updates per hour of the day
+Toon de cijfers|Show the numbers
+Toon de grafiek|Show the chart
+Updates|Updates
+Dag|Day
+Bron|Source
+Controle|Check
+Uur|Hour
 Laatste versie|Latest version
 Je draait de nieuwste versie|You are running the latest version
 Er staat een nieuwere versie klaar, ververs de pagina|A newer version is available, refresh the page
