@@ -1,6 +1,7 @@
 {
 "uitleg":"Overzicht van wat wanneer is veranderd. Voeg bij elke nieuwe versie bovenaan een regel toe. s: nieuw, beter of fix. r (route): jasper = feedback van Jasper, jelle = via de Claude-chat van Jelle, claude = zelf gevonden bij het testen.",
 "wijzigingen":[
+{"d":"2026-12-30","t":"01:56","s":"beter","r":"jelle","w":"Het developerdashboard opent als venster over het regiepaneel. Het sluit met Sluiten, Escape of een klik ernaast."},
 {"d":"2026-12-30","t":"01:51","s":"beter","r":"jelle","w":"Het developerdashboard heeft de nieuwe stijl, naar een ontwerp van Gemini, met een statusbalk van alle controles, een tijdlijn per dag en filters op soort en herkomst."},
 {"d":"2026-12-30","t":"01:51","s":"nieuw","r":"jelle","w":"Het developerdashboard heeft zes grafieken: aanpassingen per dag, het totaal, de soorten, de herkomst, de duur per controle en het uur waarop iets live ging. Wijs iets aan voor de cijfers, of zet de grafiek om naar een tabel."},
 {"d":"2026-12-30","t":"01:02","s":"fix","r":"jelle","w":"De controller in Discord werkt bij dammen, go en zeeslag nu na elke zet bij, met de juiste zetten en wie er aan de beurt is. Weigert Discord een update omdat het te druk is, dan volgt die vanzelf alsnog."},
