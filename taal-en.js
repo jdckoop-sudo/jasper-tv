@@ -2882,4 +2882,5 @@ Dubbel|Double
 Vier keer|Four times
 Spelcomputer|Console
 Je bent nog aan het voorbereiden. De controller gaat naar Discord zodra je klaar bent om te streamen.|You are still preparing. The controller goes to Discord once you are ready to stream.
+Dit potje is klaar|This round is over
 `;
