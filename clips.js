@@ -34,7 +34,7 @@ async function clipAan(){
  /* alles wat in de clip hoort komt samen in o. Dit gaat nooit naar A.destination: dan zou het op de stream te horen zijn */
  A=new AudioContext();const o=A.createMediaStreamDestination();if(s.getAudioTracks().length)A.createMediaStreamSource(new MediaStream(s.getAudioTracks())).connect(o);A.resume();T.push(o.stream.getAudioTracks()[0]);
  let m;try{m=new MediaRecorder(new MediaStream(T),{mimeType:mt,videoBitsPerSecond:2.1e6,audioBitsPerSecond:128e3,videoKeyFrameIntervalDuration:2000})}catch(e){stop();return clipZeg('Clips lukken niet: '+e.message,'bad')}
- const C=CLP={m,stop,A,o,kop:null,sp:null,F:[],rest:new Uint8Array(0),wacht:null,zonder};let rij=Promise.resolve();
+ const C=CLP={m,stop,A,o,geluid:s.getAudioTracks().length>0,kop:null,sp:null,F:[],rest:new Uint8Array(0),wacht:null,zonder};let rij=Promise.resolve();
  m.ondataavailable=e=>{if(CLP!==C)return;tell({clipst:1});if(e.data.size)rij=rij.then(async()=>clipIn(C,new Uint8Array(await e.data.arrayBuffer()))).catch(x=>{if(CLP===C){clipUit();clipZeg('Clips zijn gestopt: '+x.message,'bad')}})};
  m.onerror=()=>CLP===C&&clipUit();vt.addEventListener('ended',()=>CLP===C&&clipUit());m.start(1000);
  if(!await clipMic(C))zonder=C.zonder+=' Je microfoon is niet gevonden.';if(CLP!==C)return;
@@ -42,8 +42,9 @@ async function clipAan(){
 function clipUit(){const C=CLP;if(!C)return;CLP=null;C.wacht?.();try{if(C.m.state!=='inactive')C.m.stop()}catch{}clipMicWeg(C);CV.stop();C.stop();tell({clipst:0});clipUi();doorUi();clipZeg('Clips staan uit.')}
 
 /* je eigen microfoon (gekozen bij Opnemen), ook als je die pas kiest terwijl de clips al lopen */
+const micDub=()=>!!S.dev.mi||!!S.dev.mic&&[S.dev.a1,S.dev.a2,...MX.xs().filter(x=>x.s==='dev').map(x=>x.dev)].includes(S.dev.mic); /* je stem zit al in het geluid van de stream: dan niet nog eens */
 function clipMicWeg(C){C.mic?.s.getTracks().forEach(t=>t.stop());C.mic?.n.disconnect();C.mic=null}
-async function clipMic(C=CLP){if(!C)return true;const k=C.micN=(C.micN||0)+1;clipMicWeg(C);if(!S.dev.mic)return true;
+async function clipMic(C=CLP){if(!C)return true;const k=C.micN=(C.micN||0)+1;clipMicWeg(C);C.dub=C.geluid&&micDub();if(!S.dev.mic||C.dub)return true;
  try{const s=await md.getUserMedia({audio:{deviceId:{exact:echt('mic')},echoCancellation:false,noiseSuppression:false,autoGainControl:false}});if(CLP!==C||C.micN!==k){s.getTracks().forEach(t=>t.stop());return true}const n=C.A.createMediaStreamSource(s);n.connect(C.o);C.mic={s,n};return true}catch{return false}}
 
 /* stemmen van vrienden uit Discord: alleen in de clip. Het regiepaneel vangt het geluid van de Discord-app of het Discord-tabblad
@@ -106,7 +107,7 @@ function clipKaart(x,foto){const d=el('div','clip');d.dataset.k=x.k;const kop=el
 const clipOog=new IntersectionObserver(L=>L.forEach(e=>{if(e.isIntersecting){clipOog.unobserve(e.target);e.target._pak()}}),{rootMargin:'300px'}),clipVrij=v=>v.querySelectorAll('video').forEach(x=>{clipOog.unobserve(x);if(x.src)URL.revokeObjectURL(x.src.split('#')[0])});
 function clipTeken(){const v=$('cl-l');if(!v)return;const L=clipLijst();clipVrij(v);v.replaceChildren(...L.map(x=>clipKaart(x)));$('cl-leeg').hidden=!!L.length;HIS.clips()}
 function clipUi(){const t=$('t-clip'),aan=clipKan();if(t){t.textContent=clipBezig?'Clip wordt gemaakt':aan?`Clip maken (${keyText('clip')})`:'Clips aanzetten';t.classList.toggle('aan',aan)}const g=$('cl-go');if(!g)return;g.textContent=clipBezig?'Clip wordt gemaakt…':`Laatste ${CLIPSEC} seconden bewaren (${keyText('clip')})`;g.disabled=clipBezig;g.hidden=!aan;$('cl-aan').textContent=CLP?'Clips uitzetten':'Clips aanzetten';$('cl-aan').className=aan?'':'go';$('cl-aan').hidden=aan&&!CLP;$('cl-auto').checked=S.clip.auto;CV.ui()}
-function clipStart(){$('cl-aan').onclick=clipAan;$('cl-go').onclick=()=>clipMaak();$('cl-auto').onchange=e=>{S.clip.auto=e.target.checked;save()};$('cv-aan').onclick=()=>{$('cv-aan').blur();CV.aan()};$('cv-v').oninput=e=>{S.clip.vv=+e.target.value;CV.vol();save()};setInterval(CV.meter,100);clipTeken();clipUi();let was;setInterval(()=>{schild();dempLet();const n=clipKan();if(n!==was){was=n;clipUi();if(!regie)pushState()}},1500);addEventListener('storage',e=>{if(e.key===CLIPK)clipTeken()});addEventListener('pagehide',()=>CLP&&tell({clipst:0}))}
+function clipStart(){$('cl-aan').onclick=clipAan;$('cl-go').onclick=()=>clipMaak();$('cl-auto').onchange=e=>{S.clip.auto=e.target.checked;save()};$('cv-aan').onclick=()=>{$('cv-aan').blur();CV.aan()};$('cv-v').oninput=e=>{S.clip.vv=+e.target.value;CV.vol();save()};setInterval(CV.meter,100);clipTeken();clipUi();let was;setInterval(()=>{schild();dempLet();if(CLP&&CLP.dub!==(CLP.geluid&&micDub()))clipMic();const n=clipKan();if(n!==was){was=n;clipUi();if(!regie)pushState()}},1500);addEventListener('storage',e=>{if(e.key===CLIPK)clipTeken()});addEventListener('pagehide',()=>CLP&&tell({clipst:0}))}
 
 /* na het starten: in één klik zorgen dat de stream blijft lopen als er een venster overheen ligt.
    Een browser kan geen virtueel scherm maken, maar chrome blijft een tabblad tekenen zolang het wordt opgenomen. */
