@@ -32,13 +32,13 @@ const MX={lv:{},fout:{},loopt:{},bez:{},buf:new Float32Array(1024),j:'',MAX:8,
   {const g=regie?CS.v:CS.g;if(g?.sys)p('cs',g.n||'Spelcomputer')}
   if(S.dev.a1)p('a1','Spel');if(S.dev.game===SCR)p('scr','Scherm of app');if(TW.toon())p('tw','Tweede scherm');if(S.dev.mi)p('mi','Microfoon');if(S.dev.a2)p('a2','Extra ingang');
   for(const x of MX.xs())p(x.id,x.n||'Ingang',{eigen:1,mis:st[x.id]==='ok'||(regie&&!h)?'':x.s==='app'?'kies':st[x.id]?'fout':''});
-  if(S.radio.aan)p('rad','Top 2000');if(mac.includes('mac'))p('mac','Logic');if(mac.includes('mac2'))p('mac2','Spotify of app');if(S.cb.aan)p('cb','Chatterbox');p('sv','Soundboard',{vast:!!S.snd.eq});
+  if(mac.includes('mac'))p('mac','Logic');if(mac.includes('mac2'))p('mac2','Spotify of app');if(S.cb.aan)p('cb','Chatterbox');p('sv','Soundboard',{vast:!!S.snd.eq});
   if($('rspot')?.querySelector('iframe'))p('sps','Spotify-speler',{los:1});return L},
- vak:k=>$({sv:'sv',rad:'v-rad',cb:'cb-v'}[k]||'v-'+k),
- vol:k=>k==='sv'?(S.snd.eq?S.vol.a1:S.snd.v):k==='rad'?S.radio.v:k==='cb'?S.cb.v:k==='cs'?S.cs.v:S.vol[k]??(k==='tw'?.7:1),
+ vak:k=>$({sv:'sv',cb:'cb-v'}[k]||'v-'+k),
+ vol:k=>k==='sv'?(S.snd.eq?S.vol.a1:S.snd.v):k==='cb'?S.cb.v:k==='cs'?S.cs.v:S.vol[k]??(k==='tw'?.7:1),
  zet(k,v){if(!(v>=0&&v<=1.5))return;if(k==='cs'){S.cs.v=v;return save()}if(/^x\d$/.test(k)){S.vol[k]=v;wire(k);return save()}const e=MX.vak(k);if(!e||e.disabled)return;e.value=v;e.dispatchEvent(new Event('input'))},
  stil:k=>k==='mi'?!!S.micUit:k==='scr'?!S.scrOn:!!S.mut[k],
- demp(k){if(k==='mi')return micToggle();if(k==='scr'){S.scrOn=!S.scrOn;$('scr-on').checked=S.scrOn}else S.mut[k]=S.mut[k]?0:1;wire(k);MX.busVol();RAD.vol();save()},
+ demp(k){if(k==='mi')return micToggle();if(k==='scr'){S.scrOn=!S.scrOn;$('scr-on').checked=S.scrOn}else S.mut[k]=S.mut[k]?0:1;wire(k);MX.busVol();save()},
  /* ---- het vak op Home ---- */
  ui(){const M=SC.mix;if(!M)return;const R=MX.lijst(),j=JSON.stringify([R,S.taal]);
   if(j!==MX.j&&!(M.contains(document.activeElement)&&document.activeElement.type==='range'&&M.querySelector('input:active'))){MX.j=j;const kn=(t,f,c='')=>{const b=el('button',c,t);b.type='button';b.onclick=()=>{b.blur();f(b)};return b};
@@ -56,7 +56,7 @@ const MX={lv:{},fout:{},loopt:{},bez:{},buf:new Float32Array(1024),j:'',MAX:8,
    if(A.length&&A.some(q=>q.label)){s.append(...A.map(q=>{const o=el('option','',q.label||'Apparaat');o.value=q.deviceId;return o}));r.append(s,kn('Toevoegen',()=>{const o=s.selectedOptions[0];if(o)MX.voegDev(o.value,o.textContent);teken()}))}else r.append(A.length?kn('Toestemming geven',async()=>{await $('perm').onclick();teken()}):el('p','note','Er is geen andere ingang gevonden.'));
    const E=MX.xs().map(q=>{const h=el('div','mxe'),i=el('input'),l=el('label','ck'),c=el('input'),z=kn('Weghalen',()=>{MX.verwijder(q.id);teken()});i.type='text';i.maxLength=30;i.value=q.n;i.setAttribute('aria-label','Naam');i.oninput=()=>{const y=MX.xs().find(a=>a.id===q.id);if(y)y.n=i.value.trim();save()};c.type='checkbox';c.checked=!!S.mono[q.id];c.onchange=()=>{S.mono[q.id]=c.checked;wire(q.id);save()};l.append(c,el('span','','Mono'));l.title='Maak mono, zodat je aan beide kanten klinkt';h.append(i,l,z);return h});
    K.replaceChildren(el('h3','','Microfoon of andere ingang'),r,el('p','note','Kies niet de microfoon waarmee je in Discord praat, anders hoort iedereen je dubbel.'),el('h3','','App of muziek'),
-    keus('beeld','App, tabblad of scherm','Neem het geluid mee van een ander programma',()=>MX.vraag({})),keus('muz','Spotify','Kies de Spotify-app of een tabblad met Spotify. De speler in je paneel heeft van Spotify geen eigen volumeknop.',()=>MX.vraag({sp:1})),...(S.radio.aan?[]:[keus('snd','Top 2000 live','Speelt meteen op je stream',()=>RAD.zet({aan:true}))]),...(TW.toon()?[]:[keus('beeld','Tweede scherm','Beeld en geluid van nog een scherm of app',()=>share('tw'))]),
+    keus('beeld','App, tabblad of scherm','Neem het geluid mee van een ander programma',()=>MX.vraag({})),keus('muz','Spotify','Kies de Spotify-app of een tabblad met Spotify. De speler in je paneel heeft van Spotify geen eigen volumeknop.',()=>MX.vraag({sp:1})),...(TW.toon()?[]:[keus('beeld','Tweede scherm','Beeld en geluid van nog een scherm of app',()=>share('tw'))]),
     ...(E.length?[el('h3','','Jouw extra geluiden'),...E]:[]))};
   teken();d.append(kop,K);w.append(d);document.body.append(w);x.focus()}
 };

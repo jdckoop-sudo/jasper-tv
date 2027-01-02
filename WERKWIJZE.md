@@ -29,6 +29,6 @@ Browserprogramma om te streamen via Discord. Statische site op GitHub Pages, zon
 | `themabalk.js` | thema's in de editor, in groepen |
 | `bewaar.js` | bewaren als bestand en in Google Drive (alleen de verborgen map van de app) |
 | `effecten.js` | schermeffecten van het soundboard |
-| `krant.js`, `radio.js`, `clips.js`, `verzoek.js`, `chatterbox.js` | lichtkrant, Top 2000, clips, verzoeknummers, voorlezen |
+| `krant.js`, `clips.js`, `verzoek.js`, `chatterbox.js` | lichtkrant, clips, verzoeknummers, voorlezen |
 | `profiel.js`, `icoontjes.js`, `taal.js`, `taal-en.js` | poppetje, icoontjes, taal |
 | `telefoon.html`, `kijk.html`, `feedback.html` | telefoon, kijklink, feedback |

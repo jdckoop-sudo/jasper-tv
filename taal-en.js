@@ -1514,17 +1514,7 @@ Gevonden bij het testen ({0})|Found while testing ({0})
 Gevraagd in de Claude-chat ({0})|Requested in the Claude chat ({0})
 Iedereen met de link kan kijken; een nieuwe link maakt de oude ongeldig. {0}|Anyone with the link can watch; a new link disables the old one. {0}
 Speel mee!|Play along!
-Luister live mee met NPO Radio 2 en laat op je stream zien welk nummer er nu is, met de plek in de lijst.|Listen live to NPO Radio 2 and show on your stream which song is on, with its place in the list.
-Radio aan|Radio on
-Wie hoort het?|Who hears it?
-Iedereen op je stream|Everyone on your stream
-Alleen jij, in dit paneel|Only you, in this panel
-Nummer, artiest en plek op het scherm tonen|Show song, artist and place on screen
-Elk nieuw nummer groot aankondigen|Announce every new song in large text
-De radio staat aan.|The radio is on.
 Nu: {0}|Now: {0}
-Ook de vorige twee en de volgende twee nummers tonen|Also show the previous two and the next two songs
-Hiervoor|Before
 Tweede scherm toevoegen|Add second screen
 Tweede scherm|Second screen
 Zet nog een scherm, app of tabblad in een eigen blok, bijvoorbeeld darts naast je spel. Je sleept en vergroot het blok via Indeling ontwerpen.|Put another screen, app or tab in its own block, for example darts next to your game. Drag and resize the block with Design layout.
@@ -1604,14 +1594,8 @@ Jasper.tv meespelen|Jasper.tv play along
 Richtingen|Directions
 De controller wordt naar Discord gestuurd.|Sending the controller to Discord.
 De koppeling met #jasper-controller bestaat niet meer. Stel hem opnieuw in.|The link to #jasper-controller no longer exists. Set it up again.
-Eén verder|One ahead
-Eén terug|One back
-Klopt het nummer niet?|Wrong song?
-De zender loopt achter met de titels; dit nummer is geschat.|The station's song info is running late; this song is an estimate.
 dag|day
 dagen|days
-Aftellen tot het nieuwe jaar tonen|Show countdown to the new year
-Tot het nieuwe jaar|Until the new year
 Dit gaat vanzelf mee met het spel. Een wipe telt als al je Pokémon verslagen zijn; oude wipes tel je hier zelf bij. Verplaatsen en vergroten doe je in de editor.|This follows the game by itself. A wipe counts when all your Pokémon have fainted; add older wipes here yourself. Move and resize the blocks in the editor.
 Ei|Egg
 Gevangen|Caught
@@ -1627,11 +1611,6 @@ Pokémon-team|Pokémon team
 Pokémon op je stream|Pokémon on your stream
 Speel mee|Play along
 Nu|Now
-Live vanuit het Top 2000 Café|Live from the Top 2000 Café
-Klik om mee te luisteren|Click to listen along
-Verbinding met de zender kwijt, ik probeer het opnieuw…|Lost connection to the station, trying again…
-Klik één keer in het streamvenster om de radio te horen.|Click once in the stream window to hear the radio.
-Buiten de Top 2000 werkt dit ook: dan zie je gewoon het nummer op Radio 2. Stream je openbaar, dan heb je voor de muziek zelf toestemming nodig. Voor een groepje vrienden kun je ook kiezen voor alleen jij en zet iedereen de radio zelf aan.|This works outside the Top 2000 too: then you simply see the song on Radio 2. If you stream publicly, you need permission for the music yourself. With a group of friends you can also choose only you, and everyone turns on the radio themselves.
 Schaken|Chess
 De chat stemt op een zet, jij speelt de andere kleur. Na elk potje wissel je van kleur.|Chat votes for a move, you play the other colour. After every game you swap colours.
 Pion|Pawn

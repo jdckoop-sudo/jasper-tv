@@ -5,7 +5,7 @@
 const SPL={G:16,L:40,LW:520,R:1460,RW:420,B:40,O:1040,m:null,t:0,j:'',
  aan:i=>S.cs.on&&S.scene==='game'&&!/^(pause|recap|ticker)$/.test(i.type),
  /* staat dit blok nu echt in beeld? Alleen dan houdt het ruimte bezet */
- zicht(i){const o=S.sp[i.id]?.off,n=nodes[i.id],bord=!/^(menu|party)$/.test(S.cs.s||'');if(o??i.off)return false;if(i.tid&&i.tid!==S.style.id)return false;switch(i.type){case'mee':return!!S.cs.mh;case'zet':return bord;case'goals':return false;case'poll':return!!S.poll;case'aftel':return!!S.af.aan;case'radio':return RAD.toon();case'tw':return TW.toon();case'music':return!RAD.toon()&&!!n&&!n.classList.contains('none');case'bingo':return!!n&&!n.classList.contains('none');case'cam':return!!S.dev.cam&&!S.camOff;case'pteam':case'pkaart':case'ptel':return PK.toon()}return true},
+ zicht(i){const o=S.sp[i.id]?.off,n=nodes[i.id],bord=!/^(menu|party)$/.test(S.cs.s||'');if(o??i.off)return false;if(i.tid&&i.tid!==S.style.id)return false;switch(i.type){case'mee':return!!S.cs.mh;case'zet':return bord;case'goals':return false;case'poll':return!!S.poll;case'aftel':return!!S.af.aan;case'tw':return TW.toon();case'music':return!!n&&!n.classList.contains('none');case'bingo':return!!n&&!n.classList.contains('none');case'cam':return!!S.dev.cam&&!S.camOff;case'pteam':case'pkaart':case'ptel':return PK.toon()}return true},
  /* breedte van een tekst bij letterhoogte 1, gemeten aan het echte blok */
  tekst(i){const n=nodes[i.id],h=parseFloat(n?.style.fontSize)||0;return n?.offsetWidth&&h?[n.offsetWidth/h,n.offsetHeight/h]:SPL.maat.get(i.id+i.text)||[Math.max(1,...i.text.split('\n').map(x=>x.length))*.6,1.3*i.text.split('\n').length]},maat:new Map(),
  /* stapelt blokken onder elkaar. h is de gewenste hoogte, min hoe klein hij mag worden; past het dan nog niet, dan valt het minst belangrijke weg */
@@ -28,8 +28,8 @@ const SPL={G:16,L:40,LW:520,R:1460,RW:420,B:40,O:1040,m:null,t:0,j:'',
   const fotos=V.filter(i=>i.type==='image');for(const i of fotos.filter(i=>i.w>=1200))m[i.id]={x:i.x,y:i.y,w:i.w,h:i.h};
   const F=fotos.filter(i=>i.w<1200).slice(0,2).map(i=>{const r=i.w/i.h,w=Math.min(i.w,W,200*r);return vorm(i,w,r,w*.5,2,{},1)}),d=v('deaths'),dw=d?Math.min(d.w,W):0,rest=V.filter(i=>/^(timer|aftel|tw|bingo|poll)$/.test(i.type));
   SPL.stapel([...T,d&&vorm(d,W,dw/Math.min(d.h,170)*W/dw,W*.7,4,{},1),P2,...F,mee&&vorm(mee,W,W/mh,330,9,{mid:1},1),v('chat')&&blok(v('chat'),W,220,200,1,{rek:260,onder:1})],SPL.L,W,m);
-  const q=k=>rest.find(i=>i.id===k),rad=v('radio')||v('music');
-  SPL.stapel([cam&&vorm(cam,RW,cam.w/cam.h,260,9),q('aftel')&&blok(q('aftel'),RW,140,110,7),q('timer')&&blok(q('timer'),RW,80,70,3),q('tw')&&vorm(q('tw'),RW,q('tw').w/q('tw').h,260,5),q('poll')&&blok(q('poll'),RW,300,240,8),v('zet')&&blok(v('zet'),RW,200,150,4,{rek:520}),q('bingo')&&vorm(q('bingo'),RW,q('bingo').w/q('bingo').h,240,2),v('pteam')&&blok(v('pteam'),RW,226,226,6),rad&&blok(rad,RW,rad.id==='radio'?215:106,rad.id==='radio'?215:106,5,{onder:1})],SPL.R,RW,m);
+  const q=k=>rest.find(i=>i.id===k),muz=v('music');
+  SPL.stapel([cam&&vorm(cam,RW,cam.w/cam.h,260,9),q('aftel')&&blok(q('aftel'),RW,140,110,7),q('timer')&&blok(q('timer'),RW,80,70,3),q('tw')&&vorm(q('tw'),RW,q('tw').w/q('tw').h,260,5),q('poll')&&blok(q('poll'),RW,300,240,8),v('zet')&&blok(v('zet'),RW,200,150,4,{rek:520}),q('bingo')&&vorm(q('bingo'),RW,q('bingo').w/q('bingo').h,240,2),v('pteam')&&blok(v('pteam'),RW,226,226,6),muz&&blok(muz,RW,106,106,5,{onder:1})],SPL.R,RW,m);
   return m},
  nu(){const n=performance.now();if(!SPL.m||n-SPL.t>300){for(const i of S.items)if(i.type==='text'&&nodes[i.id]?.offsetWidth)SPL.maat.set(i.id+i.text,SPL.tekst(i));SPL.m=SPL.reken();SPL.t=n}return SPL.m},
  van(i){const a=SPL.nu()[i.id]||{},s=S.sp[i.id]||{},p={...i,...a,...s};if(i.type==='mee')p.h=p.w*(S.cs.mh||300)/520;return p},

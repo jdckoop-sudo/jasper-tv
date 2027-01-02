@@ -1,6 +1,8 @@
 {
 "uitleg":"Overzicht van wat wanneer is veranderd. Voeg bij elke nieuwe versie bovenaan een regel toe. s: nieuw, beter of fix. r (route): jasper = feedback van Jasper, jelle = via de Claude-chat van Jelle, claude = zelf gevonden bij het testen.",
 "wijzigingen":[
+{"d":"2027-01-02","t":"02:35","s":"fix","r":"jasper","w":"Op een laag scherm worden de chat, scènes en mixer niet meer platgedrukt. Past niet alles, dan kun je door het regiepaneel scrollen."},
+{"d":"2027-01-02","t":"02:35","s":"beter","r":"jelle","w":"Top 2000 is weg uit het paneel, de stream, de mixer en de editor. Spotify en andere muziek blijven gewoon werken."},
 {"d":"2027-01-02","t":"02:12","s":"fix","r":"jelle","w":"Drie soorten foutmeldingen uit het developerdashboard opgelost: bij automatisch invullen door Chrome, bij herstarten van het geluid en bij een regiepaneel dat ouder is dan het streamvenster."},
 {"d":"2027-01-02","t":"02:05","s":"beter","r":"jelle","w":"Met Stemmen toevoegen komt ook je eigen microfoon vanzelf mee in je clips, niet op je stream. Bij Clips kies je een andere microfoon en zie je of hij geluid oppikt."},
 {"d":"2027-01-02","t":"01:45","s":"fix","r":"jelle","w":"Je eigen stem zit nooit meer dubbel in een clip of opname als je microfoon ook al via Jasper.tv op je stream loopt."},

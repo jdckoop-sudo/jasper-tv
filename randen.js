@@ -1,7 +1,7 @@
 /* Versierde randen om de webcam, teksten en andere blokken. Elke rand is zelf getekend en per blok in te stellen.
    De rand hoort bij het blok (i.bd) en geldt dus in elke scène en bij elk spel. */
 "use strict";
-const RND={C:{},kan:['cam','game','tw','image','text','deaths','chat','music','radio','goals','poll','timer','aftel','bingo'],
+const RND={C:{},kan:['cam','game','tw','image','text','deaths','chat','music','goals','poll','timer','aftel','bingo'],
  /* sleutel: naam, kleur 1, kleur 2 (leeg is de kleur van het thema), dikte, snelheid, gloed, hoeveelheid */
  L:{neon:['Neonbuis','','',8,1,1,1],verloop:['Kleurloop','','',10,1,.6,1],vuur:['Vuur','#ffb52e','#ff4a1c',16,1,.9,1],stroom:['Bliksem','#8fe8ff','#8b5cff',7,1,1,1],ijs:['IJspegels','#dff6ff','#6cc4f5',14,1,.5,1],ranken:['Bloemenranken','#4fae5a','#ff8fc4',10,1,.2,1],lampjes:['Lampjes','#ffd166','#ff5f7a',11,1,.9,1],sterren:['Sterren','','',9,1,.8,1],techno:['Techniek','','',6,1,.7,1],bellen:['Bubbels','#8fe3ff','#ff9ae0',14,1,.3,1],pixel:['Pixels','','',12,1,.2,1],goud:['Gouden lijst','#e9c46a','#8a5a1c',14,1,.4,1],harten:['Hartjes','#ff5fa8','#ffc2e2',13,1,.4,1],slijm:['Slijm','#8be04a','#3f9e2f',14,1,.4,1],krijt:['Krijt','#ffffff','#ffd166',6,1,0,1]},
  std:(i,k)=>{const l=RND.L[k];return{c1:l[1],c2:l[2],d:l[3],s:l[4],g:l[5],a:l[6],r:i.type==='text'?22:0,h:-1,v:i.type==='text'?.55:0,vk:'#0a0830'}},
