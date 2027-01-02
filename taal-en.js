@@ -1317,7 +1317,23 @@ Standaardinstelling herstellen|Restore default
 Bewaar een mooi moment achteraf. Zet clips aan het begin van je stream aan, dan staat de laatste halve minuut altijd klaar. Zolang ze aanstaan, loopt je stream ook door als er een venster overheen ligt.|Save a great moment afterwards. Turn on clips at the start of your stream, then the last half minute is always ready. While they are on, your stream also keeps running when a window covers it.
 Automatisch een clip als een boss verslagen is|Automatic clip when a boss is beaten
 Nog geen clips. De laatste 50 blijven in deze browser bewaard; download wat je wilt houden.|No clips yet. The last 50 are kept in this browser; download what you want to keep.
-Je eigen stem komt mee als je bij Opnemen een microfoon hebt gekozen. Muziek uit andere programma's hoor je alleen als die via Jasper.tv loopt.|Your own voice is included if you chose a microphone under Record. Music from other apps is only included if it runs through Jasper.tv.
+Je eigen stem komt mee als je bij Opnemen een microfoon hebt gekozen. De stemmen van je vrienden in Discord voeg je toe zodra de clips aanstaan. Die komen alleen in de clip, niet op je stream. Muziek uit andere programma's hoor je alleen als die via Jasper.tv loopt.|Your own voice is included if you chose a microphone under Record. Add your friends' voices from Discord once clips are on. They only go into the clip, not on your stream. Music from other apps is only included if it runs through Jasper.tv.
+Stemmen van vrienden toevoegen|Add friends' voices
+Stemmen van vrienden uitzetten|Turn off friends' voices
+Volume van je vrienden in de clip|Volume of your friends in the clip
+De stemmen van je vrienden komen niet meer mee.|Your friends' voices are no longer included.
+Kies zo bij Venster de Discord-app en zet het geluid aan.|In a moment, choose the Discord app under Window and turn on the sound.
+Niets gekozen. Krijg je op een Mac geen keuze? Sta Chrome toe bij Systeeminstellingen > Privacy en beveiliging > Schermopname.|Nothing chosen. No choice on a Mac? Allow Chrome in System Settings > Privacy & Security > Screen Recording.
+Er kwam geen geluid mee. Zet in het keuzevenster geluid delen aan. Staat dat er niet, kies dan je hele scherm of open Discord in een tabblad van Chrome.|No sound came through. Turn on audio sharing in the picker. If it is not there, choose your entire screen or open Discord in a Chrome tab.
+Dit is je eigen stream, en die zit al in de clip. Kies Discord.|This is your own stream, which is already in the clip. Choose Discord.
+De stemmen van je vrienden zijn weggevallen. Voeg ze opnieuw toe voor je volgende clip.|Your friends' voices dropped out. Add them again before your next clip.
+De stemmen van je vrienden komen mee in je clips, niet op je stream.|Your friends' voices are included in your clips, not on your stream.
+De stemmen van je vrienden komen mee in je clips, niet op je stream. Je eigen stem nog niet: kies daarvoor bij Opnemen je microfoon.|Your friends' voices are included in your clips, not on your stream. Your own voice is not yet: choose your microphone under Record.
+De stemmen van je vrienden komen mee in je clips, niet op je stream. Geluid van andere programma's komt nu ook mee.|Your friends' voices are included in your clips, not on your stream. Sound from other apps is now included too.
+De stemmen van je vrienden komen mee in je clips, niet op je stream. Geluid van andere programma's komt nu ook mee. Je eigen stem nog niet: kies daarvoor bij Opnemen je microfoon.|Your friends' voices are included in your clips, not on your stream. Sound from other apps is now included too. Your own voice is not yet: choose your microphone under Record.
+Ook je vrienden horen in je clips?|Hear your friends in your clips too?
+Kies in het venster van Chrome bij Venster de Discord-app en zet het geluid aan. Hun stemmen komen alleen in je clips, niet op je stream. Laat het Discord-venster open staan en laat je vrienden weten dat ze in je clips te horen zijn.|In the Chrome window, choose the Discord app under Window and turn on the sound. Their voices only go into your clips, not on your stream. Keep the Discord window open and let your friends know they can be heard in your clips.
+Stemmen toevoegen|Add voices
 Wat wil je opnemen?|What do you want to record?
 Beeld en geluid (video)|Picture and sound (video)
 Alleen geluid|Sound only
