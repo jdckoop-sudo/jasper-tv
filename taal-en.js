@@ -1336,6 +1336,7 @@ De stemmen van je vrienden komen mee in je clips, niet op je stream. Geluid van 
 Ook jullie stemmen in je clips?|Your voices in your clips too?
 Kies in het venster van Chrome bij Venster de Discord-app en zet het geluid aan. Je vrienden en je eigen microfoon komen dan alleen in je clips, niet op je stream. Laat het Discord-venster open staan en laat je vrienden weten dat ze in je clips te horen zijn.|In the Chrome window, choose the Discord app under Window and turn on the sound. Your friends and your own microphone then only go into your clips, not on your stream. Keep the Discord window open and let your friends know they can be heard in your clips.
 Stemmen toevoegen|Add voices
+Ververs dit paneel om dit spel te bedienen.|Refresh this panel to control this game.
 Wat wil je opnemen?|What do you want to record?
 Beeld en geluid (video)|Picture and sound (video)
 Alleen geluid|Sound only
